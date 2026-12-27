@@ -1,0 +1,59 @@
+========================================================================
+ COMPROBACION DE LA ACTIVIDAD "TRABAJANDO CON UN SERVIDOR"
+ 4º ESO        Responde a las 4 preguntas.
+========================================================================
+
+COMO SE RELLENA
+  Donde pone  <<<  >>>   escribes TU RESPUESTA.
+  No modifiques este archivo original: guarda tu copia como
+        01_de_tu_apellidos          (ej.: 01_de_garcia.txt)
+  y subela a TU carpeta en el servidor (apartado 7 del LEEME).
+  Este archivo de la raiz NO se borra ni se modifica.
+
+------------------------------------------------------------------------
+PREGUNTA 1 - LOS SERVICIOS DEL SERVIDOR   (apartado 8 del LEEME)
+------------------------------------------------------------------------
+  Entra en el panel:   https://raspberrypi.local:9090
+  (si no resuelve:     https://10.1.9.10:9090 )
+  Usuario: alumnos    Contrasena: alumnos
+  En "Servicios" busca estos dos y anota si estan ARRANCADOS o PARADOS:
+
+     Servicio  vsftpd   (el FTP con el que te has conectado) ...  <<<
+     >>>
+     Servicio  sshd     (el acceso remoto al servidor) .........  <<<
+     >>>
+
+------------------------------------------------------------------------
+PREGUNTA 2 - EL DISCO DEL SERVIDOR   (apartado 8 del LEEME)
+------------------------------------------------------------------------
+  En el panel, apartado "Almacenamiento", mira el disco del servidor
+  y anota el espacio que queda LIBRE:
+
+     Espacio libre ....  <<<  >>>
+
+------------------------------------------------------------------------
+PREGUNTA 3 - LA IP DEL SERVIDOR   (apartado 8 del LEEME)
+------------------------------------------------------------------------
+  Aparece en el panel (o en la configuracion de red de tu equipo).
+  Es la direccion que usas cuando el nombre raspberrypi.local no
+  resuelve (apartado 2 del LEEME):
+
+     IP del servidor .  <<<  >>>
+
+------------------------------------------------------------------------
+PREGUNTA 4 - TU PAGINA EN EL SERVIDOR   (apartados 5 y 9 del LEEME)
+------------------------------------------------------------------------
+  Tu pagina ya esta subida. Escribe la carpeta del servidor donde la
+  has guardado y la direccion completa para abrirla en el navegador:
+
+     Tu carpeta .....  <<< 4ESO_tu_apellidos >>>
+     Tu direccion ...  <<< http://raspberrypi.local/... >>>
+
+========================================================================
+ SI AUN NO HAS LLEGADO A LOS APARTADOS 8 Y 9
+ deja lo que ya sepas contestado y vuelve a este archivo al final de la
+ sesion: las 4 respuestas se acaban reuniendo aqui, con lo que has visto
+ en el panel del servidor y en el navegador.
+
+ ENTREGA:  01_de_tu_apellidos.txt   dentro de TU carpeta  (apartado 11)
+========================================================================

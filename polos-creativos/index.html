@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="/js/navegacion.js" defer></script>
+<title>Actividad: Trabajando con un servidor (4º ESO)</title>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="menu" aria-label="Men&uacute; principal">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Men&uacute; <span aria-hidden="true">&#9662;</span></button>
+  <ul id="menu-principal">
+    <li><a href="/">Inicio</a></li>
+    <li class="desplegable">
+      <a href="/polos-creativos/" class="seccion">Polos creativos</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-polos" aria-label="Mostrar u ocultar submen&uacute; de Polos creativos"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-polos">
+        <li><a href="/polos-creativos/" class="activo" aria-current="page">La actividad</a></li>
+        <li><a href="/poloscreativos/">Trabajos de los alumnos</a></li>
+      </ul>
+    </li>
+    <li class="desplegable">
+      <a href="/comercio-electronico/">Comercio electr&oacute;nico</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-comercio" aria-label="Mostrar u ocultar submen&uacute; de Comercio electr&oacute;nico"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-comercio">
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/entregas.html">Entregas</a></li>
+      </ul>
+    </li>
+    <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+    <li><a href="/calendario/">Calendario</a></li>
+    <li><a href="/avisos/">Avisos</a></li>
+    <li><a href="/listado/">Listado</a></li>
+    <li><a href="/historial.html">Historial</a></li>
+  </ul>
+</nav>
+
+<header class="cabecera">
+  <h1>Trabajando con un servidor</h1>
+  <p>4º ESO &mdash; Actividad de 65 minutos &mdash; Curso 2026&ndash;2027</p>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<p>Esta es la <b>portada de la actividad</b> y está publicada en el servidor de clase.
+Todo lo que ves aquí (y cualquier página que subas) lo está sirviendo la Raspberry Pi:
+<b>no está en tu ordenador, está en el servidor</b>.</p>
+
+<div class="aviso">
+  <b>Esta portada no se toca.</b> El archivo <code>index.html</code> es uno de los originales
+  del servidor: se queda tal cual está. Tus archivos de trabajo van dentro de
+  <b>tu carpeta</b>, nunca en la raíz.
+</div>
+
+<h2>1. Tus archivos originales</h2>
+<p>Están también en FileZilla, en la raíz del servidor. Se descargan y <b>no se modifican
+en el servidor</b>:</p>
+
+<table>
+  <tr><th scope="col" style="width:34%">Archivo</th><th scope="col">Para qué sirve</th></tr>
+  <tr><td><a href="/00_LEEME.txt"><code>00_LEEME.txt</code></a></td>
+      <td>Las instrucciones completas de la actividad, paso a paso.</td></tr>
+  <tr><td><a href="/01_comprobacion.txt"><code>01_comprobacion.txt</code></a></td>
+      <td>La comprobación con las 4 preguntas que hay que responder.</td></tr>
+  <tr><td><a href="/plantilla.html"><code>plantilla.html</code></a></td>
+      <td>La plantilla de la página web que vas a copiar y editar.</td></tr>
+  <tr><td><a href="/datos.csv"><code>datos.csv</code></a></td>
+      <td>Los datos que hay que modificar con LibreOffice Calc.</td></tr>
+</table>
+
+<h2>2. Cómo ver tu página en el navegador</h2>
+
+<ol>
+  <li>Sube tu página a tu carpeta con FileZilla (apartado 5 del LEEME).</li>
+  <li>Escribe en el navegador:
+      <span class="url">http://raspberrypi.local/4ESO_tu_apellidos/pagina_de_tu_apellidos.html</span></li>
+  <li>Si tu carpeta se llama <code>4ESO_garcia</code>, la dirección exacta es:
+      <span class="url">http://raspberrypi.local/4ESO_garcia/pagina_de_garcia.html</span></li>
+  <li>Si no se ve, pulsa <b>F5</b> para refrescar y comprueba que el archivo
+      <b>termina en .html</b> y que está dentro de <b>tu</b> carpeta.</li>
+</ol>
+
+<div class="aviso">
+  <b>El nombre solo funciona en el centro.</b> <code>raspberrypi.local</code> se resuelve en
+  la red del colegio; si tu equipo no lo acepta, sustitúyelo por la IP
+  <span class="url">http://10.1.9.10/...</span> y funcionará igual.
+</div>
+
+<div class="consejo">
+  <b>Truco:</b> escribe <span class="url">http://raspberrypi.local/listado/</span> y verás el
+  <b>listado de todas las carpetas</b> y archivos del servidor. Entra en la tuya y podrás
+  abrir tu página con un clic.
+</div>
+
+<h2>3. Así debe quedar tu página</h2>
+<div class="ejemplo">
+  <h3>Mi página de ejemplo &mdash; García</h3>
+  <p style="margin:4px 0">4º ESO &middot; Servidor y redes</p>
+  <p style="margin:4px 0">Me llamo Elena García y esto es una prueba de lo que he subido
+  al servidor de clase.</p>
+</div>
+<p style="font-size:15px;color:#555;margin-top:8px">
+  (Así se verá la tuya: título, tus datos y los colores que elijas.)</p>
+
+<h2>4. El panel del servidor</h2>
+<p>Para la parte F de la actividad entra en el panel de administración:</p>
+<p><a href="https://raspberrypi.local:9090"><span class="url">https://raspberrypi.local:9090</span></a>
+ &mdash; usuario <code>alumnos</code>, contraseña <code>alumnos</code>.
+Aviso de certificado: <i>Avanzado</i> &rarr; <i>Continuar</i>.</p>
+
+
+</main>
+<footer class="pie-nuevo">
+  <div class="pie-cols">
+    <div>
+      <h2>Servidor de clase</h2>
+      <p>Raspberry Pi conectada al aula de inform&aacute;tica: publica el material del
+      curso y recibe los trabajos que sub&eacute;is.</p>
+      <p class="nota">Curso 2026&ndash;2027 &middot; disponible en la red del centro
+      (puerto 80).</p>
+    </div>
+    <div>
+      <h2>Materias</h2>
+      <ul>
+        <li><a href="/polos-creativos/">Polos creativos</a></li>
+        <li><a href="/comercio-electronico/">Comercio electr&oacute;nico</a></li>
+        <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Uso diario</h2>
+      <ul>
+        <li><a href="/entregas.html">Entregas de los alumnos</a></li>
+        <li><a href="/historial.html">Historial de entregas</a></li>
+        <li><a href="/avisos/">Avisos</a></li>
+        <li><a href="/calendario/">Calendario de plazos</a></li>
+        <li><a href="/listado/">Listado de archivos</a></li>
+        <li><a href="/comercio-electronico/tema3/resumen/">Hoja de resumen</a></li>
+        <li><a href="/#novedades">Novedades</a></li>
+        <li><a href="/poloscreativos/">Trabajos publicados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>C&oacute;mo conectarte</h2>
+      <ul>
+        <li>Navegador: <a href="/">raspberrypi.local</a></li>
+        <li>FTP: puerto 21</li>
+        <li>Panel de administraci&oacute;n: puerto 9090</li>
+      </ul>
+      <p class="nota">Las credenciales est&aacute;n en el <code>LEEME</code> de
+      <a href="/polos-creativos/">Polos creativos</a>.</p>
+    </div>
+  </div>
+  <div class="pie-final">
+    Servidor Raspberry Pi del aula de inform&aacute;tica &middot; Curso 2026&ndash;2027<br>
+    Actividad de 65 minutos &middot; FileZilla (FTP, puerto 21) + Cockpit (puerto 9090) + esta web (puerto 80) &middot; <b>&Uacute;ltima actualizaci&oacute;n: 10 de diciembre de 2026</b>
+  </div>
+</footer>
+
+</body>
+</html>

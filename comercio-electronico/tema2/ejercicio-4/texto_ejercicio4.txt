@@ -1,0 +1,165 @@
+========================================================================
+ EXERCICIO 4 DE LaTeX  ·  Tema 2  ·  Comercio electrónico
+========================================================================
+
+TEMA: CREACIÓN DUNHA CARTA COMERCIAL EN LaTeX (Clase letter)
+Neste exercicio vas redactar e maquetar unha carta comercial profesional
+utilizando a clase "letter" de LaTeX. Aplicarás os comandos que aparecen
+subliñados en amarelo no documento "latexsheet modificado.pdf". O obxectivo
+é que o teu documento final sexa profesional, coherente e cumpra con
+todos os requisitos formais e de formato que se detallan a continuación.
+
+MATERIAL QUE TES NESTA CARPETA:
+  - Formato carta basica.tex      -> plantilla base de partida
+  - Ejercicio 4 - Carta comercial.pdf -> enunciado completo e rúbrica
+  - Carta comercial modelo resolto.pdf -> exemplo de referencia
+  - texto_ejercicio4.txt          -> este arquivo con todas as instrucións
+
+COMO SE FAI (PASO A PASO):
+  1. Abre a plantilla "Formato carta basica.tex" no teu editor (Overleaf,
+     TeXstudio, etc.).
+  2. Substitúe os datos do remitente, destinatario e data polos facilitados
+     máis abaixo.
+  3. Redacta o corpo da carta respectando o mínimo de 4 parágrafos e 250
+     palabras.
+  4. Insire a táboa de artigos co contorno \begin{tabular}...\end{tabular}
+     e os cálculos exactos de prezos, descontos e IVE.
+  5. Insire a lista de catro condicións xerais co contorno \begin{enumerate}.
+  6. Aplica os formatos de texto esixidos: negrita (\textbf), cursiva
+     (\textit), subliñado (\underline) e caracteres de escape (\%).
+  7. Engade a posdata comercial (\ps{...}).
+  8. Compila en PDF e comproba que non haxa erros nin desbordamentos.
+
+========================================================================
+ 1. CONTEXTO EMPRESARIAL E ASUNTO DA CARTA
+========================================================================
+
+Traballas no departamento de Vendas e E-commerce da empresa distribuidora
+"GaliciaTech Distribucións S.L." (Ourense). A empresa cliente "Comercio e
+Modas do Noroeste S.L." (Santiago de Compostela) solicitou un orzamento
+formal para adquirir equipamento informático e material de embalaxe
+sostible co gallo do lanzamento da súa nova tenda en liña.
+
+Debes redactar a carta de resposta enviándolles a proposta económica
+detallada con prezos especiais de distribución B2B.
+
+========================================================================
+ 2. DATOS QUE DEBES EMPREGAR
+========================================================================
+
+REMITENTE (\address):
+  GaliciaTech Distribucións S.L. · CIF: B-36894521
+  Rúa do Comercio Dixital, 14, Polígono de San Cibrao
+  32901 Ourense · Tel.: 988 21 45 78 · vendas@galiciatech.gal
+
+ASINANTE (\signature):
+  O teu nome e apelidos
+  Responsable do Departamento de Vendas B2B e E-commerce
+
+DESTINATARIO (\begin{letter}):
+  D. Marcos Varela Pereira
+  Director de Compras
+  Comercio e Modas do Noroeste S.L.
+  Avenida de Rosalía de Castro, 82, 1º B
+  15706 Santiago de Compostela
+
+DATA E LUGAR:
+  Ourense, 18 de novembro de 2026 (ou \today)
+
+ASUNTO E REFERENCIA:
+  Oferta comercial e orzamento para equipamento de tenda en liña
+  (Ref.: ORZ-2026/894)
+
+ARTIGOS DO ORZAMENTO (TÁBOA CON TABULAR):
+  - Lector láser 2D USB/Wireless para almacén:
+    5 unidades | 45,00 €/ud | Total: 225,00 €
+  - Impresora térmica de etiquetas para paquetería:
+    3 unidades | 120,00 €/ud | Total: 360,00 €
+  - Caixas de cartón reciclado reforzado (pack 100):
+    10 packs | 35,00 €/pack | Total: 350,00 €
+  - Rolos de cinta adhesiva kraft ecolóxica (pack 36):
+    4 packs | 28,00 €/pack | Total: 112,00 €
+  -------------------------------------------------------------
+  * Subtotal bruto: 1.047,00 €
+  * Desconto comercial de benvida B2B (10%): -104,70 €
+  * Base impoñible: 942,30 €
+  * IVE aplicable (21%): 197,88 €
+  * IMPORTE TOTAL: 1.140,18 €
+
+EXPLICACIÓN PASO A PASO: COMO FACER A TÁBOA E FUSIONAR CELAS
+  Esta táboa ten 4 columnas:
+    \begin{tabular}{|l|c|r|r|}
+    - |  -> liña vertical
+    - l  -> aliñada á esquerda (descrición)
+    - c  -> centrada (cantidade)
+    - r  -> aliñadas á dereita (prezos e totais)
+
+  Nas filas de artigos estándar tes 4 celas separadas por 3 signos '&':
+    Lector láser... & 5 uds. & 45,00 € & 225,00 € \\
+
+  Nas filas de totais (Subtotal, Desconto, Base, IVE, Total), fusionamos
+  as 3 primeiras columnas nunha soa usando:
+    \multicolumn{número_columnas}{aliñación_e_bordes}{texto}
+
+  Exemplo concreto da fila do Subtotal:
+    \multicolumn{3}{|l|}{\textbf{Subtotal bruto}} & 1.047,00 € \\
+
+  Onde:
+    - {3}   -> fusionamos as columnas 1, 2 e 3 nunha soa
+    - {|l|} -> o texto aliñado á esquerda con liñas verticais aos lados
+    - &     -> pasa á cuarta columna (onde vai o prezo)
+    - 1.047,00 € \\ -> o importe da última columna e o salto de fila
+
+  REGRA DE OURO: En cada fila a suma de columnas normais máis as
+  columnas fusionadas debe sumar SEMPRE 4 (neste caso: 3 + 1 = 4).
+  Por iso, tras o \multicolumn só se pon un único '&'.
+
+CONDICIÓNS XERAIS (LISTA NUMERADA):
+  1. Prazo de entrega: 24 a 48 horas laborables no almacén do cliente
+     mediante transporte urxente garantido.
+  2. Portes e transporte: Gratuitos en toda Galicia ao superar a base
+     impoñible de 300,00 €.
+  3. Forma de pagamento: Transferencia bancaria a 30 días dende factura,
+     ou pasarela dixital con 2% de desconto por pronto pagamento.
+  4. Garantía e soporte: 3 anos de garantía oficial nos equipos con
+     substitución inmediata en caso de avaría técnica.
+
+POSDATA (\ps):
+  Lembramos que o orzamento ten unha vixencia de 30 días (ata o 18 de
+  decembro de 2026). Se confirman o pedido antes do 30 de novembro,
+  recibirán sen custe adicional un lector láser 2D extra de cortesía.
+
+========================================================================
+ 3. REQUISITOS MÍNIMOS OBRIGATORIOS
+========================================================================
+
+ESTRUTURA:
+  [X] Clase letter: \documentclass[a4paper,12pt]{letter}
+  [X] Paquetes: \usepackage[galician]{babel}, utf8 inputenc, T1 fontenc
+  [X] Comandos obrigatorios: \address, \signature, \begin{letter},
+      \opening, \closing, \ps
+
+TEXTO E REDACCIÓN:
+  [X] Mínimo de 4 parágrafos completos:
+      - Parágrafo 1: Apertura, referencia ao 10 de novembro e agradecemento.
+      - Parágrafo 2: Explicación da oferta e introdución á táboa.
+      - Parágrafo 3: Detalle das condicións comerciais e loxísticas.
+      - Parágrafo 4: Peche, invitación a pechar o pedido e despedida.
+  [X] Mínimo de 250 palabras de texto redactado (sen contar números de táboa).
+
+COMANDOS DE FORMATO (Folla de comandos):
+  [X] Negrita (\textbf{...}): polo menos 3 veces.
+  [X] Cursiva (\textit{...}): polo menos 2 veces.
+  [X] Subliñado (\underline{...}): polo menos 1 vez.
+  [X] Táboa (\begin{tabular}): con liñas \hline, columnas aliñadas (l, c, r)
+      e desglose completo de prezos e IVE.
+  [X] Centrado (\begin{center}): para centrar a táboa do orzamento.
+  [X] Lista (\begin{enumerate} ou \begin{itemize}): para as 4 condicións.
+  [X] Escapes especiais: \% para porcentaxes e guión medio -- para rangos.
+
+========================================================================
+ 4. ENTREGA DO EXERCICIO
+========================================================================
+Debes entregar na plataforma dous ficheiros co teu nome:
+  - Carta_comercial_Apelido_Nome.tex
+  - Carta_comercial_Apelido_Nome.pdf

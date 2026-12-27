@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="/js/navegacion.js" defer></script>
+<title>Fotos del ejercicio &mdash; Tema 3 &mdash; Comercio electr&oacute;nico</title>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="menu" aria-label="Men&uacute; principal">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Men&uacute; <span aria-hidden="true">&#9662;</span></button>
+  <ul id="menu-principal">
+    <li><a href="/">Inicio</a></li>
+    <li class="desplegable">
+      <a href="/polos-creativos/">Polos creativos</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-polos" aria-label="Mostrar u ocultar submen&uacute; de Polos creativos"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-polos">
+        <li><a href="/polos-creativos/">La actividad</a></li>
+        <li><a href="/poloscreativos/">Trabajos de los alumnos</a></li>
+      </ul>
+    </li>
+    <li class="desplegable">
+      <a href="/comercio-electronico/" class="seccion">Comercio electr&oacute;nico</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-comercio" aria-label="Mostrar u ocultar submen&uacute; de Comercio electr&oacute;nico"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-comercio">
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/" class="activo" aria-current="page">Tema 3 &mdash; HTML</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/entregas.html">Entregas</a></li>
+      </ul>
+    </li>
+    <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+    <li><a href="/calendario/">Calendario</a></li>
+    <li><a href="/avisos/">Avisos</a></li>
+    <li><a href="/listado/">Listado</a></li>
+    <li><a href="/historial.html">Historial</a></li>
+  </ul>
+</nav>
+
+<header class="cabecera">
+  <h1>Comercio electr&oacute;nico</h1>
+  <p>Tema 3 &mdash; Ejercicio: fotos para insertar &mdash; Curso 2026&ndash;2027</p>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<p class="migas"><a href="/">Inicio</a> &rsaquo; <a href="/comercio-electronico/">Comercio electr&oacute;nico</a> &rsaquo; <a href="/comercio-electronico/tema3/">Tema 3</a> &rsaquo; <a href="/comercio-electronico/tema3/ejercicio/">Ejercicio</a> &rsaquo; fotos</p>
+<p class="volver"><a href="/comercio-electronico/tema3/ejercicio/">&larr; Volver al ejercicio</a> &middot;
+<a href="/comercio-electronico/tema3/">&larr; Volver a la introducci&oacute;n a HTML</a></p>
+
+<h2>Fotos del ejercicio</h2>
+
+<p>Cuatro fotos para insertar en tu p&aacute;gina con <code>&lt;img src="..." alt="..."&gt;</code>.
+<b>Descarga las cuatro</b> (haz clic en el nombre) y gu&aacute;rdalas en <b>la misma carpeta</b> que tu
+archivo <code>ejercicio.html</code>, con estos mismos nombres: <code>foto1.jpg</code>,
+<code>foto2.jpg</code>, <code>foto3.jpg</code> y <code>foto4.jpg</code>.</p>
+
+<table>
+  <tr><th scope="col">Vista previa</th><th scope="col">Archivo</th><th scope="col">Qu&eacute; muestra</th></tr>
+  <tr>
+    <td style="width:22%"><img src="foto1.jpg" alt="Compra en l&iacute;nea desde el trabajo con tarjeta de cr&eacute;dito" width="170" style="border:1px solid #c9d2da"></td>
+    <td style="width:26%"><a href="foto1.jpg"><code>foto1.jpg</code></a></td>
+    <td style="width:52%">Compra en l&iacute;nea desde el trabajo con tarjeta de cr&eacute;dito</td>
+  </tr>
+  <tr>
+    <td style="width:22%"><img src="foto2.jpg" alt="Abandono del carrito de compra en las compras en l&iacute;nea" width="170" style="border:1px solid #c9d2da"></td>
+    <td style="width:26%"><a href="foto2.jpg"><code>foto2.jpg</code></a></td>
+    <td style="width:52%">Abandono del carrito de compra en las compras en l&iacute;nea</td>
+  </tr>
+  <tr>
+    <td style="width:22%"><img src="foto3.jpg" alt="Privacidad y protecci&oacute;n de datos en las compras en l&iacute;nea" width="170" style="border:1px solid #c9d2da"></td>
+    <td style="width:26%"><a href="foto3.jpg"><code>foto3.jpg</code></a></td>
+    <td style="width:52%">Privacidad y protecci&oacute;n de datos en las compras en l&iacute;nea</td>
+  </tr>
+  <tr>
+    <td style="width:22%"><img src="foto4.jpg" alt="Usuario conversando con un chatbot de inteligencia artificial" width="170" style="border:1px solid #c9d2da"></td>
+    <td style="width:26%"><a href="foto4.jpg"><code>foto4.jpg</code></a></td>
+    <td style="width:52%">Usuario conversando con un chatbot de inteligencia artificial</td>
+  </tr>
+</table>
+
+<div class="consejo">
+  <b>Truco:</b> en tu c&oacute;digo, <code>src</code> es el nombre del archivo y <code>alt</code> es el
+  texto que se muestra si la foto no carga (tambi&eacute;n lo leen las personas ciegas).
+  Ejemplo: <code>&lt;img src="foto1.jpg" alt="Compra con tarjeta de cr&eacute;dito"&gt;</code>.
+  Si prefieres, descarga <a href="../ejercicio-completo.zip"><b>todo el ejercicio en un ZIP</b></a>
+  (texto + fotos).
+</div>
+
+<footer class="pie">
+  Servidor Raspberry Pi del aula de inform&aacute;tica &middot; Curso 2026&ndash;2027<br>
+  Comercio electr&oacute;nico &middot; Tema 3 &middot; Fotos del ejercicio
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[galician]{babel}
+\usepackage{geometry}
+\geometry{left=1.7cm, right=1.7cm, top=1.6cm, bottom=1.6cm}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{tcolorbox}
+\usepackage{lastpage}
+
+% Configuración de cores corporativas
+\definecolor{primary}{RGB}{18, 52, 86}
+\definecolor{secondary}{RGB}{41, 128, 185}
+\definecolor{lightgray}{RGB}{246, 248, 251}
+\definecolor{darkgray}{RGB}{70, 74, 78}
+\definecolor{codebg}{RGB}{240, 243, 246}
+
+% Cabeceira e pé de páxina dinámico
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{1º GMAC -- Comercio Electrónico}}
+\fancyhead[C]{\small Tema 2: Linguaxes de marcado}
+\fancyhead[R]{\small Curso 2026-2027}
+\fancyfoot[L]{\small\textcolor{darkgray}{Exercicio 4: Carta comercial en \LaTeX}}
+\fancyfoot[R]{\small Páxina \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Formato dos títulos de sección
+\titleformat{\section}
+  {\normalsize\bfseries\color{primary}}
+  {\thesection.}{0.4em}{}
+  [{\color{primary}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+
+\titleformat{\subsection}
+  {\small\bfseries\color{secondary}}
+  {\thesubsection.}{0.3em}{}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+
+% Axuste estrito de separación nas listas estándar
+\let\olditemize\itemize
+\renewcommand{\itemize}{\olditemize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}}
+\let\oldenumerate\enumerate
+\renewcommand{\enumerate}{\oldenumerate\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}}
+
+\begin{document}
+
+% Cabeceira do documento
+\begin{center}
+    {\Large\bfseries\color{primary} Exercicio 4: Creación dunha Carta Comercial en \LaTeX}\\[0.15cm]
+    {\normalsize\color{secondary}\textbf{Módulo: Comercio Electrónico · 1º Grao Medio en Actividades Comerciais}}\\[0.1cm]
+    {\footnotesize\textbf{Tema 2: Linguaxes de marcado · Curso 2026-2027}}\\[0.2cm]
+\end{center}
+
+\begin{tcolorbox}[colback=lightgray,colframe=primary,arc=1.5mm,boxrule=0.7pt,top=1.5mm,bottom=1.5mm,title=\footnotesize\textbf{Información xeral e obxectivo da actividade}]
+\footnotesize
+\textbf{Documento base:} \texttt{Formato carta basica.tex} (facilitado nesta mesma carpeta de traballo).\\
+\textbf{Folla de comandos de consulta:} \texttt{latexsheet modificado.pdf} (comandos subliñados en amarelo).\\
+\textbf{Obxectivo:} Redixir e maquetar en \LaTeX\ unha carta mercantil profesional empregando a clase \texttt{letter}, aplicando os comandos de formato de texto, táboas con \texttt{tabular}, celas combinadas (\texttt{\textbackslash multicolumn}), listas e aliñación traballados na materia.
+\end{tcolorbox}
+
+\vspace{-0.15cm}
+
+\section{Contexto empresarial e asunto da carta}
+Traballas no departamento de Vendas e E-commerce da distribuidora maiorista \textbf{GaliciaTech Distribucións S.L.} (Polígono de San Cibrao, Ourense). A empresa cliente \textbf{Comercio e Modas do Noroeste S.L.} (Santiago de Compostela) solicitou á túa compañía un \textbf{orzamento formal} de equipamento loxístico e material de embalaxe sostible para o lanzamento da súa nova tenda en liña. Debes redactar e maquetar en \LaTeX\ a carta comercial de resposta coa proposta económica detallada.
+
+\section{Datos obrigatorios que debes incluír na carta}
+Debes utilizar con exactitude os seguintes datos para cubrir os campos do preámbulo e o corpo da carta:
+
+\subsection{Identificación das partes e encabezamento}
+\begin{itemize}
+    \item \textbf{Remitente (\texttt{\textbackslash address}):} \textit{GaliciaTech Distribucións S.L.} (CIF: B-36894521)\\
+          Rúa do Comercio Dixital, 14, Polígono de San Cibrao, 32901 Ourense\\
+          Tel.: 988 21 45 78 · Correo: \texttt{vendas@galiciatech.gal}
+    \item \textbf{Asinante (\texttt{\textbackslash signature}):} O teu propio nome e apelidos, seguido do teu cargo oficial: \textit{Responsable de Vendas B2B e E-commerce}.
+    \item \textbf{Destinatario (\texttt{\textbackslash begin\{letter\}}):} D. Marcos Varela Pereira (Director de Compras) · \textit{Comercio e Modas do Noroeste S.L.} · Avenida de Rosalía de Castro, 82, 1º B, 15706 Santiago de Compostela.
+    \item \textbf{Data e lugar:} Ourense, á data actual (empregando o comando \texttt{\textbackslash today} ou data formal).
+    \item \textbf{Asunto da carta:} Oferta comercial e orzamento para equipamento de tenda en liña (\textbf{Ref.: ORZ-2026/894}).
+\end{itemize}
+
+\subsection{Proposta económica e artigos orzados}
+Debes incorporar no corpo da carta unha táboa elaborada co contorno \texttt{tabular} co seguinte desglose:
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{|l|c|r|r|}
+\hline
+\textbf{Descrición do artigo / Concepto} & \textbf{Cantidade} & \textbf{Prezo Unit.} & \textbf{Total} \\
+\hline
+Lector láser 2D USB/Wireless para almacén & 5 uds. & 45,00 € & 225,00 € \\
+Impresora térmica de etiquetas para paquetería & 3 uds. & 120,00 € & 360,00 € \\
+Caixas de cartón reciclado reforzado (pack 100) & 10 packs & 35,00 € & 350,00 € \\
+Rolos de cinta adhesiva kraft ecolóxica (pack 36) & 4 packs & 28,00 € & 112,00 € \\
+\hline
+\multicolumn{3}{|l|}{\textbf{Subtotal bruto}} & 1.047,00 € \\
+\multicolumn{3}{|l|}{\textbf{Desconto comercial de benvida B2B (10\%)}} & -104,70 € \\
+\hline
+\multicolumn{3}{|l|}{\textbf{Base impoñible}} & 942,30 € \\
+\multicolumn{3}{|l|}{\textbf{IVE aplicable (21\%)}} & 197,88 € \\
+\hline
+\multicolumn{3}{|l|}{\textbf{IMPORTE TOTAL DO ORZAMENTO}} & \textbf{1.140,18 €} \\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+\subsection{Explicación técnica: Como construír esta táboa e combinar celas}
+
+Esta táboa é máis avanzada que as táboas sinxelas vistas anteriormente porque inclúe \textbf{celas combinadas} nas filas de totais (onde o texto ocupa tres columnas xuntas). A continuación explícase paso a paso como funciona a súa estrutura:
+
+\begin{enumerate}
+    \item \textbf{Declaración de columnas e bordes (\texttt{\textbackslash begin\{tabular\}\{|l|c|r|r|\}}):}
+    \begin{itemize}
+        \item As barras verticais \texttt{|} indican que queremos liñas verticais de separación.
+        \item As letras definen a aliñación de cada unha das \textbf{4 columnas}:
+        \begin{itemize}
+            \item \texttt{l} (\textit{left}): primeira columna aliñada á esquerda (descrición do produto).
+            \item \texttt{c} (\textit{center}): segunda columna centrada (cantidade de unidades).
+            \item \texttt{r} (\textit{right}): terceira e cuarta columnas aliñadas á dereita (prezos numéricos e importes en euros).
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{Separadores de celas e salto de fila:}
+    \begin{itemize}
+        \item O símbolo \texttt{\&} separa unha cela da seguinte na mesma fila. Como a táboa ten 4 columnas, nunha fila estándar precísanse exactamente \textbf{3 signos \texttt{\&}}.
+        \item A dobre barra invertida \texttt{\textbackslash\textbackslash} marca o final dunha fila e salta á seguinte.
+        \item A orde \texttt{\textbackslash hline} debuxa unha liña horizontal divisoria entre filas.
+    \end{itemize}
+
+    \item \textbf{Como fusionar columnas: o comando \texttt{\textbackslash multicolumn}:}
+    Nas filas de totais (\textit{Subtotal}, \textit{Desconto}, \textit{Base}, \textit{IVE} e \textit{Total}), non ten sentido ter 4 columnas separadas, senón que queremos que o texto ocupe o espazo das tres primeiras columnas xuntas e que o importe vaia na cuarta. Para conseguilo emprégase a instrución:
+    \begin{center}
+    \texttt{\textbackslash multicolumn\{número\_columnas\}\{aliñación\_e\_bordes\}\{texto\}}
+    \end{center}
+
+    Vexamos o exemplo exacto da fila do Subtotal:
+    \begin{center}
+    \small\texttt{\textbackslash multicolumn\{3\}\{|l|\}\{\textbackslash textbf\{Subtotal bruto\}\} \& 1.047,00 € \textbackslash\textbackslash}
+    \end{center}
+    \begin{itemize}
+        \item \textbf{\texttt{\{3\}}:} Indica cantas columnas fusionamos nunha soa (as columnas 1, 2 e 3).
+        \item \textbf{\texttt{\{|l|\}}:} Especifica o formato desa cela fusionada: texto á esquerda (\texttt{l}) e con liñas verticais (\texttt{|}) aos lados para manter o cadro pechado.
+        \item \textbf{\texttt{\{\textbackslash textbf\{Subtotal bruto\}\}}:} O texto que se mostrará dentro da cela combinada.
+        \item \textbf{\texttt{\&}:} Separa esta cela combinada (que xa vale por 3) da cuarta columna onde vai o prezo.
+        \item \textbf{\texttt{1.047,00 € \textbackslash\textbackslash}:} O valor da última columna e o remate da fila.
+    \end{itemize}
+\end{enumerate}
+
+\begin{tcolorbox}[colback=codebg,colframe=secondary,arc=1.5mm,boxrule=0.6pt,top=1.5mm,bottom=1.5mm,title=\footnotesize\textbf{Regra de ouro para non cometer erros co \textbackslash multicolumn}]
+\footnotesize
+En calquera fila dunha táboa en \LaTeX, \textbf{a suma de columnas normais máis as columnas fusionadas debe dar SEMPRE o total de columnas declaradas} (neste caso: $3 + 1 = 4$). Por esa razón, tras o \texttt{\textbackslash multicolumn\{3\}\{...\}\{...\}} só se pon \textbf{un único \texttt{\&}}, que nos sitúa directamente na 4ª e última columna da táboa.
+\end{tcolorbox}
+
+\subsection{Condicións comerciais e loxísticas}
+A carta debe recoller as seguintes catro condicións xerais organizadas nunha lista:
+\begin{enumerate}
+    \item \textbf{Prazo de entrega:} 24 a 48 horas laborables no seu almacén mediante transporte urxente garantido.
+    \item \textbf{Portes e transporte:} Gratuitos ao superar a base impoñible de 300,00 €.
+    \item \textbf{Forma de pagamento:} Transferencia bancaria a 30 días dende a factura, ou pasarela telemática con 2\% de desconto por pronto pagamento.
+    \item \textbf{Garantía e servizo técnico:} 3 anos de garantía oficial nos equipos con substitución inmediata.
+\end{enumerate}
+
+\subsection{Posdata (\texttt{\textbackslash ps})}
+A carta debe incluír unha posdata indicando que a oferta ten unha \underline{vixencia de 30 días} (ata o 18 de decembro de 2026), e que se confirman o pedido antes do remate deste mes recibirán sen custe un lector láser 2D de cortesía.
+
+\newpage
+\section{Requisitos mínimos da carta (Estrutura e elementos de \LaTeX)}
+A carta entregada polo alumnado debe cumprir rigorosamente os seguintes mínimos:
+\begin{enumerate}
+    \item \textbf{Estrutura formal da clase \texttt{letter}:}\\
+          Declaración \texttt{\textbackslash documentclass[a4paper,12pt]\{letter\}}, preámbulo con \texttt{babel} (\texttt{galician}), \texttt{inputenc} (\texttt{utf8}), \texttt{fontenc} (\texttt{T1}) e ordes específicas obrigatorias: \texttt{\textbackslash address}, \texttt{\textbackslash signature}, \texttt{\textbackslash begin\{letter\}}, \texttt{\textbackslash opening}, \texttt{\textbackslash closing} e \texttt{\textbackslash ps}.
+    \item \textbf{Extensión e calidade da redacción:} Mínimo de \textbf{4 parágrafos} completos e coherentes no corpo da carta (Apertura e agradecemento, Proposta económica e introdución á táboa, Condicións comerciais e peche con chamada á acción). Mínimo de \textbf{250 palabras} de texto redactado (sen contar cabeceiras nin números da táboa).
+    \item \textbf{Comandos obrigatorios da folla de referencia (\texttt{latexsheet modificado.pdf}):}
+    \begin{itemize}
+        \item \textbf{Texto en negrita (\texttt{\textbackslash textbf\{...\}}):} Empregar polo menos \textbf{3 veces} para destacar importes ou conceptos crave.
+        \item \textbf{Texto en cursiva (\texttt{\textbackslash textit\{...\}}):} Empregar polo menos \textbf{2 veces} (termos técnicos, marcas ou locucións).
+        \item \textbf{Texto subliñado (\texttt{\textbackslash underline\{...\}}):} Empregar polo menos \textbf{1 vez} (para a data de vixencia ou aviso especial).
+        \item \textbf{Táboa (\texttt{tabular}) e celas combinadas (\texttt{\textbackslash multicolumn}):} Inserir a táboa do orzamento con columnas aliñadas (\texttt{l}, \texttt{c}, \texttt{r}), liñas divisorias (\texttt{\textbackslash hline}), cálculo do IVE e celas combinadas para os subtotais e totais.
+        \item \textbf{Aliñación centrada (\texttt{\textbackslash begin\{center\}}):} Centrar a táboa do orzamento.
+        \item \textbf{Lista (\texttt{itemize} ou \texttt{enumerate}):} Para as catro condicións xerais de venda.
+        \item \textbf{Caracteres especiais e escapes:} Empregar correctamente o escape de porcentaxe (\texttt{\textbackslash\%}) para os descontos e o IVE, así como o guión medio (\texttt{--}) para os rangos numéricos.
+    \end{itemize}
+\end{enumerate}
+
+\section{Instrucións de traballo e entrega}
+\begin{enumerate}
+    \item Parte do modelo base \texttt{Formato carta basica.tex} dispoñible nesta mesma carpeta.
+    \item Completa os datos do remitente, destinatario e redacta o corpo da carta respectando todos os datos e requisitos.
+    \item Compila o documento en \LaTeX\ e verifica que o resultado visual sexa equilibrado e non conteña erros de sintaxe.
+    \item \textbf{Arquivos de entrega obrigatorios:} Ficheiro fonte: \texttt{Carta\_comercial\_Apelido\_Nome.tex} e Documento compilado: \texttt{Carta\_comercial\_Apelido\_Nome.pdf}. Sube ambos ficheiros á plataforma virtual do curso antes da data límite.
+\end{enumerate}
+
+\section{Rúbrica de avaliación (Cualificación máxima: 10 puntos)}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{|l|p{11.2cm}|c|}
+\hline
+\textbf{Criterio} & \textbf{Descrición do nivel de logro} & \textbf{Puntos} \\
+\hline
+\textbf{Estrutura \texttt{letter}} & Uso correcto de \texttt{\textbackslash address}, \texttt{\textbackslash signature}, \texttt{\textbackslash opening}, \texttt{\textbackslash closing} e \texttt{\textbackslash ps}. Preámbulo con paquetes en galego. & \textbf{2,0} \\
+\hline
+\textbf{Redacción e contido} & Cumprimento dos 4 parágrafos e mínimo de 250 palabras. Ton comercial profesional, sen faltas e cos datos esixidos. & \textbf{2,5} \\
+\hline
+\textbf{Maquetación da táboa} & Uso de \texttt{tabular}, aliñación de columnas, liñas \texttt{\textbackslash hline}, \texttt{\textbackslash multicolumn} para os totais e cálculos exactos. & \textbf{2,5} \\
+\hline
+\textbf{Comandos de formato} & Emprego correcto de negrita (\texttt{\textbackslash textbf}), cursiva (\texttt{\textbackslash textit}), subliñado (\texttt{\textbackslash underline}), lista e escapes (\texttt{\textbackslash\%}). & \textbf{1,5} \\
+\hline
+\textbf{Compilación e deseño} & O ficheiro compila de forma limpa en \LaTeX, con marxes equilibradas e presentación visual profesional. & \textbf{1,5} \\
+\hline
+\multicolumn{2}{|l|}{\textbf{TOTAL}} & \textbf{10,0} \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{document}

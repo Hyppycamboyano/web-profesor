@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="/js/navegacion.js" defer></script>
+<title>Ejercicio 2 &mdash; Ficha de producto &mdash; Tema 3 &mdash; Comercio electr&oacute;nico</title>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="menu" aria-label="Men&uacute; principal">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Men&uacute; <span aria-hidden="true">&#9662;</span></button>
+  <ul id="menu-principal">
+    <li><a href="/">Inicio</a></li>
+    <li class="desplegable">
+      <a href="/polos-creativos/">Polos creativos</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-polos" aria-label="Mostrar u ocultar submen&uacute; de Polos creativos"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-polos">
+        <li><a href="/polos-creativos/">La actividad</a></li>
+        <li><a href="/poloscreativos/">Trabajos de los alumnos</a></li>
+      </ul>
+    </li>
+    <li class="desplegable">
+      <a href="/comercio-electronico/" class="seccion">Comercio electr&oacute;nico</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-comercio" aria-label="Mostrar u ocultar submen&uacute; de Comercio electr&oacute;nico"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-comercio">
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/" class="activo" aria-current="page">Tema 3 &mdash; HTML</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/entregas.html">Entregas</a></li>
+      </ul>
+    </li>
+    <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+    <li><a href="/calendario/">Calendario</a></li>
+    <li><a href="/avisos/">Avisos</a></li>
+    <li><a href="/listado/">Listado</a></li>
+    <li><a href="/historial.html">Historial</a></li>
+  </ul>
+</nav>
+
+<header class="cabecera">
+  <h1>Comercio electr&oacute;nico</h1>
+  <p>Tema 3 &mdash; Ejercicio 2: ficha de producto &mdash; Curso 2026&ndash;2027</p>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<p class="migas"><a href="/">Inicio</a> &rsaquo; <a href="/comercio-electronico/">Comercio electr&oacute;nico</a> &rsaquo; <a href="/comercio-electronico/tema3/">Tema 3</a> &rsaquo; Ejercicio 2</p>
+<p class="volver"><a href="/comercio-electronico/tema3/">&larr; Volver a la introducci&oacute;n a HTML</a> &middot;
+<a href="/comercio-electronico/tema3/ejercicio-1/">&larr; Ejercicio 1</a></p>
+
+<h2>Ejercicio 2: la ficha de producto</h2>
+
+<p>En este ejercicio crear&aacute;s la <b>p&aacute;gina de un producto</b> de una tienda online, como las
+que hay en cualquier comercio electr&oacute;nico. Es el ejercicio <b>m&aacute;s completo</b> de HTML:
+usa casi todos los comandos de la
+<a href="/comercio-electronico/tema3/">introducci&oacute;n a HTML</a>, incluidos los que no se
+han usado a&uacute;n en los anteriores: <b>estructura sem&aacute;ntica</b> (<code>&lt;header&gt;</code>,
+<code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>,
+<code>&lt;footer&gt;</code>), <b>tablas</b>, <b>listas anidadas</b>, <b>citas</b>,
+<b>bloques de c&oacute;digo</b>, <b>entidades</b> y <b>comentarios</b>.</p>
+
+<div class="aviso">
+  <b>&iquest;Qu&eacute; hay que entregar?</b> Un archivo <code>ficha.html</code> dentro de tu carpeta,
+  con la estructura completa de la p&aacute;gina, la tabla de caracter&iacute;sticas convertida desde
+  los datos que hay abajo, listas, una cita, un bloque <code>&lt;pre&gt;</code> y entidades
+  HTML. <b>Todav&iacute;a sin estilos</b>: el color y los tipos de letra llegan en el
+  <a href="/comercio-electronico/tema3/ejercicio-3/">ejercicio 3</a>.
+</div>
+
+<h2>Documentos del ejercicio</h2>
+
+<table>
+  <tr>
+    <th scope="col" style="width:34%">Documento</th>
+    <th scope="col" style="width:46%">Para qu&eacute; sirve</th>
+    <th scope="col" style="width:20%">Tama&ntilde;o</th>
+  </tr>
+  <tr>
+    <td><a href="plantilla.html"><code>plantilla.html</code></a></td>
+    <td><b>Empieza aqu&iacute;:</b> estructura inicial de la p&aacute;gina con todas las zonas
+        marcadas y comentarios <code>&lt;!-- --&gt;</code> que indican qu&eacute; va en cada sitio.</td>
+    <td>3 KB</td>
+  </tr>
+  <tr>
+    <td><a href="/comercio-electronico/tema3/"><b>Introducci&oacute;n a HTML</b></a></td>
+    <td>Los <b>comandos b&aacute;sicos</b> con su explicaci&oacute;n y ejemplos: tu referencia.</td>
+    <td>web</td>
+  </tr>
+  <tr>
+    <td><a href="/comercio-electronico/tema3/estilos/"><b>Introducci&oacute;n a los estilos (CSS)</b></a></td>
+    <td>Para el siguiente ejercicio: c&oacute;mo se dan colores y formato a la p&aacute;gina.</td>
+    <td>web</td>
+  </tr>
+</table>
+
+<h2>Datos del producto</h2>
+
+<p>Estos son los datos que tendr&aacute;s que convertir en el contenido de tu p&aacute;gina.
+<b>C&oacute;pialos tal cual</b> (el texto est&aacute; en el bloque de abajo): el nombre, el precio y
+la descripci&oacute;n van en el texto de la p&aacute;gina, y la tabla se construye con los datos
+separados por la barra <code>|</code>.</p>
+
+<pre><code>PRODUCTO: Auriculares inal&aacute;mbricos &laquo;Vega 300&raquo;
+CATEGOR&Iacute;A: Sonido / Accesorios
+PRECIO: 49,99 &euro;  (IVA incluido, env&iacute;o gratis a partir de 40 &euro;)
+VALORACI&Oacute;N: 4,6 sobre 5 &mdash; 1.284 opiniones
+
+DESCRIPCI&Oacute;N: Los Vega 300 son unos auriculares ligeros, con 30 horas de
+bater&iacute;a y conexi&oacute;n Bluetooth 5.3. El micr&oacute;fono incluido reduce el ruido
+del fondo, por lo que sirven tanto para escuchar m&uacute;sica como para las
+clases en l&iacute;nea. Se doblan para guardarlos en el bolsillo.
+
+CARACTER&Iacute;STICAS (estos datos van a la tabla, separados con |):
+BATER&Iacute;A  |  30 horas de reproducci&oacute;n
+BLUETOOTH  |  versi&oacute;n 5.3
+MICR&Oacute;FONO  |  s&iacute;, con reducci&oacute;n de ruido
+PESO  |  240 gramos
+GARANT&Iacute;A  |  2 a&ntilde;os
+DISPONIBLE EN  |  negro | blanco | azul marino
+
+C&Oacute;DIGO PROMOCIONAL: VERANO10 &mdash; 10 % de descuento en la compra
+
+OPINI&Oacute;N DE UN CLIENTE: &laquo;Llevaba un mes us&aacute;ndolos a diario y la bater&iacute;a
+a&uacute;n aguanta varios d&iacute;as. El sonido es n&iacute;tido y pesan muy poco.&raquo; &mdash; Marta R.
+
+C&Oacute;MO COMPRAR (los 4 pasos): elige el producto, a&ntilde;ade al carrito, rellena
+los datos de env&iacute;o y paga. Despu&eacute;s recibir&aacute;s el pedido por correo.</code></pre>
+
+<h2>Instrucciones paso a paso</h2>
+
+<ol>
+  <li><b>Prepara la carpeta.</b> Crea una carpeta llamada <code>ficha-producto</code> y
+      guarda dentro el <code>plantilla.html</code>.</li>
+
+  <li><b>Abre la plantilla en Bluefish</b> (Archivo &rarr; Abrir) y en cuanto la abras
+      <b>gu&aacute;rdala con otro nombre</b> (Archivo &rarr; Guardar como&hellip;) llamada
+      <code>ficha.html</code>, para dejar la plantilla original intacta.</li>
+
+  <li><b>Completa el <code>&lt;head&gt;</code>.</b> El <code>&lt;title&gt;</code> debe llevar el
+      nombre del producto y <code>&lt;meta charset="utf-8"&gt;</code> no se quita nunca.</li>
+
+  <li><b>La cabecera y el men&uacute;.</b> En el <code>&lt;header&gt;</code> pon el nombre del
+      producto en un <code>&lt;h1&gt;</code> y, dentro del <code>&lt;nav&gt;</code>,
+      <b>tres enlaces</b> <code>&lt;a&gt;</code> (por ejemplo a esta web, al
+      <a href="/comercio-electronico/">inicio de Comercio electr&oacute;nico</a> y al
+      <a href="/comercio-electronico/tema3/">tema 3</a>). Pueden apuntar a secciones de
+      tu propia p&aacute;gina (usan el <code>#</code>) o a otras p&aacute;ginas del servidor.</li>
+
+  <li><b>El texto.</b> En el primer apartado escribe 2 o 3 p&aacute;rrafos <code>&lt;p&gt;</code>
+      con la descripci&oacute;n de arriba. Resalta lo importante con <code>&lt;strong&gt;</code>
+      y usa <code>&lt;em&gt;</code> para dar &eacute;nfasis. Divide una frase larga con un
+      <code>&lt;br&gt;</code>.</li>
+
+  <li><b>La tabla.</b> Convierte el bloque <i>CARACTER&Iacute;STICAS</i> en una tabla real:
+      <code>&lt;table&gt;</code> con un <code>&lt;caption&gt;</code> (&laquo;Caracter&iacute;sticas
+      t&eacute;cnicas&raquo;), una fila de cabecera <code>&lt;th&gt;</code> y las filas de datos
+      <code>&lt;tr&gt;</code> con <code>&lt;td&gt;</code>. Los valores separados por
+      <code>|</code> en la &uacute;ltima fila son <b>tres</b> celdas distintas.</li>
+
+  <li><b>Listas.</b> Haz una lista sin orden <code>&lt;ul&gt;</code> con los puntos fuertes
+      del producto y, <b>dentro de uno de sus <code>&lt;li&gt;</code></b>, otra
+      <code>&lt;ul&gt;</code> con los colores disponibles: eso es una <b>lista anidada</b>.
+      A continuaci&oacute;n, mete los 4 pasos de compra en una lista ordenada <code>&lt;ol&gt;</code>.</li>
+
+  <li><b>La cita.</b> La opini&oacute;n del cliente va en un <code>&lt;blockquote&gt;</code>, con el
+      nombre del autor en un p&aacute;rrafo aparte. Dentro del texto usa al menos un
+      <code>&lt;code&gt;</code> (por ejemplo para el c&oacute;digo <code>VERANO10</code>).</li>
+
+  <li><b>El bloque de c&oacute;digo.</b> El c&oacute;digo promocional y los pasos de compra se pueden
+      mostrar tal cual se escriben dentro de un bloque <code>&lt;pre&gt;&lt;code&gt;...&lt;/code&gt;&lt;/pre&gt;</code>,
+      que conserva los espacios y los saltos de l&iacute;nea.</li>
+
+  <li><b>Entidades HTML.</b> En tu c&oacute;digo deben aparecer al menos <b>tres entidades
+      distintas</b>: <code>&amp;euro;</code> (&euro;), <code>&amp;copy;</code> (&copy;),
+      <code>&amp;lt;</code> (&lt;), <code>&amp;amp;</code> (&amp;) o <code>&amp;ntilde;</code>
+      (&ntilde;). Recuerda: si quieres <b>mostrar</b> una etiqueta como texto, se escribe
+      con <code>&amp;lt;</code> y <code>&amp;gt;</code>.</li>
+
+  <li><b>Comentarios.</b> Deja al menos <b>tres comentarios</b> <code>&lt;!-- --&gt;</code>
+      en el c&oacute;digo explicando las zonas (no se ven en el navegador, solo en el c&oacute;digo
+      fuente).</li>
+
+  <li><b>Separadores y cierre.</b> Coloca <code>&lt;hr&gt;</code> entre las secciones
+      principales, a&ntilde;ade un <code>&lt;footer&gt;</code> con el copyright y guarda con
+      <b>Ctrl+S</b>. Abre <code>ficha.html</code> en el navegador y pulsa <b>F5</b> para
+      comprobarlo.</li>
+</ol>
+
+<h2>Comandos que debes usar</h2>
+
+<p>Este ejercicio recorre casi todo el listado de la
+<a href="/comercio-electronico/tema3/">introducci&oacute;n a HTML</a>:</p>
+
+<table>
+  <tr>
+    <th scope="col" style="width:32%">Comando</th>
+    <th scope="col" style="width:68%">Para qu&eacute; lo usas en este ejercicio</th>
+  </tr>
+  <tr><td><code>&lt;header&gt;</code> / <code>&lt;nav&gt;</code></td>
+      <td>Cabecera de la p&aacute;gina y bloque de men&uacute; con tus tres enlaces.</td></tr>
+  <tr><td><code>&lt;main&gt;</code> / <code>&lt;section&gt;</code></td>
+      <td>Contenido principal, dividido en apartados (descripci&oacute;n, caracter&iacute;sticas,
+          compra&hellip;), cada uno con su <code>&lt;h2&gt;</code>.</td></tr>
+  <tr><td><code>&lt;h1&gt;</code> &hellip; <code>&lt;h3&gt;</code></td>
+      <td>T&iacute;tulo principal y jerarqu&iacute;a de t&iacute;tulos dentro de los apartados.</td></tr>
+  <tr><td><code>&lt;p&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code></td>
+      <td>P&aacute;rrafos, saltos de l&iacute;nea y separadores entre secciones.</td></tr>
+  <tr><td><code>&lt;strong&gt;</code> / <code>&lt;em&gt;</code></td>
+      <td>Negrita con importancia y cursiva de &eacute;nfasis.</td></tr>
+  <tr><td><code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code>, <code>&lt;tr&gt;</code>,
+          <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td>
+      <td>La tabla de caracter&iacute;sticas t&eacute;cnicas del producto.</td></tr>
+  <tr><td><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code> / <code>&lt;li&gt;</code></td>
+      <td>Lista de puntos fuertes (con una <b>anidada</b> dentro) y lista numerada de
+          pasos de compra.</td></tr>
+  <tr><td><code>&lt;blockquote&gt;</code></td>
+      <td>La opini&oacute;n del cliente, con sangr&iacute;a a la izquierda.</td></tr>
+  <tr><td><code>&lt;pre&gt;</code> / <code>&lt;code&gt;</code></td>
+      <td>Bloque que conserva espacios y saltos, y texto de c&oacute;digo.</td></tr>
+  <tr><td><code>&lt;a href="..."&gt;</code></td>
+      <td>Los enlaces del men&uacute; y los enlaces dentro del texto.</td></tr>
+  <tr><td><code>&lt;div&gt;</code> / <code>&lt;span&gt;</code></td>
+      <td>Contenedor de bloque para agrupar algo y contenedor dentro de una l&iacute;nea
+          (por ejemplo el precio destacado).</td></tr>
+  <tr><td><code>&lt;footer&gt;</code></td>
+      <td>Pie de la p&aacute;gina con el copyright.</td></tr>
+  <tr><td><code>&lt;!-- --&gt;</code></td>
+      <td>Tres comentarios explicando el c&oacute;digo.</td></tr>
+  <tr><td>Entidades <code>&amp;euro;</code> <code>&amp;copy;</code> <code>&amp;lt;</code>...</td>
+      <td>S&iacute;mbolos que no se pueden escribir directamente o que deben verse como texto.</td></tr>
+</table>
+
+<h2>Requisitos para entregar</h2>
+
+<ul>
+  <li>Un archivo llamado <code>ficha.html</code> dentro de tu carpeta
+      <code>ficha-producto</code>.</li>
+  <li>Estructura completa: <code>&lt;!DOCTYPE html&gt;</code>,
+      <code>&lt;html lang="es"&gt;</code>, <code>&lt;head&gt;</code> con
+      <code>&lt;meta charset="utf-8"&gt;</code> y <code>&lt;title&gt;</code>, y
+      <code>&lt;body&gt;</code>.</li>
+  <li><b>Sin <code>&lt;style&gt;</code> ni CSS</b>: solo etiquetas HTML (los estilos son
+      del <a href="/comercio-electronico/tema3/ejercicio-3/">ejercicio 3</a>).</li>
+  <li><code>&lt;header&gt;</code> con un <code>&lt;h1&gt;</code> y un <code>&lt;nav&gt;</code>
+      con al menos <b>3 enlaces</b>.</li>
+  <li><code>&lt;main&gt;</code> con al menos <b>3 <code>&lt;section&gt;</code></b>, cada una
+      con su <code>&lt;h2&gt;</code>, y al menos un <code>&lt;h3&gt;</code> en toda la
+      p&aacute;gina.</li>
+  <li>Todo el texto de la descripci&oacute;n en p&aacute;rrafos, con <code>&lt;strong&gt;</code>,
+      <code>&lt;em&gt;</code> y al menos un <code>&lt;br&gt;</code>.</li>
+  <li>Una <b>tabla</b> con <code>&lt;caption&gt;</code>, una fila de <code>&lt;th&gt;</code>
+      y <b>al menos 6 filas</b> de datos (toda la informaci&oacute;n del bloque
+      <i>CARACTER&Iacute;STICAS</i>).</li>
+  <li>Una <b>lista anidada</b>: una <code>&lt;ul&gt;</code> con un <code>&lt;li&gt;</code>
+      que contenga otra <code>&lt;ul&gt;</code> dentro.</li>
+  <li>Una <b>lista ordenada</b> <code>&lt;ol&gt;</code> con los 4 pasos de compra.</li>
+  <li>Una <b>cita</b> <code>&lt;blockquote&gt;</code> con la opini&oacute;n del cliente.</li>
+  <li>Un bloque <code>&lt;pre&gt;&lt;code&gt;</code> con el c&oacute;digo promocional.</li>
+  <li>Al menos <b>3 entidades distintas</b> (<code>&amp;euro;</code>,
+      <code>&amp;copy;</code>, <code>&amp;lt;</code>&hellip;).</li>
+  <li>Al menos <b>3 comentarios</b> <code>&lt;!-- --&gt;</code> en el c&oacute;digo.</li>
+  <li>Un <code>&lt;footer&gt;</code> con el copyright, un <code>&lt;div&gt;</code> y un
+      <code>&lt;span&gt;</code> usados alg&uacute;n sitio de la p&aacute;gina.</li>
+  <li>Separadores <code>&lt;hr&gt;</code> entre las secciones principales.</li>
+  <li>Todos los <code>&lt;section&gt;</code> <b>cerrados</b> y las etiquetas emparejadas
+      (Bluefish las colorea: si algo queda rojo o distinto, hay un fallo).</li>
+</ul>
+
+<div class="consejo">
+  <b>Trucos:</b> guarda con frecuencia (<b>Ctrl+S</b>) y refresca el navegador con
+  <b>F5</b>. Si una etiqueta no se cierra, Bluefish la marca en otro color y la p&aacute;gina
+  se rompe desde ese punto: revisa desde ah&iacute;. Para copiar los datos del producto,
+  haz clic en el bloque de arriba, <b>Ctrl+A</b> y <b>Ctrl+C</b>.
+</div>
+
+
+</main>
+<footer class="pie-nuevo">
+  <div class="pie-cols">
+    <div>
+      <h2>Servidor de clase</h2>
+      <p>Raspberry Pi conectada al aula de inform&aacute;tica: publica el material del
+      curso y recibe los trabajos que sub&eacute;is.</p>
+      <p class="nota">Curso 2026&ndash;2027 &middot; disponible en la red del centro
+      (puerto 80).</p>
+    </div>
+    <div>
+      <h2>Materias</h2>
+      <ul>
+        <li><a href="/polos-creativos/">Polos creativos</a></li>
+        <li><a href="/comercio-electronico/">Comercio electr&oacute;nico</a></li>
+        <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Uso diario</h2>
+      <ul>
+        <li><a href="/entregas.html">Entregas de los alumnos</a></li>
+        <li><a href="/historial.html">Historial de entregas</a></li>
+        <li><a href="/avisos/">Avisos</a></li>
+        <li><a href="/calendario/">Calendario de plazos</a></li>
+        <li><a href="/listado/">Listado de archivos</a></li>
+        <li><a href="/comercio-electronico/tema3/resumen/">Hoja de resumen</a></li>
+        <li><a href="/#novedades">Novedades</a></li>
+        <li><a href="/poloscreativos/">Trabajos publicados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>C&oacute;mo conectarte</h2>
+      <ul>
+        <li>Navegador: <a href="/">raspberrypi.local</a></li>
+        <li>FTP: puerto 21</li>
+        <li>Panel de administraci&oacute;n: puerto 9090</li>
+      </ul>
+      <p class="nota">Las credenciales est&aacute;n en el <code>LEEME</code> de
+      <a href="/polos-creativos/">Polos creativos</a>.</p>
+    </div>
+  </div>
+  <div class="pie-final">
+    Servidor Raspberry Pi del aula de inform&aacute;tica &middot; Curso 2026&ndash;2027<br>
+    Comercio electr&oacute;nico &middot; Tema 3 &middot; Ejercicio 2 &middot; <b>&Uacute;ltima actualizaci&oacute;n: 10 de diciembre de 2026</b>
+  </div>
+</footer>
+
+</body>
+</html>

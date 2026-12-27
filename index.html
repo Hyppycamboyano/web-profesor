@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Material, entregas, avisos y calendario de las materias de inform&aacute;tica del aula: Polos creativos, Comercio electr&oacute;nico y Aplicaciones inform&aacute;ticas.">
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="/js/navegacion.js" defer></script>
+<title>Servidor de clase</title>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="menu" aria-label="Men&uacute; principal">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Men&uacute; <span aria-hidden="true">&#9662;</span></button>
+  <ul id="menu-principal">
+    <li><a href="/" class="activo" aria-current="page">Inicio</a></li>
+    <li class="desplegable">
+      <a href="/polos-creativos/">Polos creativos</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-polos" aria-label="Mostrar u ocultar submen&uacute; de Polos creativos"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-polos">
+        <li><a href="/polos-creativos/">La actividad</a></li>
+        <li><a href="/poloscreativos/">Trabajos de los alumnos</a></li>
+      </ul>
+    </li>
+    <li class="desplegable">
+      <a href="/comercio-electronico/">Comercio electr&oacute;nico</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-comercio" aria-label="Mostrar u ocultar submen&uacute; de Comercio electr&oacute;nico"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-comercio">
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/entregas.html">Entregas</a></li>
+      </ul>
+    </li>
+    <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+    <li><a href="/calendario/">Calendario</a></li>
+    <li><a href="/avisos/">Avisos</a></li>
+    <li><a href="/listado/">Listado</a></li>
+    <li><a href="/historial.html">Historial</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-interno">
+    <div class="hero-texto">
+      <p class="cintillo">Aula de inform&aacute;tica &middot; Curso 2026&ndash;2027</p>
+      <h1>Servidor de clase</h1>
+      <p class="bajada">Aqu&iacute; vive el material y las entregas de las tres materias del
+      curso. Todo lo que ves lo sirve la Raspberry Pi del aula: est&aacute; en el servidor,
+      no en tu ordenador.</p>
+      <div class="hero-botones">
+        <a class="boton boton-claro" href="/comercio-electronico/">Comercio electr&oacute;nico <span class="flecha">&rarr;</span></a>
+        <a class="boton" href="/polos-creativos/">Polos creativos <span class="flecha">&rarr;</span></a>
+        <a class="boton boton-fantasma" href="/entregas.html">Ver entregas</a>
+      </div>
+    </div>
+    <img class="hero-img" src="/img/hero.svg" width="330" height="220"
+         alt="Ilustraci&oacute;n de un servidor de escritorio junto a un monitor">
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<!--AVISO-INICIO-->
+<!--AVISO-FIN-->
+
+<section aria-labelledby="titulo-materias">
+<h2 id="titulo-materias">Las tres materias</h2>
+
+<p>Elige por d&oacute;nde quieres empezar. Dentro de cada una tienes el &iacute;ndice
+completo, el material de cada tema y las plantillas de los ejercicios.</p>
+
+<div class="tarjetas">
+
+  <div class="tarjeta">
+    <div class="icono" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003362"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="7" rx="2"></rect>
+        <rect x="3" y="13" width="18" height="7" rx="2"></rect>
+        <line x1="7" y1="7.5" x2="7.01" y2="7.5"></line>
+        <line x1="7" y1="16.5" x2="7.01" y2="16.5"></line>
+      </svg>
+    </div>
+    <h3><a href="/polos-creativos/">Polos creativos</a></h3>
+    <p>La actividad <b>&laquo;Trabajando con un servidor&raquo;</b>: aprende a montar tu
+    propia p&aacute;gina y a publicarla en este mismo servidor.</p>
+    <ul>
+      <li><code>LEEME</code> con las instrucciones paso a paso</li>
+      <li>Plantilla de la p&aacute;gina y archivos de trabajo</li>
+      <li>Comprobaci&oacute;n final de la entrega</li>
+      <li>Subida de archivos con FileZilla</li>
+    </ul>
+    <p class="ir"><a class="boton" href="/polos-creativos/">Entrar en Polos creativos <span class="flecha">&rarr;</span></a></p>
+  </div>
+
+  <div class="tarjeta">
+    <div class="icono" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003362"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="8 6 3 12 8 18"></polyline>
+        <polyline points="16 6 21 12 16 18"></polyline>
+        <line x1="13" y1="4" x2="11" y2="20"></line>
+      </svg>
+    </div>
+    <h3><a href="/comercio-electronico/">Comercio electr&oacute;nico</a></h3>
+    <p>El material de las tres unidades del curso: teor&iacute;a resumida, listado de
+    comandos y ejercicios con plantilla de apoyo.</p>
+    <ul>
+      <li><b>Tema 1</b> &mdash; Bases de datos: PDF y material de clase</li>
+      <li><b>Tema 2</b> &mdash; LaTeX: ejercicios con modelo resuelto</li>
+      <li><b>Tema 3</b> &mdash; HTML y CSS: introducci&oacute;n, estilos,
+          <a href="/comercio-electronico/tema3/resumen/">hoja de resumen</a> y ejercicios 1&ndash;4</li>
+    </ul>
+    <p class="ir"><a class="boton" href="/comercio-electronico/">Entrar en Comercio electr&oacute;nico <span class="flecha">&rarr;</span></a></p>
+  </div>
+
+  <div class="tarjeta">
+    <div class="icono" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003362"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="17" x2="12" y2="21"></line>
+      </svg>
+    </div>
+    <h3><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></h3>
+    <p>La materia nueva del curso: gu&iacute;a de la materia, material de clase
+    y las entregas de los trabajos.</p>
+    <ul>
+      <li>&Iacute;ndice y gu&iacute;a de la materia</li>
+      <li>Material y ejercicios de clase</li>
+      <li>Entregas con <a href="/entregas.html">seguimiento autom&aacute;tico</a></li>
+    </ul>
+    <p class="ir"><a class="boton" href="/aplicaciones-informaticas/">Entrar en
+    Aplicaciones inform&aacute;ticas <span class="flecha">&rarr;</span></a></p>
+  </div>
+
+</div>
+
+</section>
+
+<section aria-labelledby="titulo-accesos">
+<h2 id="titulo-accesos">Accesos r&aacute;pidos</h2>
+
+<div class="accesos">
+  <a class="boton-mini" href="/comercio-electronico/tema3/resumen/">Hoja de resumen HTML + CSS</a>
+  <a class="boton-mini" href="/entregas.html">Entregas de los alumnos</a>
+  <a class="boton-mini" href="/poloscreativos/">Trabajos de los alumnos</a>
+  <a class="boton-mini" href="/listado/">Listado de archivos del servidor</a>
+  <a class="boton-mini" href="/avisos/">Avisos del profesor</a>
+  <a class="boton-mini" href="/calendario/">Calendario de plazos</a>
+  <a class="boton-mini" href="/comercio-electronico/tema3/">Ejercicios del tema 3</a>
+</div>
+
+</section>
+
+<section id="novedades" aria-labelledby="titulo-novedades">
+<h2 id="titulo-novedades">Novedades</h2>
+
+<div class="ejemplo">
+  <ul>
+    <li><span class="fecha">10/12/2026</span>Nueva <a href="/comercio-electronico/tema3/resumen/">hoja de resumen HTML + CSS</a>: todo el temario en una p&aacute;gina, con bot&oacute;n para imprimirla o guardarla en PDF.</li>
+    <li><span class="fecha">10/12/2026</span>Publicados los <a href="/comercio-electronico/tema3/">ejercicios 2, 3 y 4 del tema 3</a>: la ficha de producto, los estilos dentro del <code>&lt;head&gt;</code> y el archivo <code>estilos.css</code>.</li>
+    <li><span class="fecha">10/12/2026</span>Nueva secci&oacute;n <a href="/comercio-electronico/tema3/estilos/">Introducci&oacute;n a los estilos (CSS)</a>, con el listado de comandos de estilo.</li>
+    <li><span class="fecha">10/12/2026</span>Men&uacute; de navegaci&oacute;n nuevo, portada renovada y <a href="/entregas.html">tabla autom&aacute;tica de entregas</a>.</li>
+    <!--
+      PARA AÑADIR NOVEDADES: copia una línea <li>, pon la fecha dentro de
+      <span class="fecha">...</span> y bórrala cuando deje de ser novedad.
+      Deja las 4 o 5 más recientes. Ejemplo:
+      <li><span class="fecha">18/12/2026</span>Entrega del ejercicio 3 (ficha con estilos).</li>
+    -->
+  </ul>
+</div>
+
+</section>
+
+<!-- FECHAS DE ENTREGA: pega aquí el bloque cuando haya plazos que comunicar
+<div class="aviso">
+  <b>Pr&oacute;ximas entregas:</b>
+  <ul style="margin:6px 0 0">
+    <li><span class="fecha">18/12/2026</span>Ejercicio 3: ficha con estilos en el &lt;head&gt;.</li>
+  </ul>
+</div>
+-->
+
+<div class="consejo">
+  <b>Truco:</b> escribe <span class="url">http://raspberrypi.local/listado/</span> y ver&aacute;s
+  el <b>listado de todas las carpetas</b> y archivos del servidor. Entra en la tuya y podr&aacute;s
+  abrir tu p&aacute;gina con un clic.
+</div>
+
+</main>
+
+<footer class="pie-nuevo">
+  <div class="pie-cols">
+    <div>
+      <h2>Servidor de clase</h2>
+      <p>Raspberry Pi conectada al aula de inform&aacute;tica: publica el material del
+      curso y recibe los trabajos que sub&eacute;is.</p>
+      <p class="nota">Curso 2026&ndash;2027 &middot; disponible en la red del centro
+      (puerto 80).</p>
+    </div>
+    <div>
+      <h2>Materias</h2>
+      <ul>
+        <li><a href="/polos-creativos/">Polos creativos</a></li>
+        <li><a href="/comercio-electronico/">Comercio electr&oacute;nico</a></li>
+        <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Uso diario</h2>
+      <ul>
+        <li><a href="/entregas.html">Entregas de los alumnos</a></li>
+        <li><a href="/historial.html">Historial de entregas</a></li>
+        <li><a href="/avisos/">Avisos</a></li>
+        <li><a href="/calendario/">Calendario de plazos</a></li>
+        <li><a href="/listado/">Listado de archivos</a></li>
+        <li><a href="/comercio-electronico/tema3/resumen/">Hoja de resumen</a></li>
+        <li><a href="/#novedades">Novedades</a></li>
+        <li><a href="/poloscreativos/">Trabajos publicados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>C&oacute;mo conectarte</h2>
+      <ul>
+        <li>Navegador: <a href="/">raspberrypi.local</a></li>
+        <li>FTP: puerto 21</li>
+        <li>Panel de administraci&oacute;n: puerto 9090</li>
+      </ul>
+      <p class="nota">Las credenciales est&aacute;n en el <code>LEEME</code> de
+      <a href="/polos-creativos/">Polos creativos</a>.</p>
+    </div>
+  </div>
+  <div class="pie-final">
+    Servidor Raspberry Pi del aula de inform&aacute;tica &middot; Curso 2026&ndash;2027<br>
+    <b>&Uacute;ltima actualizaci&oacute;n: 10 de diciembre de 2026</b>
+  </div>
+</footer>
+
+</body>
+</html>

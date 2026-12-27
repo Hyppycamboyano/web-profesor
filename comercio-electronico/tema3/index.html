@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="/js/navegacion.js" defer></script>
+<title>Tema 3 &mdash; HTML &mdash; Comercio electr&oacute;nico</title>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="menu" aria-label="Men&uacute; principal">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Men&uacute; <span aria-hidden="true">&#9662;</span></button>
+  <ul id="menu-principal">
+    <li><a href="/">Inicio</a></li>
+    <li class="desplegable">
+      <a href="/polos-creativos/">Polos creativos</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-polos" aria-label="Mostrar u ocultar submen&uacute; de Polos creativos"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-polos">
+        <li><a href="/polos-creativos/">La actividad</a></li>
+        <li><a href="/poloscreativos/">Trabajos de los alumnos</a></li>
+      </ul>
+    </li>
+    <li class="desplegable">
+      <a href="/comercio-electronico/" class="seccion">Comercio electr&oacute;nico</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-comercio" aria-label="Mostrar u ocultar submen&uacute; de Comercio electr&oacute;nico"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-comercio">
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/" class="activo" aria-current="page">Tema 3 &mdash; HTML</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/entregas.html">Entregas</a></li>
+      </ul>
+    </li>
+    <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+    <li><a href="/calendario/">Calendario</a></li>
+    <li><a href="/avisos/">Avisos</a></li>
+    <li><a href="/listado/">Listado</a></li>
+    <li><a href="/historial.html">Historial</a></li>
+  </ul>
+</nav>
+
+<header class="cabecera">
+  <h1>Comercio electr&oacute;nico</h1>
+  <p>Tema 3 &mdash; HTML &mdash; Curso 2026&ndash;2027</p>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<p class="migas"><a href="/">Inicio</a> &rsaquo; <a href="/comercio-electronico/">Comercio electr&oacute;nico</a> &rsaquo; Tema 3</p>
+<p class="volver"><a href="/comercio-electronico/">&larr; Volver a Comercio electr&oacute;nico</a> &middot;
+<a href="/">Inicio del servidor</a></p>
+
+<div class="ejemplo" style="margin-top:14px">
+  <h3><a href="/comercio-electronico/tema3/ejercicio/">Ejercicio de introducci&oacute;n: tu primera p&aacute;gina web</a></h3>
+  <p>Pon en pr&aacute;ctica estos comandos con <b>Bluefish</b>. En la p&aacute;gina del ejercicio tienes
+  el <b>texto para copiar</b> (m&aacute;s de 500 palabras), las <b>4 fotos para insertar</b>,
+  las instrucciones paso a paso y los requisitos de entrega.</p>
+</div>
+
+<div class="ejemplo" style="margin-top:14px">
+  <h3><a href="/comercio-electronico/tema3/ejercicio-1/">Ejercicio 1: Tur&iacute;n, la elegancia del Piamonte</a></h3>
+  <p>Pr&aacute;ctica completa con <b>Bluefish</b>: plantilla inicial, texto de 864 palabras para copiar,
+  tres fotos, requisitos y captura del aspecto esperado. Todo en la
+  <a href="/comercio-electronico/tema3/ejercicio-1/"><b>p&aacute;gina del ejercicio 1</b></a>.</p>
+</div>
+
+<div class="ejemplo" style="margin-top:14px">
+  <h3><a href="/comercio-electronico/tema3/ejercicio-2/">Ejercicio 2: la ficha de producto</a></h3>
+  <p>El ejercicio <b>m&aacute;s completo de HTML</b>: la p&aacute;gina de un producto de tienda
+  online con <b>estructura sem&aacute;ntica</b> (<code>&lt;header&gt;</code>,
+  <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>),
+  <b>tabla</b>, <b>listas anidadas</b>, <b>cita</b>, bloque <code>&lt;pre&gt;</code>,
+  <b>entidades</b> y <b>comentarios</b>. Los datos del producto est&aacute;n en la
+  <a href="/comercio-electronico/tema3/ejercicio-2/"><b>p&aacute;gina del ejercicio 2</b></a>.</p>
+</div>
+
+<div class="ejemplo" style="margin-top:14px">
+  <h3><a href="/comercio-electronico/tema3/ejercicio-3/">Ejercicio 3: estilos dentro del <code>&lt;head&gt;</code></a></h3>
+  <p>Primer paso de <b>CSS</b>: un bloque <code>&lt;style&gt;</code> en el
+  <code>&lt;head&gt;</code> para poner colores, tipograf&iacute;a, tama&ntilde;os y bordes,
+  con selectores de <b>elemento</b>, de <b>clase</b> y de <b>id</b>. Incluye plantilla
+  para empezar. En la
+  <a href="/comercio-electronico/tema3/ejercicio-3/"><b>p&aacute;gina del ejercicio 3</b></a>.</p>
+</div>
+
+<div class="ejemplo" style="margin-top:14px">
+  <h3><a href="/comercio-electronico/tema3/ejercicio-4/">Ejercicio 4: hoja de estilos externa</a></h3>
+  <p>Los estilos se sacan a un archivo aparte, <code>estilos.css</code>, que se enlaza
+  desde el <code>&lt;head&gt;</code> con
+  <code>&lt;link rel="stylesheet" href="estilos.css"&gt;</code>: es la forma
+  <b>profesional</b> de trabajar. Hay que subir <b>los dos archivos</b>. Plantilla y
+  archivo de estilos de ejemplo en la
+  <a href="/comercio-electronico/tema3/ejercicio-4/"><b>p&aacute;gina del ejercicio 4</b></a>.</p>
+</div>
+
+<h2>Introducci&oacute;n a HTML</h2>
+
+<p><b>HTML</b> (<i>HyperText Markup Language</i>, &laquo;lenguaje de marcado de hipertexto&raquo;)
+es el lenguaje con el que se escriben las p&aacute;ginas web. Se guarda en archivos con
+la extensi&oacute;n <code>.html</code> y el navegador lo lee para dibujar la p&aacute;gina.</p>
+
+<div class="aviso">
+  <b>HTML no es un lenguaje de programaci&oacute;n.</b> No hace c&aacute;lculos ni toma decisiones:
+  lo que hace es <b>describir y estructurar</b> el contenido (t&iacute;tulos, p&aacute;rrafos, listas,
+  im&aacute;genes, enlaces, tablas, formularios) para que el navegador sepa c&oacute;mo mostrarlo.
+  La programaci&oacute;n (l&oacute;gica, c&aacute;lculos, bases de datos) llega con otros lenguajes.
+</div>
+
+<h3>C&oacute;mo se escriben las etiquetas (los &laquo;comandos&raquo;)</h3>
+
+<p>Las instrucciones de HTML se escriben con <b>etiquetas</b> entre signos de menor y mayor que.
+La mayor&iacute;a se escriben <b>en pareja</b>: una de apertura y otra de cierre con una barra al principio:</p>
+
+<pre><code>&lt;p&gt;Esto es un p&aacute;rrafo.&lt;/p&gt;
+   ^              ^
+apertura        cierre</code></pre>
+
+<p>Algunas etiquetas son <b>autocontenidas</b>: no se cierran porque no envuelven texto,
+como <code>&lt;br&gt;</code> (salto de l&iacute;nea), <code>&lt;hr&gt;</code> (l&iacute;nea horizontal)
+o <code>&lt;img&gt;</code> (imagen). Y como el navegador interpretar&iacute;a cualquier cosa
+entre <code>&lt;</code> y <code>&gt;</code>, si quieres <b>mostrar una etiqueta como texto</b>
+en la p&aacute;gina se escribe con sus entidades: <code>&amp;lt;p&amp;gt;</code> &rarr; <code>&lt;p&gt;</code>.</p>
+
+<h3>Estructura m&iacute;nima de una p&aacute;gina</h3>
+
+<p>Toda p&aacute;gina HTML tiene esta forma:</p>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Mi primera p&aacute;gina&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hola, mundo&lt;/h1&gt;
+  &lt;p&gt;Mi primera p&aacute;gina web.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<ul>
+  <li><code>&lt;!DOCTYPE html&gt;</code> &mdash; avisa al navegador de que es un documento HTML5.</li>
+  <li><code>&lt;head&gt;</code> &mdash; informaci&oacute;n para el navegador (t&iacute;tulo, codificaci&oacute;n,
+      estilos): <b>no se ve</b> dentro de la p&aacute;gina.</li>
+  <li><code>&lt;body&gt;</code> &mdash; todo el <b>contenido visible</b>: lo que se muestra en el navegador.</li>
+</ul>
+
+<div class="consejo">
+  <b>Truco:</b> guarda el archivo con extensi&oacute;n <code>.html</code>, &aacute;bralo con el navegador
+  para verlo y, cuando est&eacute; listado, s&uacute;belo a tu carpeta con FileZilla. Lo ver&aacute;s en
+  <span class="url">http://raspberrypi.local/tu_carpeta/archivo.html</span>.
+  Si cambias algo, pulsa <b>F5</b> para refrescar.
+</div>
+
+<h2>Listado de comandos (etiquetas HTML)</h2>
+
+<p>Listado b&aacute;sico de las etiquetas que usaremos en el tema, con qu&eacute; sirve cada una
+y un ejemplo de uso.</p>
+
+<h3>Estructura del documento</h3>
+<table>
+  <tr>
+    <th scope="col" style="width:24%">Comando</th>
+    <th scope="col" style="width:42%">Qu&eacute; hace</th>
+    <th scope="col" style="width:34%">Ejemplo</th>
+  </tr>
+  <tr>
+    <td><code>&lt;!DOCTYPE html&gt;</code></td>
+    <td>Declara que el documento es HTML5 (va siempre en la primera l&iacute;nea).</td>
+    <td><code>&lt;!DOCTYPE html&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;html&gt;</code></td>
+    <td>Ra&iacute;z de la p&aacute;gina: envuelve todo el contenido. Se usa con <code>lang</code> para el idioma.</td>
+    <td><code>&lt;html lang="es"&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;head&gt;</code></td>
+    <td>Bloque de datos para el navegador: t&iacute;tulo, codificaci&oacute;n, estilos. No se ve en la p&aacute;gina.</td>
+    <td><code>&lt;head&gt;...&lt;/head&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;title&gt;</code></td>
+    <td>T&iacute;tulo que aparece en la pesta&ntilde;a del navegador.</td>
+    <td><code>&lt;title&gt;Mi tienda&lt;/title&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;meta&gt;</code></td>
+    <td>Metadatos. El imprescindible es la codificaci&oacute;n, para que se vean bien los acentos y la &ntilde;.</td>
+    <td><code>&lt;meta charset="utf-8"&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;body&gt;</code></td>
+    <td>Todo el contenido visible de la p&aacute;gina.</td>
+    <td><code>&lt;body&gt;&lt;h1&gt;Hola&lt;/h1&gt;&lt;/body&gt;</code></td>
+  </tr>
+</table>
+
+<h3>Texto</h3>
+<table>
+  <tr>
+    <th scope="col" style="width:24%">Comando</th>
+    <th scope="col" style="width:42%">Qu&eacute; hace</th>
+    <th scope="col" style="width:34%">Ejemplo</th>
+  </tr>
+  <tr>
+    <td><code>&lt;h1&gt; ... &lt;h6&gt;</code></td>
+    <td>T&iacute;tulos de secci&oacute;n, del 1 (m&aacute;s grande y importante) al 6 (m&aacute;s peque&ntilde;o).</td>
+    <td><code>&lt;h1&gt;Portada&lt;/h1&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;p&gt;</code></td>
+    <td>P&aacute;rrafo de texto. Cada <code>&lt;p&gt;</code> crea un p&aacute;rrafo nuevo con su espacio.</td>
+    <td><code>&lt;p&gt;Buenos d&iacute;as&lt;/p&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;br&gt;</code></td>
+    <td>Salto de l&iacute;nea (autocontenida, no se cierra).</td>
+    <td><code>Primera l&iacute;nea&lt;br&gt;Segunda l&iacute;nea</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;hr&gt;</code></td>
+    <td>L&iacute;nea horizontal separadora entre bloques.</td>
+    <td><code>&lt;hr&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;strong&gt;</code></td>
+    <td>Texto en <b>negrita</b> con &eacute;nfasis (importancia).</td>
+    <td><code>&lt;strong&gt;Importante&lt;/strong&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;em&gt;</code></td>
+    <td>Texto en <i>cursiva</i> con &eacute;nfasis (pronunciaci&oacute;n, matiz).</td>
+    <td><code>&lt;em&gt;revisar&lt;/em&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;blockquote&gt;</code></td>
+    <td>Cita o texto destacado, con sangr&iacute;a a la izquierda.</td>
+    <td><code>&lt;blockquote&gt;Una cita&lt;/blockquote&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;pre&gt;</code></td>
+    <td>Texto conservando los espacios y saltos de l&iacute;nea tal cual se escriben.</td>
+    <td><code>&lt;pre&gt;columna  valor&lt;/pre&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;code&gt;</code></td>
+    <td>Fragmento de c&oacute;digo en letra monoespaciada.</td>
+    <td><code>&lt;code&gt;print("Hola")&lt;/code&gt;</code></td>
+  </tr>
+</table>
+
+<h3>Enlaces e im&aacute;genes</h3>
+<table>
+  <tr>
+    <th scope="col" style="width:24%">Comando</th>
+    <th scope="col" style="width:42%">Qu&eacute; hace</th>
+    <th scope="col" style="width:34%">Ejemplo</th>
+  </tr>
+  <tr>
+    <td><code>&lt;a&gt;</code></td>
+    <td>Enlace. El destino va en <code>href</code>: puede ser otra p&aacute;gina, un archivo o una web externa.</td>
+    <td><code>&lt;a href="/comercio-electronico/tema3/index.html"&gt;Inicio&lt;/a&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;img&gt;</code></td>
+    <td>Imagen (autocontenida). <code>src</code> es el archivo; <code>alt</code> es el texto alternativo si no carga.</td>
+    <td><code>&lt;img src="foto.jpg" alt="Foto"&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;iframe&gt;</code></td>
+    <td>Incrusta otra web dentro de tu p&aacute;gina (mapas, v&iacute;deos, formularios externos).</td>
+    <td><code>&lt;iframe src="url.html"&gt;&lt;/iframe&gt;</code></td>
+  </tr>
+</table>
+
+<h3>Listas</h3>
+<table>
+  <tr>
+    <th scope="col" style="width:24%">Comando</th>
+    <th scope="col" style="width:42%">Qu&eacute; hace</th>
+    <th scope="col" style="width:34%">Ejemplo</th>
+  </tr>
+  <tr>
+    <td><code>&lt;ul&gt;</code></td>
+    <td>Lista <u>sin</u> orden: los elementos llevan vi&ntilde;etas.</td>
+    <td><code>&lt;ul&gt;&lt;li&gt;Uno&lt;/li&gt;&lt;/ul&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;ol&gt;</code></td>
+    <td>Lista ordenada: los elementos se numeran 1, 2, 3...</td>
+    <td><code>&lt;ol&gt;&lt;li&gt;Primero&lt;/li&gt;&lt;/ol&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;li&gt;</code></td>
+    <td>Cada elemento (item) de una lista; va dentro de <code>&lt;ul&gt;</code> o <code>&lt;ol&gt;</code>.</td>
+    <td><code>&lt;li&gt;Producto&lt;/li&gt;</code></td>
+  </tr>
+</table>
+
+<h3>Tablas</h3>
+<table>
+  <tr>
+    <th scope="col" style="width:24%">Comando</th>
+    <th scope="col" style="width:42%">Qu&eacute; hace</th>
+    <th scope="col" style="width:34%">Ejemplo</th>
+  </tr>
+  <tr>
+    <td><code>&lt;table&gt;</code></td>
+    <td>Tabla. Dentro van filas y celdas.</td>
+    <td><code>&lt;table&gt;...&lt;/table&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;tr&gt;</code></td>
+    <td>Fila de la table (<i>table row</i>).</td>
+    <td><code>&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;th&gt;</code></td>
+    <td>Celda de cabecera: en negrita y centrada por defecto.</td>
+    <td><code>&lt;th&gt;Nombre&lt;/th&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;td&gt;</code></td>
+    <td>Celda de datos (el contenido normal de la tabla).</td>
+    <td><code>&lt;td&gt;Ana&lt;/td&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;caption&gt;</code></td>
+    <td>T&iacute;tulo de la tabla, se muestra encima.</td>
+    <td><code>&lt;caption&gt;Ventas&lt;/caption&gt;</code></td>
+  </tr>
+</table>
+
+<h3>Formularios</h3>
+<table>
+  <tr>
+    <th scope="col" style="width:24%">Comando</th>
+    <th scope="col" style="width:42%">Qu&eacute; hace</th>
+    <th scope="col" style="width:34%">Ejemplo</th>
+  </tr>
+  <tr>
+    <td><code>&lt;form&gt;</code></td>
+    <td>Formulario. <code>action</code> indica d&oacute;nde se env&iacute;an los datos y <code>method</code> el m&eacute;todo.</td>
+    <td><code>&lt;form action="enviar.php"&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;input&gt;</code></td>
+    <td>Campo de entrada (autocontenida). <code>type</code> define el tipo de dato.</td>
+    <td><code>&lt;input type="text"&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;label&gt;</code></td>
+    <td>Etiqueta visible de un campo; mejora la accesibilidad y se asocia con <code>for</code>.</td>
+    <td><code>&lt;label&gt;Correo&lt;/label&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;textarea&gt;</code></td>
+    <td>Campo de varias l&iacute;neas (comentarios, mensajes).</td>
+    <td><code>&lt;textarea rows="5"&gt;&lt;/textarea&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;select&gt;</code></td>
+    <td>Desplegable: lista de opciones entre las que elegir una.</td>
+    <td><code>&lt;select&gt;...&lt;/select&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;option&gt;</code></td>
+    <td>Cada una de las opciones de un desplegable.</td>
+    <td><code>&lt;option&gt;Galicia&lt;/option&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;button&gt;</code></td>
+    <td>Bot&oacute;n. El de env&iacute;o lleva <code>type="submit"</code>.</td>
+    <td><code>&lt;button&gt;Enviar&lt;/button&gt;</code></td>
+  </tr>
+</table>
+
+<h3>Contenedores, sem&aacute;ntica y dem&aacute;s</h3>
+<table>
+  <tr>
+    <th scope="col" style="width:24%">Comando</th>
+    <th scope="col" style="width:42%">Qu&eacute; hace</th>
+    <th scope="col" style="width:34%">Ejemplo</th>
+  </tr>
+  <tr>
+    <td><code>&lt;div&gt;</code></td>
+    <td>Contenedor gen&eacute;rico: agrupa bloques para darles formato o estructura.</td>
+    <td><code>&lt;div class="tarjeta"&gt;...&lt;/div&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;span&gt;</code></td>
+    <td>Contenedor <b>dentro</b> de una l&iacute;nea de texto (no rompe la l&iacute;nea).</td>
+    <td><code>&lt;span&gt;Oferta&lt;/span&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;header&gt;</code> / <code>&lt;footer&gt;</code></td>
+    <td>Cabecera y pie de la p&aacute;gina o de una secci&oacute;n.</td>
+    <td><code>&lt;header&gt;&lt;h1&gt;Tienda&lt;/h1&gt;&lt;/header&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;nav&gt;</code></td>
+    <td>Bloque de men&uacute;s y navegaci&oacute;n entre p&aacute;ginas.</td>
+    <td><code>&lt;nav&gt;&lt;a href="/"&gt;Inicio&lt;/a&gt;&lt;/nav&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;main&gt;</code></td>
+    <td>Contenido principal de la p&aacute;gina (uno solo por p&aacute;gina).</td>
+    <td><code>&lt;main&gt;...&lt;/main&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;section&gt;</code> / <code>&lt;article&gt;</code></td>
+    <td>Bloques de contenido con significado propio (un apartado, una noticia).</td>
+    <td><code>&lt;section&gt;...&lt;/section&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;style&gt;</code></td>
+    <td>Reglas de dise&ntilde;o CSS dentro de la propia p&aacute;gina.</td>
+    <td><code>&lt;style&gt;body{color:#333}&lt;/style&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;script&gt;</code></td>
+    <td>C&oacute;digo JavaScript (comportamiento: botones, validaciones, animaciones).</td>
+    <td><code>&lt;script&gt;alert("Hola")&lt;/script&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>&lt;!-- ... --&gt;</code></td>
+    <td>Comentario: nota que solo se ve en el c&oacute;digo fuente, el navegador la ignora.</td>
+    <td><code>&lt;!-- esto no se muestra --&gt;</code></td>
+  </tr>
+</table>
+
+
+<h2>Estilos: c&oacute;mo se ve la p&aacute;gina (CSS)</h2>
+
+<p>Cuando el contenido ya est&aacute; escrito en HTML, toca darle <b>formato</b>: colores,
+tipograf&iacute;a, tama&ntilde;os, espacios y bordes. Eso se hace con <b>CSS</b>. En la
+<a href="/comercio-electronico/tema3/estilos/"><b>introducci&oacute;n a los estilos</b></a>
+est&aacute;n la explicaci&oacute;n completa, las <b>tres formas</b> de a&ntilde;adir estilos,
+los <b>selectores</b> y el <b>listado de comandos de estilo</b> con sus ejemplos.</p>
+
+<div class="ejemplo">
+  <h3><a href="/comercio-electronico/tema3/estilos/">Introducci&oacute;n a los estilos (CSS)</a></h3>
+  <p>Qu&eacute; es CSS y en qu&eacute; se diferencia de HTML &middot; las tres formas de a&ntilde;adir
+  estilos (en l&iacute;nea, en el <code>&lt;head&gt;</code> y en un archivo <code>.css</code>
+  aparte) &middot; anatom&iacute;a de una regla <code>selector { propiedad: valor; }</code>
+  &middot; selectores (elemento, clase, id, grupo, descendiente, <code>:hover</code>) &middot;
+  <b>listado de comandos</b>: texto, color y fondo, la caja, enlaces y listas, tablas y
+  efectos &middot; errores t&iacute;picos.</p>
+  <p><a href="/comercio-electronico/tema3/estilos/"><b>Leer la introducci&oacute;n a los estilos &rarr;</b></a></p>
+</div>
+
+<h2>Hoja de resumen para llevar a clase</h2>
+
+<div class="ejemplo">
+  <h3><a href="/comercio-electronico/tema3/resumen/">Hoja de resumen HTML + CSS</a></h3>
+  <p>Todo el temario del tema en <b>una sola p&aacute;gina</b>: la estructura m&iacute;nima de
+  una p&aacute;gina, todas las <b>etiquetas HTML</b> (estructura, texto, listas, tablas,
+  formularios y sem&aacute;ntica), la sintaxis de CSS y sus <b>selectores</b>, el listado de
+  <b>propiedades de estilo</b>, las <b>entidades</b> y los <b>errores t&iacute;picos</b>.</p>
+  <p>Tiene bot&oacute;n para <b>imprimirla o guardarla en PDF</b> y llevarla en papel a
+  clase o al examen.</p>
+  <p><a href="/comercio-electronico/tema3/resumen/"><b>Abrir la hoja de resumen &rarr;</b></a></p>
+</div>
+
+
+
+</main>
+<footer class="pie-nuevo">
+  <div class="pie-cols">
+    <div>
+      <h2>Servidor de clase</h2>
+      <p>Raspberry Pi conectada al aula de inform&aacute;tica: publica el material del
+      curso y recibe los trabajos que sub&eacute;is.</p>
+      <p class="nota">Curso 2026&ndash;2027 &middot; disponible en la red del centro
+      (puerto 80).</p>
+    </div>
+    <div>
+      <h2>Materias</h2>
+      <ul>
+        <li><a href="/polos-creativos/">Polos creativos</a></li>
+        <li><a href="/comercio-electronico/">Comercio electr&oacute;nico</a></li>
+        <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Uso diario</h2>
+      <ul>
+        <li><a href="/entregas.html">Entregas de los alumnos</a></li>
+        <li><a href="/historial.html">Historial de entregas</a></li>
+        <li><a href="/avisos/">Avisos</a></li>
+        <li><a href="/calendario/">Calendario de plazos</a></li>
+        <li><a href="/listado/">Listado de archivos</a></li>
+        <li><a href="/comercio-electronico/tema3/resumen/">Hoja de resumen</a></li>
+        <li><a href="/#novedades">Novedades</a></li>
+        <li><a href="/poloscreativos/">Trabajos publicados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>C&oacute;mo conectarte</h2>
+      <ul>
+        <li>Navegador: <a href="/">raspberrypi.local</a></li>
+        <li>FTP: puerto 21</li>
+        <li>Panel de administraci&oacute;n: puerto 9090</li>
+      </ul>
+      <p class="nota">Las credenciales est&aacute;n en el <code>LEEME</code> de
+      <a href="/polos-creativos/">Polos creativos</a>.</p>
+    </div>
+  </div>
+  <div class="pie-final">
+    Servidor Raspberry Pi del aula de inform&aacute;tica &middot; Curso 2026&ndash;2027<br>
+    Comercio electr&oacute;nico &middot; Actividades y material del tema 3 (HTML y CSS) &middot; <b>&Uacute;ltima actualizaci&oacute;n: 10 de diciembre de 2026</b>
+  </div>
+</footer>
+
+</body>
+</html>

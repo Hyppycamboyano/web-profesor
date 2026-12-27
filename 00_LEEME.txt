@@ -1,0 +1,164 @@
+========================================================================
+ ACTIVIDAD: TRABAJANDO CON UN SERVIDOR        4º ESO   (65 minutos)
+ Servidor: Raspberry Pi
+========================================================================
+
+DATOS DE CONEXION (te los da el profesor)
+  Servidor .... raspberrypi.local   (si no resuelve: 10.1.9.10)
+  Puerto ...... 21
+  Protocolo ... FTP   (NO SFTP)
+  Usuario ..... actividad
+  Contrasena .. servidor4eso
+
+  WEB ......... http://raspberrypi.local/          (puerto 80, las paginas)
+  PANEL ....... https://raspberrypi.local:9090     (puerto 9090, Cockpit)
+
+  AVISO: el nombre raspberrypi.local solo funciona DENTRO de la red del
+  centro. Si tu equipo no lo resuelve, usa la IP 10.1.9.10.
+
+AVISO: somos 36 en la misma cuenta. Por eso CADA UNO TRABAJA EN SU
+PROPIA CARPETA. No toques ni sobrescribas los archivos de los demas.
+
+------------------------------------------------------------------------
+1. OBJETIVOS DE LA SESION
+------------------------------------------------------------------------
+  * Conectarte a un servidor remoto con FileZilla.
+  * Descargar archivos desde el servidor a tu equipo.
+  * Modificarlos en tu equipo y volver a subirlos.
+  * Ver tu pagina publicada en la web del servidor.
+  * Conocer el panel de administracion del servidor (Cockpit).
+
+------------------------------------------------------------------------
+2. ANTES DE EMPEZAR  (5 minutos)
+------------------------------------------------------------------------
+  a) Crea en tu equipo la carpeta  C:\Servidor\4ESO  (o ~/Servidor/4ESO).
+  b) Abre FileZilla y rellena las cuatro casillas superiores:
+        Host: raspberrypi.local   Puerto: 21
+        Usuario: actividad    Contrasena: servidor4eso
+     Pulsa CONECTAR y acepta el aviso de conexion.
+  c) Panel IZQUIERDO = tu equipo.   Panel DERECHO = el servidor.
+
+  Si no conecta: Transferencia > Configurar transferencia > Modo PASIVO.
+  Y comprueba que pones 21 y no 22. Si el nombre no lo acepta, pon la IP
+  10.1.9.10 en el hueco de Host.
+
+------------------------------------------------------------------------
+3. PARTE A - DESCARGAR  (5 minutos)
+------------------------------------------------------------------------
+  En el panel DERECHO (servidor) selecciona los 4 archivos:
+        00_LEEME.txt      01_comprobacion.txt
+        plantilla.html    datos.csv
+  (hay un quinto, index.html: es la PORTADA de la web; no se toca)
+  Arrastralos al panel IZQUIERDO, a tu carpeta 4ESO.
+  Comprueba que los tienes en tu equipo. Son los originales:
+  NUNCA se borran ni se modifican en el servidor.
+
+------------------------------------------------------------------------
+4. PARTE B - CREAR TU CARPETA  (3 minutos)
+------------------------------------------------------------------------
+  En el panel DERECHO (servidor), boton derecho > "Crear directorio" y pon:
+        4ESO_tu_apellidos        (ej.: 4ESO_garcia)
+  Entra dentro de ella. Todo lo que subas a partir de ahora va AQUI.
+
+------------------------------------------------------------------------
+5. PARTE C - MODIFICAR Y SUBIR: plantilla.html  (12 minutos)
+------------------------------------------------------------------------
+  1. En tu equipo, haz una COPIA de plantilla.html y renombrala a:
+        pagina_de_tu_apellidos.html   (ej.: pagina_de_garcia.html)
+  2. Abrela con el Bloc de notas (o VS Code / Notepad++).
+  3. Cambia lo que hay entre  <<<  y  >>> :
+        - el titulo de la pagina
+        - tu nombre y apellidos, curso y asignatura
+        - un par de lineas sobre ti
+        - los colores si quieres
+     Guarda con Ctrl+G. NO cambies el nombre ni la extension .html.
+  4. En FileZilla: seleccionalo en el panel IZQUIERDO (tu equipo) y
+     arrastralo al panel DERECHO, dentro de TU carpeta 4ESO_... .
+     Si pregunta, elige SOBRESCRIBIR.
+  5. Comprueba en el panel derecho que aparece con la fecha de ahora.
+
+------------------------------------------------------------------------
+6. PARTE D - MODIFICAR datos.csv  (10 minutos)
+------------------------------------------------------------------------
+  1. Abre datos.csv con LibreOffice Calc (formato: separado por comas).
+  2. Cambia las tres filas marcadas con CAMBIAR.
+  3. Guarda con "Guardar como" > CSV, y pon el nombre:
+        datos_de_tu_apellidos.csv      (ej.: datos_de_garcia.csv)
+  4. Subelo a TU carpeta en el servidor.
+
+------------------------------------------------------------------------
+7. PARTE E - RESPONDER LA COMPROBACION  (10 minutos)
+------------------------------------------------------------------------
+  1. Abre 01_comprobacion.txt en tu equipo y responde las 4 preguntas
+     donde pone  <<<  >>> .
+  2. Guardalo como:   01_de_tu_apellidos.txt
+  3. Subelo a TU carpeta en el servidor.
+
+------------------------------------------------------------------------
+8. PARTE F - EL PANEL DEL SERVIDOR: Cockpit  (10 minutos)
+------------------------------------------------------------------------
+  1. Abre el navegador en:   https://raspberrypi.local:9090
+     (si no resuelve: https://10.1.9.10:9090. Aviso de certificado ->
+     "Avanzado" -> "Continuar": es normal).
+  2. Entra con la cuenta de la actividad (es la misma para todos):
+        Usuario ..... alumnos
+        Contrasena .. alumnos
+     Ojo: es la cuenta de COCKPIT. Para FileZilla se usa otra
+     (usuario: actividad). No las mezcles.
+  3. Anota en tu comprobacion:
+        - estado de los servicios  vsftpd  y  sshd
+        - espacio libre del disco
+        - la IP del servidor
+  4. En "Servicios" veras los programas del servidor arrancados y
+     parados: eso es administrar un servidor.
+  5. En la lista vera nginx: es el SERVIDOR WEB que esta publicando
+     esta misma actividad en el puerto 80 (apartado 9).
+
+------------------------------------------------------------------------
+9. PARTE G - TU PAGINA EN EL NAVEGADOR  (5 minutos)
+------------------------------------------------------------------------
+  1. Abre el navegador en:   http://raspberrypi.local/
+     (sin https y sin :9090; es la PORTADA de la actividad. Si el nombre
+     no lo acepta, usa http://10.1.9.10).
+  2. Comprueba que se ve la portada. El listado de TODAS las carpetas
+     esta en:   http://raspberrypi.local/listado/
+  3. Entra en TU carpeta 4ESO_tu_apellidos y pulsa en tu pagina. La
+     direccion exacta es:
+        http://raspberrypi.local/4ESO_tu_apellidos/pagina_de_tu_apellidos.html
+     (ej.: http://raspberrypi.local/4ESO_garcia/pagina_de_garcia.html)
+  4. Tu pagina debe verse con tus colores y tus datos: es el resultado
+     de haberla subido bien al servidor.
+  5. Si no se ve: pulsa F5, comprueba que el archivo termina en .html
+     y que lo subiste DENTRO de tu carpeta (apartados 4 y 5).
+  6. Avisa al profesor si aun asi tu pagina no aparece.
+
+------------------------------------------------------------------------
+10. ERRORES TIPICOS
+------------------------------------------------------------------------
+  550 Permission denied ... no tienes permiso o la ruta no existe.
+  No conecta .............. revisa nombre (raspberrypi.local o la IP
+                           10.1.9.10), puerto (21) y usuario.
+  No resuelve .local ...... no estas en la red del centro o tu equipo
+                           no soporta .local: pon la IP 10.1.9.10.
+  Se queda en "Conectando"  modo pasivo (apartado 2).
+  Sube pero no aparece ... estabas en el panel equivocado
+                          (izq = tu equipo, dcha = servidor).
+  El archivo no se abre ... lo guardaste como .txt en vez de .html.
+  Error 421 o "demasiadas conexiones  abre el FileZilla de nuevo.
+  Cockpit da error o sale "Demasiadas  refresca la pagina (F5) y
+                          conexiones"              vuelve a entrar.
+  La pagina sale en blanco o 404  no esta en tu carpeta o no  revisa el apartado 9 y
+                          termina en .html               pulsa F5.
+
+------------------------------------------------------------------------
+11. ENTREGA  (el profesor comprueba fechas de modificacion)
+------------------------------------------------------------------------
+  Dentro de TU carpeta 4ESO_tu_apellidos deben estar:
+      1) pagina_de_tu_apellidos.html      (creada por ti)
+      2) datos_de_tu_apellidos.csv        (modificada)
+      3) 01_de_tu_apellidos.txt           (respondido)
+
+  Y tu pagina debe abrirse en el navegador (apartado 9).
+
+  Los originales de la raiz no se tocan. Si borras o sobrescribes
+  el archivo de otro, la actividad no se puede corregir.

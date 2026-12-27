@@ -1,0 +1,17 @@
+# Datos de alumnos y páginas generadas con ellos (no subir a GitHub)
+gestion/
+poloscreativos/
+publicaciones/
+listado/
+entregas.html
+historial.html
+comercio-electronico/tema2/ejercicios-alumnos.zip
+avisos/avisos.txt
+
+# Copias de seguridad y temporales
+*.bak
+*.bak-*
+.local/
+__pycache__/
+*.pyc
+*.swp

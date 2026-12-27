@@ -1,0 +1,8 @@
+equipo,ip,estado,disco_GB,observaciones
+servidor-01,10.1.9.10,encendido,CAMBIAR por el espacio libre real,
+servidor-02,10.1.9.11,apagado,250,
+servidor-03,10.1.9.12,encendido,250,
+portatil-01,10.1.9.101,encendido,128,CAMBIAR: pon aqui tu nombre,
+portatil-02,10.1.9.102,encendido,128,
+tablet-01,10.1.9.121,apagado,32,CAMBIAR: pon aqui el curso (4º ESO),
+impresora,10.1.9.200,encendido,2,

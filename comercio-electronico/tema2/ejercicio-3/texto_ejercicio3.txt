@@ -1,0 +1,317 @@
+========================================================================
+ EXERCICIO 3  ·  Tema 2  ·  Comercio electrónico
+========================================================================
+
+TEXTO: O COMERCIO SOCIAL: VENDER A TRAVÉS DAS REDES SOCIAIS
+
+Como está organizado o texto:
+  - TRES capítulos curtos; xunto coas imaxes, as notas, as táboas e a
+    bibliografía, o documento completo suma uns 7 carillas.
+  - CINCO notas ao pé, marcadas no corpo do texto coas ordes
+    [1], [2], [3], [4] e [5]. O texto de cada nota vai ao FINAL
+    do documento, na sección "NOTAS".
+  - CINCO imaxes, marcadas no texto coa orde [IMAXE 1] ... [IMAXE 5].
+    O pie de cada imaxe é o NOME do ficheiro .jpg correspondiente
+    (escribes ese mesmo texto no \caption, sen a extensión .jpg).
+  - DÚAS TÁBOAS de datos, marcadas coas ordes [TÁBOA 1] (capítulo 1)
+    e [TÁBOA 2] (capítulo 2), cada unha coas súas filas e co seu
+    título (pie) indicados.
+  - DÚAS CITAS literais, marcadas coa orde [CITA 1] e [CITA 2],
+    entre comiñas guillemet « » e coa súa atribución (quen a di e
+    onde se publicou) indicada debaixo.
+  - NEGRITAS marcadas con **dous asteriscos por lado** e SUBRAIADOS
+    marcados con **__dous guións baixos por lado__**. En LaTeX a
+    negrita faise con \textbf{ } e o subraiado con \underline{ }.
+  - Ao final van tamén a BIBLIOGRAFÍA (tres libros distintos) e os
+    créditos das cinco imaxes.
+
+========================================================================
+ O COMERCIO SOCIAL: VENDER A TRAVÉS DAS REDES SOCIAIS
+========================================================================
+
+
+CAPÍTULO 1. AS REDES SOCIAIS, O NOVO ESCAPARATE DA TENDA
+
+Durante vinte anos, comprar en liña significaba entrar na páxina web
+dunha tenda, buscar o produto e pagar. Hoxe o camiño comeza noutro
+lugar: **nunha rede social**. O comercio social —ou social commerce—
+consiste en descubrir, avaliar e mercar produtos sen saír nunca da
+aplicación na que se está a navegar: unha publicación de Instagram,
+un vídeo de TikTok, unha retransmisión en directo ou a propia pestana
+de compras de WhatsApp. A tenda deixou de ser un sitio ao que se vai;
+convertouse en **algo que aparece mentres se descansa o dedo sobre a
+pantalla**.
+
+En España o fenómeno é xa maioritario. Segundo o Estudio Redes
+Sociales de IAB Spain, o 86% dos internautas entre 12 e 74 anos usa
+redes sociais, e en 2025 case a metade —o 48%— declarou consultalas
+antes de facer unha compra [1]. Aínda máis revelador: o 44% dos
+usuarios admite que o contido visto nas redes influíu na súa decisión
+final de compra, porcentaxe que se dispara ata o 66% entre a
+xeración Z [1]. O usuario xa non separa "estar nas redes" de
+"comprar": son a mesma actividade, interrompida mil veces ao día.
+
+[IMAXE 1: iconos_de_redes_sociais_na_pantalla_dun_teléfono_móbil.jpg]
+
+A cifra de compradores segue medindo. En 2026, 33,1 millóns de
+españoles usaban redes sociais —unha media de 7,2 contas por persoa—
+e **un de cada catro xa comprou algún produto dentro da propia
+plataforma** [2]. Non se trata xa dunha curiosidade para os primeiros
+adoptantes: a compra integrada na rede pasou de ser un experimento a
+converterse nun __hábito cotiá para unha parte importante do mercado__.
+
+[IMAXE 2: mozos_e_mozas_mensaxear_cos_teléfonos_móbiles.jpg]
+
+Este cambio ten consecuencias moi prácticas para as empresas. O
+cliente xa non chega á tenda: atópao. Quen vende pequenos lotes de
+queixo artesán, roupa de segunda man ou cosmética natural pode
+conseguir o seu primeiro pedido sen ter sequera unha web propia, só
+cunha conta verificada e unha boa descrición. Pero tamén cambian as
+regras do xogo: **a atención é o recurso escaso**, o algoritmo decide
+quen se ve, e unha queixa publicada nun vídeo alcanza en horas máis
+xente que unha campaña de televisión enteira.
+
+[TÁBOA 1 — insírese aquí, despois do parágrafo anterior]
+
+  Indicador                                     Valor
+  ---------------------------------------- --------------------------
+  Usuarios de redes sociais en España (2026)   33,1 millóns
+  Redes sociais de media por persoa             7,2
+  Internautas que usan redes (2025)             86%
+  Consulta redes antes de comprar (2025)        48%
+  Compra influída polo visto nas redes (2025)   44%
+  ... igual na xeración Z                       66%
+  Comprou dentro da plataforma (2026)           25% (1 de cada 4)
+  Busca información antes de comprar (2026)     54%
+
+  TÍTULO da táboa (para o \caption; NON escribes "Táboa 1:", xa o
+  engade o propio LaTeX):
+  O comercio social en España: uso das redes sociais e hábitos de
+  compra (fontes: IAB Spain e Elogia, Estudios Redes Sociales 2025
+  y 2026)
+
+Neste punto convén distinguir dúas cousas que ás veces se confunden.
+A **publicidade social** é a que se paga para aparecer no feed; o
+**comercio social** é o que acontece cando a propia compra se
+integra no contido. A primeira é un anuncio que interrompe; a segunda,
+unha tenda que se abre dentro da conversa. Como explica Belén Acebes,
+directora de Operaciones de IAB Spain:
+
+[CITA 1]
+
+  «Nos movemos nun entorno maduro pero en permanente evolución,
+  no que o consumidor adopta novos comportamentos e as marcas teñen
+  que adaptarse a ese ritmo para seguir sendo relevantes.»
+  — Belén Acebes, directora de Operaciones de IAB Spain. Entrevista
+  con motivo da presentación do Estudio Redes Sociales (IAB Spain,
+  2025). [Tradución propia do orixinal en castelán.]
+
+As marcas que non se adaptan a ese ritmo non desaparecen de golpe:
+simplemente deixan de estar onde está a súa clientela.
+
+
+CAPÍTULO 2. INFLUENCIADORES, CONTIDO E COMPRAS EN DIRECTO
+
+Se o escaparate é a rede, quen o atende? A resposta son os
+**creadores de contido e os influencers**, unha figura que pasou de
+ser unha curiosidade da internet a unha canle de vendas propia. O
+poder desta canle explícase cun dato: o 40% dos usuarios españois
+confía nas recomendacións dos influencers [1], e case a metade do
+mercado —o 44%— recoñece que esa influencia condiciona a súa decisión
+final [2]. Non é propaganda de sempre: é a recomendación dunha persoa
+que se ve ao pé do lente.
+
+[IMAXE 3: creador_de_contido_saúdando_a_súa_audiencia.jpg]
+
+O mecanismo ten un nome técnico: marketing de contidos, ou máis
+en concreto **UGC** (user-generated content, contido xerado polos
+propios usuarios). Cando unha persoa publica un vídeo abrindo un paquete
+ou probándose unhas zapatillas, produce ao mesmo tempo tres cousas:
+contido gratis para a marca, proba social para quen o mira e unha
+conversación nos comentarios que a tenda non tería noutro sitio.
+Segundo o estudo de Showroomprivé, o 39% dos compradores europeos
+confirmou que mercou un produto tras velo nunha publicación [4].
+
+Do contido espallado pasouse logo á venda concentrada nun momento
+concreto: o **live shopping**, é dicir, retransmisións en directo
+nas que se amosa, se demostra e se vende o produto en tempo real,
+coa posibilidade de preguntar e reservar desde o chat. É a tenda de
+barrio coa súa dependente, __pero en escala e para todo o país__. Os
+datos confirman que aínda está comezando: o 11% dos internautas xa
+comprou algo nunha retransmisión deste tipo, mentres que o 66%
+declarou estar disposto a facelo [1] e [3].
+
+[TÁBOA 2 — insírese aquí, despois do parágrafo anterior]
+
+  Plataforma onde se compra a través da rede   España (%)
+  ---------------------------------------- --------------------------
+  Instagram                                        35%
+  Facebook                                         31%
+  YouTube                                          27%
+  TikTok                                           24%
+
+  TÍTULO da táboa (para o \caption; NON escribes "Táboa 2:", xa o
+  engade o propio LaTeX):
+  Plataformas de compra social máis usadas en España (fonte: DHL
+  eCommerce, Online Shopper Survey 2025)
+
+A escala global o movemento é aínda máis claro: sete de cada dez
+compradores en liña do mundo xa fan a súa compra a través das redes
+sociais [3], e en España o 80,2% dos internautas di que planea
+aumentar as súas compras sociais durante o próximo ano, mentres que
+o 18,8% xa comprou directamente a través dunha publicación [5].
+Estímase que o volume do comercio social alcanzará o **1.000
+millóns de dólares en 2028** [3].
+
+Onde encaixa entón a tenda física? O experto Erick Caballero, de
+Adyen, resumilo así en 2025:
+
+[CITA 2]
+
+  «Non é un futuro, é un presente... o marketing tradicional xa non
+  chega ás comunidades como pode chegar un influencer, xa que é un
+  amigo para eles.»
+  — Erick Caballero, director da área de pagamentoos en Adyen
+  México. Forbes México, "El auge de las compras por redes
+  sociales en México" (2025). [Tradución propia do orixinal en
+  castelán.]
+
+[IMAXE 4: muller_fotografiando_un_produto_co_teléfono_nun_mercado.jpg]
+
+A frase contén a clave do capítulo: xa non se vende a un público,
+sénse a **comunidades**. E unha comunidade comporta regras que a
+tenda en liña clásica non tiña —transparencia, conversa, coherencia—
+e que se pagan cara cando se rompen.
+
+
+CAPÍTULO 3. RISCOS, PRIVACIDADE E O QUE VEM DESPOIS
+
+Todo o anterior ten un reverso. O comercio social basea a súa
+forza no dato: que miras, a que lle dedicas tempo, con quen
+conversas e cando abandonas a compra. Eses datos permiten
+personalizar a oferta, pero tamén permiten **seguir a unha persoa
+co mesmo anuncio durante semanas**, crear perfis de vulnerabilidade
+e vender esa información a terceiros. Por iso o tratamento dos datos
+no comercio social está suxeito ao Regulamento Xeral de Protección
+de Datos, que obriga a informar con claridade, a obter consentimento
+para a publicidade dirixida e a permitir que calquera persoa pida
+a eliminación dos seus datos.
+
+[IMAXE 5: producción_dunha_retransmisión_en_directo_nun_estudio_de_croma.jpg]
+
+Hai outros riscos igual de prácticos. As **falsas valoracións** e
+os seguidores comprados distorsionan a confianza; o contido patrocinado
+que non se como tal pode chegar a constituir unha práctica desleal;
+os enlaces a tendas falsas que xurden nos comentarios aproveitan a
+impulsividade da compra nun só toque; e o fenómeno do abandono do
+carriño —que no comercio social pode ser aínda maior, porque a
+compra se decide en segundos— obriga a repensar o proceso de pago.
+A regulación europea do comercio electrónico e do contido dixital
+(GDPR e Regulamento de Servizos Dixitais) xa obriga a identificar
+quen anuncia e a retirar contidos ilícitos con celeridade.
+
+Mirando cara adiante, catro tendencias marcarán os próximos anos.
+A primeira é a **compra sen saír da conversa**: asistentes de
+linguaxe natural que recomenda, comparan e reservan mentres se chatea.
+A segunda, o **vídeo curto como buscador**: antes de escribir nun
+motor de busca, a xeración nova busca en TikTok ou Instagram, de
+modo que as redes convertéronse na primeira estación do proceso de
+compra [2]. A terceira é a fusión do directo coa tenda: retransmisións
+co botón de compra sempre visíbel, e realidade aumentada para
+probarse lentes, roupa ou sofás antes de mercar. A cuarta, a
+**comunidade como canle de vendas**: grupos de Telegram, servidores
+de Discord e listas de correo onde os propios clientes recoméndanse
+uns a outros.
+
+Para as pequenas empresas, o consello práctico __non é estar en
+todas as redes, senón elixir ben a que usa a súa clientela e publicar
+alí contido constante e honesto__. O comercio social non eliminou a tenda:
+multiplicou as súas portas. Quen as abra con transparencia, coida os
+datos dos seus clientes e falou con eles en lugar de anuncialles,
+terá a vantaxe na próxima década.
+
+
+========================================================================
+ NOTAS (os cinco pies de páxina marcados no texto)
+========================================================================
+
+[1] IAB SPAIN; ELOGIA (2025). Estudio Redes Sociales 2025. Madrid:
+    IAB Spain. O 86% dos internautas de 12 a 74 anos usa redes
+    sociais; o 48% consultounas antes de comprar; o 44% recoñece
+    que o visto nas redes influíu na súa decisión de compra (66%
+    na xeración Z); o 40% confía nos influencers; o 16% xa comprou
+    dentro dunha rede e o 54% estaría disposto; o 11% comprou nunha
+    retransmisión en directo.
+    https://iabspain.es/estudio/estudio-redes-sociales-2025-iab-spain/
+
+[2] IAB SPAIN; ELOGIA (2026). Estudio Redes Sociales 2026. Madrid:
+    IAB Spain. 33,1 millóns de usuarios de redes sociais en España;
+    7,2 redes de media por persoa; o 44% recoñece que a súa decisión
+    de compra foi influída polo que viu nas redes; un de cada catro
+    (25%) xa comprou dentro da plataforma; o 54% busca información
+    antes de comprar.
+    https://iabspain.es/estudio/estudio-redes-sociales-2026-iab-spain/
+
+[3] DHL ECOMMERCE (2025). Online Shopper Survey 2025. Bielefeld:
+    DHL Group. Sete de cada dez compradores en liña compran a
+    través das redes sociais; en España: Instagram 35%, Facebook
+    31%, YouTube 27% e TikTok 24%; o 66% está interesado nas
+    compras en directo (live shopping); estímase un volume de
+    1.000 millóns de dólares de comercio social en 2028.
+    https://www.dhl.com/
+
+[4] SHOWROOMPRIVÉ (2025). SRP Survey 2025. París: Showroomprivé.
+    O 39% dos compradores europeos mercou un produto tras velo
+    nunha publicación das redes sociais.
+    https://www.showroomprive.com/
+
+[5] PACKLINK (2025). Informe sobre compras sociais. Madrid:
+    Packlink Shipping. O 80,2% dos internautas españois planea
+    aumentar as súas compras sociais, e o 18,8% xa comprou a
+    través dunha publicación.
+    https://www.packlink.es/
+
+
+========================================================================
+ BIBLIOGRAFÍA
+========================================================================
+
+[1] TUTEN, Tracy L.; SOLOMON, Michael R. (2018). Social media
+    marketing. 3.ª edición. Londres: SAGE.
+
+[2] CHAFFY, Dave; ELLIS-CHADWICK, Fiona (2022). Digital marketing:
+    strategy, implementation and practice. 8.ª edición.
+    Harlow: Pearson.
+
+[3] TURBAN, Efraim; OUTLAND, Jon; KING, David; LEE, Jae Kyu;
+    LIANG, Ting-Peng; TURBAN, Deborrah C. (2018). Electronic
+    Commerce 2018: a managerial and social networks perspective.
+    9.ª edición. Cham: Springer.
+
+
+========================================================================
+ CRÉDITOS DAS IMAXES
+========================================================================
+
+[IMAXE 1] iconos_de_redes_sociais_na_pantalla_dun_teléfono_móbil.jpg
+    «Social media Icons On The Home Screen of an Android Phone», de
+    mikemacmarketing. CC BY 2.0. Wikimedia Commons.
+
+[IMAXE 2] mozos_e_mozas_mensaxear_cos_teléfonos_móbiles.jpg
+    «Young people texting on smartphones», de Chris Olszewski.
+    CC BY-SA 4.0. Wikimedia Commons.
+
+[IMAXE 3] creador_de_contido_saúdando_a_súa_audiencia.jpg
+    «Vlogger greeting viewer», de Himalayan Vloggers. CC BY 3.0.
+    Wikimedia Commons.
+
+[IMAXE 4] muller_fotografiando_un_produto_co_teléfono_nun_mercado.jpg
+    «DSC 9474 A young woman taking a photo with her phone of
+    handcrafted jewelry displayed at a lively outdoor night market
+    stall», de PattayaPatrol. CC BY-SA 4.0. Wikimedia Commons.
+
+[IMAXE 5] producción_dunha_retransmisión_en_directo_nun_estudio_de_croma.jpg
+    «Green screen live streaming production at Mediehuset
+    København», de Rehak. CC BY 3.0. Wikimedia Commons.
+
+========================================================================

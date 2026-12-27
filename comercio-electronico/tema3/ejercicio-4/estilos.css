@@ -1,0 +1,122 @@
+/* =========================================================
+   EJERCICIO 4 - HOJA DE ESTILOS EXTERNA (estilos.css)
+   ---------------------------------------------------------
+   Este archivo NO es HTML: no lleva <html>, ni <head>,
+   ni <body>, ni comillas en las etiquetas. Contiene SOLO
+   reglas de estilo, una debajo de otra:
+
+       selector { propiedad: valor; }
+
+   Se conecta con la página desde el <head> del HTML con:
+
+       <link rel="stylesheet" href="estilos.css">
+
+   IMPORTANTE: este archivo y el .html deben estar en la
+   MISMA carpeta, y hay que SUBIR LOS DOS al servidor.
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. ELEMENTOS GENERALES
+   --------------------------------------------------------- */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  color: #003366;
+}
+
+h1 {
+  text-align: center;
+}
+
+
+/* ---------------------------------------------------------
+   2. CLASES  (.nombre)  ->  las usas en varios elementos
+   --------------------------------------------------------- */
+
+.cabecera {
+  background-color: #003366;
+  color: #ffffff;
+  padding: 18px;
+  text-align: center;
+}
+
+.bloque {
+  background-color: #ffffff;
+  border: 1px solid #c9d2da;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+
+
+/* ---------------------------------------------------------
+   3. ID  (#nombre)  ->  UN SOLO elemento de la página
+   --------------------------------------------------------- */
+
+#precio {
+  font-size: 26px;
+  font-weight: bold;
+  color: #c0392b;
+}
+
+
+/* ---------------------------------------------------------
+   4. DESCENDIENTES (selector hijo)  y  TABLA
+   --------------------------------------------------------- */
+
+.bloque h2 {
+  border-bottom: 2px solid #003366;
+  padding-bottom: 4px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background-color: #ffffff;
+}
+
+th {
+  background-color: #003366;
+  color: #ffffff;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+td {
+  border: 1px solid #c9d2da;
+  padding: 8px 10px;
+}
+
+
+/* ---------------------------------------------------------
+   5. ENLACES Y ESTADOS (pseudo-clases)
+   --------------------------------------------------------- */
+
+a {
+  color: #003366;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #e0a800;
+  text-decoration: underline;
+}
+
+
+/* ---------------------------------------------------------
+   6. AQUÍ VAN TUS REGLAS
+      Necesitas: más de 10 reglas en total, más de 12
+      propiedades distintas, al menos un selector agrupado
+      (h1, h2 { ... }) y un :hover.
+   --------------------------------------------------------- */
+
+/* Tu regla 1 */
+
+/* Tu regla 2 */

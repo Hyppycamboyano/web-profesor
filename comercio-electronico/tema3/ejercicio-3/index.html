@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="/js/navegacion.js" defer></script>
+<title>Ejercicio 3 &mdash; Estilos en el &lt;head&gt; &mdash; Tema 3 &mdash; Comercio electr&oacute;nico</title>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="menu" aria-label="Men&uacute; principal">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Men&uacute; <span aria-hidden="true">&#9662;</span></button>
+  <ul id="menu-principal">
+    <li><a href="/">Inicio</a></li>
+    <li class="desplegable">
+      <a href="/polos-creativos/">Polos creativos</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-polos" aria-label="Mostrar u ocultar submen&uacute; de Polos creativos"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-polos">
+        <li><a href="/polos-creativos/">La actividad</a></li>
+        <li><a href="/poloscreativos/">Trabajos de los alumnos</a></li>
+      </ul>
+    </li>
+    <li class="desplegable">
+      <a href="/comercio-electronico/" class="seccion">Comercio electr&oacute;nico</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-comercio" aria-label="Mostrar u ocultar submen&uacute; de Comercio electr&oacute;nico"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-comercio">
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/" class="activo" aria-current="page">Tema 3 &mdash; HTML</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/entregas.html">Entregas</a></li>
+      </ul>
+    </li>
+    <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+    <li><a href="/calendario/">Calendario</a></li>
+    <li><a href="/avisos/">Avisos</a></li>
+    <li><a href="/listado/">Listado</a></li>
+    <li><a href="/historial.html">Historial</a></li>
+  </ul>
+</nav>
+
+<header class="cabecera">
+  <h1>Comercio electr&oacute;nico</h1>
+  <p>Tema 3 &mdash; Ejercicio 3: estilos en el <code>&lt;head&gt;</code> &mdash; Curso 2026&ndash;2027</p>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<p class="migas"><a href="/">Inicio</a> &rsaquo; <a href="/comercio-electronico/">Comercio electr&oacute;nico</a> &rsaquo; <a href="/comercio-electronico/tema3/">Tema 3</a> &rsaquo; Ejercicio 3</p>
+<p class="volver"><a href="/comercio-electronico/tema3/">&larr; Volver a la introducci&oacute;n a HTML</a> &middot;
+<a href="/comercio-electronico/tema3/estilos/">&larr; Introducci&oacute;n a los estilos</a></p>
+
+<h2>Ejercicio 3: estilos dentro del <code>&lt;head&gt;</code></h2>
+
+<p>Hasta ahora tus p&aacute;ginas solo ten&iacute;an HTML: se ve&iacute;an, pero todas por defecto. En este
+ejercicio das el primer paso de <b>CSS</b>: a&ntilde;adir un bloque <code>&lt;style&gt;</code>
+<b>dentro del <code>&lt;head&gt;</code></b> para poner colores, tipograf&iacute;a, tama&ntilde;os y
+bordes a la ficha de producto del
+<a href="/comercio-electronico/tema3/ejercicio-2/">ejercicio 2</a>.</p>
+
+<div class="aviso">
+  <b>&iquest;Qu&eacute; hay que entregar?</b> El mismo <code>ficha.html</code>, ahora con un bloque
+  <code>&lt;style&gt;</code> dentro del <code>&lt;head&gt;</code> que contenga al menos
+  <b>8 reglas</b> de estilo, usando selectores de <b>elemento</b>, de <b>clase</b> y de
+  <b>id</b>. <b>Todav&iacute;a sin archivo <code>.css</code> aparte</b>: eso es el
+  <a href="/comercio-electronico/tema3/ejercicio-4/">ejercicio 4</a>.
+</div>
+
+<h2>C&oacute;mo se escribe</h2>
+
+<p>El bloque de estilos va <b>dentro del <code>&lt;head&gt;</code></b>, normalmente
+despu&eacute;s del <code>&lt;title&gt;</code> y antes de <code>&lt;/head&gt;</code>. Fuera del
+<code>&lt;head&gt;</code> no se acepta:</p>
+
+<pre><code>&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Mi ficha&lt;/title&gt;
+
+  &lt;style&gt;
+    /* aquí van tus reglas de estilo */
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #1a1a1a;
+    }
+
+    h1 { color: #003366; text-align: center; }
+
+    .bloque {
+      background-color: #ffffff;
+      border: 1px solid #c9d2da;
+      padding: 16px;
+      border-radius: 6px;
+    }
+
+    #precio { font-size: 24px; color: #c0392b; }
+  &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+
+<div class="ejemplo">
+  <h3>C&oacute;mo se lee una regla</h3>
+  <p style="margin:6px 0"><code>.bloque { background-color: #ffffff; padding: 16px; }</code></p>
+  <p style="margin:4px 0">El elemento con <code>class="bloque"</code> tendr&aacute; fondo blanco y
+  16 p&iacute;xeles de espacio por dentro. Cada declaraci&oacute;n termina en <b>;</b> y las reglas
+  se apilan una debajo de otra dentro de las llaves.</p>
+</div>
+
+<p>La <a href="/comercio-electronico/tema3/estilos/">introducci&oacute;n a los estilos</a> tiene
+el <b>listado completo de comandos</b> (propiedades) y de selectores: rev&iacute;salo antes de
+empezar.</p>
+
+<h2>Documentos del ejercicio</h2>
+
+<table>
+  <tr>
+    <th scope="col" style="width:34%">Documento</th>
+    <th scope="col" style="width:46%">Para qu&eacute; sirve</th>
+    <th scope="col" style="width:20%">Tama&ntilde;o</th>
+  </tr>
+  <tr>
+    <td><a href="plantilla.html"><code>plantilla.html</code></a></td>
+    <td><b>Empieza aqu&iacute;:</b> la ficha de producto ya montada (texto, tabla y listas),
+        con el bloque <code>&lt;style&gt;</code> dentro del <code>&lt;head&gt;</code>
+        y un ejemplo de regla. &Uacute;til si a&uacute;n no has terminado el ejercicio 2.</td>
+    <td>5 KB</td>
+  </tr>
+  <tr>
+    <td><a href="/comercio-electronico/tema3/ejercicio-2/"><b>Ejercicio 2</b></a></td>
+    <td>La ficha de producto que vamos a decorar (y sus datos).</td>
+    <td>web</td>
+  </tr>
+  <tr>
+    <td><a href="/comercio-electronico/tema3/estilos/"><b>Introducci&oacute;n a los estilos (CSS)</b></a></td>
+    <td>Explicaci&oacute;n de las tres formas de a&ntilde;adir estilos y <b>listado de comandos</b>.</td>
+    <td>web</td>
+  </tr>
+</table>
+
+<h2>Instrucciones paso a paso</h2>
+
+<ol>
+  <li><b>Prepara el archivo.</b> Copia tu <code>ficha.html</code> (o usa la
+      <code>plantilla.html</code> del ejercicio) a una carpeta nueva llamada
+      <code>ficha-con-estilos</code> y &aacute;brelo en Bluefish.</li>
+
+  <li><b>Localiza el <code>&lt;head&gt;</code>.</b> Est&aacute; entre <code>&lt;head&gt;</code> y
+      <code>&lt;/head&gt;</code>, justo despu&eacute;s del <code>&lt;title&gt;</code>. Si la
+      plantilla ya trae <code>&lt;style&gt;...&lt;/style&gt;</code>, trabajas dentro de esa
+      etiqueta; si no, escr&iacute;bela t&uacute;.</li>
+
+  <li><b>Estilos generales de la p&aacute;gina.</b> Con un selector de <b>elemento</b> cambia
+      el fondo de <code>body</code>, la tipograf&iacute;a (<code>font-family</code>), el color
+      del texto y el tama&ntilde;o (<code>font-size</code>).</li>
+
+  <li><b>T&iacute;tulos.</b> Da color a los <code>h1</code> y <code>h2</code> y centra el
+      <code>h1</code> con <code>text-align: center</code>. Puedes juntar varios en la misma
+      regla: <code>h1, h2 { ... }</code>.</li>
+
+  <li><b>Una clase.</b> Crea una regla <code>.bloque</code> con fondo blanco, borde,
+      esquinas redondeadas (<code>border-radius</code>) y espacio interior
+      (<code>padding</code>). A&ntilde;ade <code>class="bloque"</code> a los
+      <code>&lt;section&gt;</code> de la p&aacute;gina: <b>una sola regla los decora a todos</b>.</li>
+
+  <li><b>Un identificador.</b> Crea la regla <code>#precio</code> (tama&ntilde;o grande, color
+      llamativo) y comprueba que solo se aplica al elemento que lleva
+      <code>id="precio"</code>: los id son <b>&uacute;nicos</b>, solo puede haber uno con ese
+      nombre.</li>
+
+  <li><b>La tabla.</b> Separa los bordes de las celdas con
+      <code>border-collapse: collapse;</code>, da <code>padding</code> a <code>th</code> y
+      <code>td</code>, y pon fondo de color a las cabeceras <code>th</code>.</li>
+
+  <li><b>Los enlaces y el rat&oacute;n.</b> Quita el subrayado con
+      <code>text-decoration: none;</code> y a&ntilde;ade una regla <code>a:hover</code> para
+      que cambie el color al pasar el rat&oacute;n por encima.</li>
+
+  <li><b>El efecto caja.</b> En <code>.aviso</code> (o en la <code>blockquote</code>)
+      usa <code>border-left</code>, <code>background-color</code>, <code>padding</code> y
+      <code>margin</code> para que destaque del resto.</li>
+
+  <li><b>Guarda y comprueba.</b> <b>Ctrl+S</b> y <b>F5</b> en el navegador. Si no cambia
+      nada, revisa que <code>&lt;style&gt;</code> est&eacute; dentro del <code>&lt;head&gt;</code>
+      y que no falte ning&uacute;n <code>;</code> ni una llave.</li>
+</ol>
+
+<h2>Comandos que debes usar</h2>
+
+<p>El listado completo de propiedades est&aacute; en la
+<a href="/comercio-electronico/tema3/estilos/">introducci&oacute;n a los estilos</a>. Los
+imprescindibles para este ejercicio:</p>
+
+<table>
+  <tr>
+    <th scope="col" style="width:34%">Comando</th>
+    <th scope="col" style="width:66%">Para qu&eacute; lo usas en este ejercicio</th>
+  </tr>
+  <tr><td><code>&lt;style&gt;</code></td>
+      <td>El bloque que contiene todas las reglas; va dentro del <code>&lt;head&gt;</code>.</td></tr>
+  <tr><td><code>selector { propiedad: valor; }</code></td>
+      <td>La estructura de cada regla: de delante el selector, dentro las declaraciones
+          separadas por <code>;</code>.</td></tr>
+  <tr><td><code>color</code> / <code>background-color</code></td>
+      <td>Color del texto y color de fondo.</td></tr>
+  <tr><td><code>font-family</code> / <code>font-size</code> / <code>font-weight</code></td>
+      <td>Tipograf&iacute;a, tama&ntilde;o y grosor del texto.</td></tr>
+  <tr><td><code>text-align</code> / <code>text-decoration</code></td>
+      <td>Alineaci&oacute;n (centrado) y subrayado de los enlaces.</td></tr>
+  <tr><td><code>padding</code> / <code>margin</code> / <code>border</code> /
+          <code>border-radius</code></td>
+      <td>La caja: espacio interior, espacio exterior, borde y esquinas redondeadas.</td></tr>
+  <tr><td><code>width</code> / <code>max-width</code></td>
+      <td>Ancho de las cajas (por ejemplo para limitar el ancho de la tabla o de la
+          p&aacute;gina).</td></tr>
+  <tr><td><code>border-collapse</code></td>
+      <td>Fundir los bordes de la tabla en uno solo.</td></tr>
+  <tr><td><code>box-shadow</code></td>
+      <td>Sombra alrededor de las cajas con clase <code>.bloque</code> (opcional).</td></tr>
+  <tr><td><code>a:hover</code></td>
+      <td>Estado del enlace cuando el rat&oacute;n est&aacute; encima.</td></tr>
+  <tr><td>Selector <code>.</code>clase / <code>#</code>id</td>
+      <td>Para decorar varios elementos a la vez (clase) o uno concreto y &uacute;nico (id).</td></tr>
+</table>
+
+<h2>Requisitos para entregar</h2>
+
+<ul>
+  <li>El archivo <code>ficha.html</code> dentro de tu carpeta
+      <code>ficha-con-estilos</code>.</li>
+  <li>Un bloque <code>&lt;style&gt;</code> <b>dentro del <code>&lt;head&gt;</code></b>
+      (despu&eacute;s del <code>&lt;title&gt;</code> y antes de <code>&lt;/head&gt;</code>).</li>
+  <li>El <code>&lt;head&gt;</code> conserva <code>&lt;meta charset="utf-8"&gt;</code> y el
+      <code>&lt;title&gt;</code>.</li>
+  <li><b>Al menos 8 reglas</b> de estilo, con la sintaxis correcta
+      (<code>selector { propiedad: valor; }</code>).</li>
+  <li>Al menos <b>un selector de elemento</b> (<code>body</code>, <code>h1</code>,
+      <code>p</code>, <code>table</code>&hellip;).</li>
+  <li>Al menos <b>una clase</b> (<code>.nombre</code>) aplicada a <b>2 elementos o
+      m&aacute;s</b> de la p&aacute;gina.</li>
+  <li>Al menos <b>un id</b> (<code>#nombre</code>) aplicado a <b>1 solo</b> elemento.</li>
+  <li>Al menos <b>10 propiedades distintas</b> entre todas las reglas.</li>
+  <li>Cambiados: el fondo de la p&aacute;gina, la tipograf&iacute;a, el color del
+      <code>h1</code> y un <code>text-align: center</code>.</li>
+  <li>Estilos en la <b>tabla</b> (borde de las celdas + fondo de las cabeceras).</li>
+  <li>Un <code>a:hover</code> que cambie el aspecto de los enlaces.</li>
+  <li>Todas las declaraciones <b>terminadas en <code>;</code></b> y las llaves bien
+      equilibradas.</li>
+  <li><b>Sin archivo <code>.css</code> aparte</b> y sin <code>&lt;link&gt;</code>: los
+      estilos van solo en el <code>&lt;style&gt;</code> (el ejercicio 4 es el siguiente).</li>
+</ul>
+
+<div class="consejo">
+  <b>Trucos:</b> guarda con <b>Ctrl+S</b> y refresca con <b>F5</b>: los cambios solo se
+  ven despu&eacute;s de refrescar. Si algo no cambia, mira el c&oacute;digo desde
+  <code>&lt;style&gt;</code> hasta <code>&lt;/style&gt;</code>: lo m&aacute;s frecuente es
+  olvidar un <code>;</code> o cerrar mal una llave. Para probar cambios sin romper nada,
+  en el navegador: clic derecho &rarr; <b>Inspeccionar</b> &rarr; pesta&ntilde;a
+  <i>Styles</i>.
+</div>
+
+
+</main>
+<footer class="pie-nuevo">
+  <div class="pie-cols">
+    <div>
+      <h2>Servidor de clase</h2>
+      <p>Raspberry Pi conectada al aula de inform&aacute;tica: publica el material del
+      curso y recibe los trabajos que sub&eacute;is.</p>
+      <p class="nota">Curso 2026&ndash;2027 &middot; disponible en la red del centro
+      (puerto 80).</p>
+    </div>
+    <div>
+      <h2>Materias</h2>
+      <ul>
+        <li><a href="/polos-creativos/">Polos creativos</a></li>
+        <li><a href="/comercio-electronico/">Comercio electr&oacute;nico</a></li>
+        <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Uso diario</h2>
+      <ul>
+        <li><a href="/entregas.html">Entregas de los alumnos</a></li>
+        <li><a href="/historial.html">Historial de entregas</a></li>
+        <li><a href="/avisos/">Avisos</a></li>
+        <li><a href="/calendario/">Calendario de plazos</a></li>
+        <li><a href="/listado/">Listado de archivos</a></li>
+        <li><a href="/comercio-electronico/tema3/resumen/">Hoja de resumen</a></li>
+        <li><a href="/#novedades">Novedades</a></li>
+        <li><a href="/poloscreativos/">Trabajos publicados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>C&oacute;mo conectarte</h2>
+      <ul>
+        <li>Navegador: <a href="/">raspberrypi.local</a></li>
+        <li>FTP: puerto 21</li>
+        <li>Panel de administraci&oacute;n: puerto 9090</li>
+      </ul>
+      <p class="nota">Las credenciales est&aacute;n en el <code>LEEME</code> de
+      <a href="/polos-creativos/">Polos creativos</a>.</p>
+    </div>
+  </div>
+  <div class="pie-final">
+    Servidor Raspberry Pi del aula de inform&aacute;tica &middot; Curso 2026&ndash;2027<br>
+    Comercio electr&oacute;nico &middot; Tema 3 &middot; Ejercicio 3 &middot; <b>&Uacute;ltima actualizaci&oacute;n: 10 de diciembre de 2026</b>
+  </div>
+</footer>
+
+</body>
+</html>

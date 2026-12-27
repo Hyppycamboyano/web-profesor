@@ -1,0 +1,242 @@
+========================================================================
+ AMPLIACIÓN DO EXERCICIO 1 DE LaTeX  ·  Tema 2  ·  Comercio electrónico
+========================================================================
+
+TEMA: A CRISE DA VIVENDA EN ESPAÑA (AMPLIACIÓN)
+Nesta ampliación engades ao teu documento do Exercicio 1 DÚAS cousas:
+  1) Dous capítulos novos, para que o documento teña TRES en total.
+  2) TRES imaxes novas sobre a crise da vivenda en España.
+O obxectivo é que practiques a estrutura de LIBRO (\chapter) e a
+inserción de imaxes JPG, algo que non aparecía no Exercicio 1.
+
+PARTES DE SAÍDA (DO TEU EXERCICIO 1)
+  - texto_ejercicio1.txt        -> as instrucións orixinais
+  - grafica_aluguer.png         -> imaxe 1 (xa inserida)
+  - grafica_emancipacion.png    -> imaxe 2 (xa inserida)
+  - Ejercicio 1 resuelto.pdf    -> o teu PDF de referencia
+  - o teu proprio arquivo .tex  -> a ampliación faise sobre el
+
+IMAXES NOVAS QUE SE ENGADEN NESTA AMPLIACIÓN
+  - foto_bloques_madrid.jpg         -> bloques de viviendas en Madrid
+  - foto_barrio_pilar.jpg           -> bloques no barrio do Pilar
+  - foto_expropiacion_lavapies.jpg  -> expropiación en Lavapiés
+  As tres imaxes son fotografías de Wikimedia Commons con licencia
+  libre (CC BY-SA 3.0 e CC BY 4.0). Debes citar a fonte no pie.
+
+COMO SE FAI (PASO A PASO)
+  1. Abre o teu arquivo .tex do Exercicio 1 (no Overleaf ou en Local).
+  2. Engade as tres imaxes JPG á mesma carpeta/proxecto (botón "Upload").
+  3. Segue as ORDES que hai embaixo, NA ORDE EN QUE APARECEN.
+  4. Cada ORDE indica que comando do manual empregar.
+  5. Compila (Recompile) e comproba que non hai erros vermellos.
+
+AVISO IMPORTANTE SOBRE article E book:
+  No Exercicio 1 o documento era de tipo ARTICLE:
+      \documentclass[12pt,a4paper]{article}
+  O comando \chapter{} SÓ funciona en documentos de tipo BOOK ou
+  REPORT. Por iso, antes de empezar esta ampliación tes que cambiar a
+  primeira liña do teu .tex por:
+      \documentclass[12pt,a4paper]{book}
+  Ao facer ese cambio, as \section{} existentes pasan a depender dun
+  capítulo, e o preambulo \maketitle cambia de aspecto. É normal.
+
+AVISO: os datos do texto (porcentaxes, prezos e idades) xa veñen dados:
+non tes que buscalos, só maquetalos cos comandos correctos. Os textos
+entre comiñas cópiaos tal cal. As liñas do texto están cortadas só para
+que se vexa mellor aquí: no teu .tex cada párrafo vai seguido, e o
+parágrafo seguinte sepáraste cunha liña en branco.
+
+Lembra que no LaTeX o símbolo % é un COMENTARIO. Calquera porcentaxe
+hai que escribila escapada: 44,3\%  (con barra invertida).
+
+========================================================================
+ ORDE A. CAMBIAR A CLASE DE DOCUMENTO  (Sesións 1 e 2)
+========================================================================
+Na primeira liña do teu .tex, cambia article por book:
+
+    \documentclass[12pt,a4paper]{book}
+
+PREGUNTAS:
+  x) Por que \chapter{} non funciona nun documento article?
+  y) Ao pasar a book, o título sae nunha páxina propia. Por que?
+
+========================================================================
+ ORDE B. ESTRUTURA DE TRES CAPÍTULOS  (Sesión 4)
+========================================================================
+O teu documento debe rematar con TRES capítulos. O primeiro xa o tes:
+
+    \chapter{Análise previo}      -> Capítulo 1 (xa feito no Exerc. 1)
+
+Engade DESPOIS del os DÚS capítulos novos. O texto de cada un vai
+DEBAIXO do seu título, sen pór números a man: LaTeX numera só.
+
+    \chapter{Causas da crise}              -> Capítulo 2
+    \chapter{Consecuencias e propostas}    -> Capítulo 3
+
+Dentro de cada capítulo podes usar \section{} se che fai falta para
+organizar o texto, igual que facías no Exercicio 1.
+
+PREGUNTAS:
+  z) Cantas páxinas ocupa agora o teu documento? (Antes: 2 páxinas)
+  aa) Que diferenza hai entre \chapter*{} e \chapter{}? (Sesión 4)
+
+========================================================================
+ ORDE C. TEXTO DO CAPÍTULO 2: CAUSAS DA CRISE  (Sesión 5)
+========================================================================
+Copia ESTOS parágrafos tal cal, DESPOIS do título do capítulo 2.
+Non esquezas escapar o % como \% onde apareza.
+
+Parágrafo 1:
+
+  "As causas desta crise non son únicas: actúan xuntas e refórzanse
+   entre si. A primeira é a escase de vivenda asequible. O parque de
+   vivenda pública en España está moi por debaixo da media europea, e
+   iso deixa ao mercado privado como a única opción para a maior parte
+   da poboación. Cando hai pouca oferta pública, a presión sobre o
+   aluguer privado faise moi difícil de moderar."
+
+Parágrafo 2:
+
+  "A segunda causa é a falta de construción de vivendas novas durante
+   os anos da crise anterior. Entre 2008 e 2015 as promoteras
+   reduciron a súa actividade de forma moi forte, e cando a demanda se
+   recuperou a oferta non a puido acompañar. Engádese a lentitude dos
+   trámites administrativos, os problemas de solo dispoñible nas zonas
+   metropolitanas e o incremento do custo dos materiais nos últimos
+   anos."
+
+Parágrafo 3:
+
+  "A terceira causa ten que ver co mercado laboral. Os salarios dos
+   mozos seguen sendo baixos e unha parte considerable dos contratos
+   son temporais ou de duración curta, o que dificulta poder avalar un
+   alquiler ou pedir unha hipoteca. A precariedade laboral convértese
+   así, indirectamente, nun problema de vivenda."
+
+Parágrafo 4:
+
+  "A cuarta causa é a especulación e o uso da vivenda como activo
+   financeiro. As vivendas baleiras, a compra masiva por parte de
+   grandes investidores e a expansión dos apartamentos de uso
+   turístico retiraron vivendas do mercado residencial precisamente
+   nas zonas con maior demanda. Algunhas grandes cidades chegaron a
+   concentrar miles de pisos baleiras mentres o número de persoas
+   buscando alquiler seguía crecendo."
+
+Parágrafo 5:
+
+  "Por último, hai un factor de demanda: o crecemento do turismo, a
+   inmigración e a concentración da actividade económica nas grandes
+   capitais incrementan a presión sobre un parque de vivenda xa de por
+   si limitado."
+
+========================================================================
+ ORDE D. TEXTO DO CAPÍTULO 3: CONSECUENCIAS E PROPOSTAS  (Sesión 7)
+========================================================================
+Copia ESTOS parágrafos DESPOIS do título do capítulo 3.
+
+Parágrafo 1:
+
+  "As consecuencias van máis alá do gasto mensual. A dificultade para
+   acceder a unha vivenda digna retrasa a formación de fogares, reduce
+   a mobilidade laboral xa que a xente non se pode trasladar onde hai
+   traballo, e contribúe á despoboación do interior. Tamén aumenta a
+   desigualdade entre xeracións e entre quen xa accedeu ao mercado e
+   quen aínda está fóra del."
+
+Parágrafo 2:
+
+  "Diante disto, os expertos sinalan un conxunto de medidas que deben
+   aplicarse xuntas. En primeiro lugar, ampliar o parque de vivenda
+   pública en aluguer, que é a medida máis eficaz a medio prazo porque
+   aumenta a oferta de forma estable e non depende do ciclo privado.
+   En segundo lugar, controlar os prezos nas zonas de mercado
+   tensionado, sempre dentro do marco legal e con mecanismos de
+   seguimento para evitar efectos non desexados."
+
+Parágrafo 3:
+
+  "En terceiro lugar, rehabilitar e poñer no mercado as vivendas
+   baleiras, facendo cumprir a normativa que obriga ao mantemento dos
+   edificios e incentivando a reforma dos pisos descoidados. En
+   cuarto lugar, facilitar o acceso ao alquiler para os mozos mediante
+   avais, fianzas reducidas ou axudas directas vinculadas aos ingresos.
+   E, en quinto lugar, simplificar os trámites administrativos para a
+   construción de vivenda protexida e protexer as zonas residenciais do
+   uso turístico desregulado."
+
+Parágrafo 4:
+
+  "Ningunha destas medidas por si soa resolve o problema. O que si está
+   claro é que sen actuación simultánea sobre a oferta, a renda dos
+   fogares e a regulación do mercado, a vivenda seguirá apartándose do
+   alcance dunha parte crecente da poboación española."
+
+SUGESTIÓN: converta a lista de medidas (primeiro, segundo, terceiro...)
+nunha lista NUMERADA con enumerate, igual que xa fixeches no Exerc. 1.
+
+========================================================================
+ ORDE E. AS TRES IMAXES NOVAS  (Sesión 10)
+========================================================================
+Engade estas tres imaxes co entorno figure. O ancho de cada unha é
+0.6 do ancho da páxina. Colócaas onde mellor encaixen no texto.
+
+     \begin{figure}[htb]
+       \centering
+       \includegraphics[width=0.6\textwidth]{foto_bloques_madrid.jpg}
+       \caption{Bloques de viviendas en Madrid}
+     \end{figure}
+
+     \begin{figure}[htb]
+       \centering
+       \includegraphics[width=0.6\textwidth]{foto_barrio_pilar.jpg}
+       \caption{Bloques de viviendas no barrio do Pilar}
+     \end{figure}
+
+     \begin{figure}[htb]
+       \centering
+       \includegraphics[width=0.6\textwidth]{foto_expropiacion_lavapies.jpg}
+       \caption{Expropiación e rehabilitación dun bloque en Lavapiés}
+     \end{figure}
+
+As tres imaxes son fotografías de Wikimedia Commons:
+  - foto_bloques_madrid.jpg e foto_barrio_pilar.jpg: autoría de
+    Asqueladd, licencia CC BY-SA 3.0.
+  - foto_expropiacion_lavapies.jpg: Ayuntamiento de Madrid (Diario de
+    Madrid), licencia CC BY 4.0.
+Ao citar a fonte no pie cómprese a licencia de atribución.
+
+PREGUNTAS:
+  bb) Debes pór a extensión .jpg no \includegraphics? Por que?
+  cc) Cantas figuras ten agora o teu documento? (Eran 2)
+  dd) Por que convén pór \centering dentro de figure?
+
+========================================================================
+ ORDE F. REMATE
+========================================================================
+Lembra gardar e compilar ao rematar cada ORDE, non só ao final. Así,
+se algo falla, sabes exactamente en que punto se rompeu.
+
+Se queres rematar o documento con elegancia, engade ao final (ANTES de
+\end{document}) unha páxina de agradecemento ou fontes:
+
+     \begin{flushright}
+     Fontes: INE, Eurostat e Wikimedia Commons\\
+     \texttt{www.ine.es}
+     \end{flushright}
+
+Lembra: o & é caracter especial, escríbese \& (Sesión 2).
+
+COMPROBACIÓN FINAL
+  - O documento é de tipo book e compila sen erros vermellos.
+  - Hai TRES capítulos numerados: Análise previo, Causas da crise e
+    Consecuencias e propostas.
+  - Hai 5 figuras en total (as 2 do Exercicio 1 + as 3 novas), cada unha
+    co seu \caption.
+  - Todos os porcentaxes están escapados como \% e non hai ningún
+    porcentaxe "comido".
+  - O texto dos capítulos é o que se indica neste arquivo, tal cal.
+  - O PDF final ten máis páxinas que o do Exercicio 1 (que tiña 2).
+
+ENTREGA: o teu arquivo .tex e o PDF xerado.
+========================================================================

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="/js/navegacion.js" defer></script>
+<title>Hoja de resumen HTML + CSS &mdash; Tema 3 &mdash; Comercio electr&oacute;nico</title>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="menu" aria-label="Men&uacute; principal">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Men&uacute; <span aria-hidden="true">&#9662;</span></button>
+  <ul id="menu-principal">
+    <li><a href="/">Inicio</a></li>
+    <li class="desplegable">
+      <a href="/polos-creativos/">Polos creativos</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-polos" aria-label="Mostrar u ocultar submen&uacute; de Polos creativos"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-polos">
+        <li><a href="/polos-creativos/">La actividad</a></li>
+        <li><a href="/poloscreativos/">Trabajos de los alumnos</a></li>
+      </ul>
+    </li>
+    <li class="desplegable">
+      <a href="/comercio-electronico/" class="seccion">Comercio electr&oacute;nico</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-comercio" aria-label="Mostrar u ocultar submen&uacute; de Comercio electr&oacute;nico"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-comercio">
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/" class="activo" aria-current="page">Tema 3 &mdash; HTML</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/entregas.html">Entregas</a></li>
+      </ul>
+    </li>
+    <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+    <li><a href="/calendario/">Calendario</a></li>
+    <li><a href="/avisos/">Avisos</a></li>
+    <li><a href="/listado/">Listado</a></li>
+    <li><a href="/historial.html">Historial</a></li>
+  </ul>
+</nav>
+
+<header class="cabecera">
+  <h1>Hoja de resumen HTML + CSS</h1>
+  <p>Tema 3 &mdash; Todo el temario en una p&aacute;gina &mdash; Curso 2026&ndash;2027</p>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<p class="migas"><a href="/">Inicio</a> &rsaquo; <a href="/comercio-electronico/">Comercio electr&oacute;nico</a> &rsaquo; <a href="/comercio-electronico/tema3/">Tema 3</a> &rsaquo; Hoja de resumen</p>
+
+<p class="no-imprimir">
+  <button class="imprimir" onclick="window.print()">Imprimir / Guardar como PDF</button>
+  &nbsp;&mdash;&nbsp; Pulsa el bot&oacute;n para llevarte la hoja en papel o en PDF.
+</p>
+
+<div class="consejo no-imprimir">
+  <b>C&oacute;mo usarla:</b> es la referencia r&aacute;pida de todo el tema. Imprimela,
+  gu&aacute;rdala en tu carpeta y &uacute;ltimala mientras haces los ejercicios. El
+  <a href="/comercio-electronico/tema3/">desarrollo completo</a> de cada apartado est&aacute;
+  en la <a href="/comercio-electronico/tema3/">introducci&oacute;n a HTML</a> y en la
+  <a href="/comercio-electronico/tema3/estilos/">introducci&oacute;n a los estilos</a>.
+</div>
+
+<!-- ============================================================
+     1. ESTRUCTURA
+     ============================================================ -->
+<h2>1. Estructura m&iacute;nima de una p&aacute;gina</h2>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;T&iacute;tulo de la pesta&ntilde;a&lt;/title&gt;
+  &lt;link rel="stylesheet" href="estilos.css"&gt;   &lt;!-- solo si hay CSS aparte --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;T&iacute;tulo principal&lt;/h1&gt;
+  &lt;p&gt;Contenido visible de la p&aacute;gina.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<table>
+  <tr><th scope="col" style="width:26%">Parte</th><th scope="col" style="width:74%">Para qu&eacute; sirve</th></tr>
+  <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Primera l&iacute;nea: avisa de que es HTML5.</td></tr>
+  <tr><td><code>&lt;head&gt;</code></td><td>Datos para el navegador (t&iacute;tulo, codificaci&oacute;n, estilos). <b>No se ve</b> en la p&aacute;gina.</td></tr>
+  <tr><td><code>&lt;body&gt;</code></td><td>Todo el <b>contenido visible</b>.</td></tr>
+  <tr><td><code>&lt;meta charset="utf-8"&gt;</code></td><td>Imprescindible: sin &eacute;l salen s&iacute;mbolos raros (&aacute;, &ntilde;, &euro;).</td></tr>
+</table>
+
+<!-- ============================================================
+     2. ETIQUETAS HTML
+     ============================================================ -->
+<h2>2. Etiquetas HTML</h2>
+
+<p style="font-size:15px">La mayor&iacute;a se escriben <b>en pareja</b>: <code>&lt;p&gt;texto&lt;/p&gt;</code>.
+Las <b>autocontenidas</b> no se cierran: <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>,
+<code>&lt;img&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;input&gt;</code>.</p>
+
+<h3>Estructura y texto</h3>
+<table>
+  <tr><th scope="col" style="width:24%">Comando</th><th scope="col" style="width:44%">Qu&eacute; hace</th><th scope="col" style="width:32%">Ejemplo</th></tr>
+  <tr><td><code>&lt;title&gt;</code></td><td>T&iacute;tulo de la pesta&ntilde;a.</td><td><code>&lt;title&gt;Mi tienda&lt;/title&gt;</code></td></tr>
+  <tr><td><code>&lt;h1&gt; … &lt;h6&gt;</code></td><td>T&iacute;tulos, del 1 (grande) al 6 (peque&ntilde;o).</td><td><code>&lt;h2&gt;Ofertas&lt;/h2&gt;</code></td></tr>
+  <tr><td><code>&lt;p&gt;</code></td><td>P&aacute;rrafo (cada uno crea un espacio).</td><td><code>&lt;p&gt;Buenos d&iacute;as&lt;/p&gt;</code></td></tr>
+  <tr><td><code>&lt;br&gt;</code></td><td>Salto de l&iacute;nea.</td><td><code>Una&lt;br&gt;Dos</code></td></tr>
+  <tr><td><code>&lt;hr&gt;</code></td><td>L&iacute;nea horizontal separadora.</td><td><code>&lt;hr&gt;</code></td></tr>
+  <tr><td><code>&lt;strong&gt;</code></td><td>Negrita con <b>importancia</b>.</td><td><code>&lt;strong&gt;Urgente&lt;/strong&gt;</code></td></tr>
+  <tr><td><code>&lt;em&gt;</code></td><td>Cursiva de &eacute;nfasis.</td><td><code>&lt;em&gt;revisar&lt;/em&gt;</code></td></tr>
+  <tr><td><code>&lt;b&gt;</code> / <code>&lt;i&gt;</code></td><td>Negrita / cursiva <b>sin</b> importancia (solo visual).</td><td><code>&lt;b&gt;Nota&lt;/b&gt;</code></td></tr>
+  <tr><td><code>&lt;u&gt;</code></td><td>Texto subrayado.</td><td><code>&lt;u&gt;Destacado&lt;/u&gt;</code></td></tr>
+  <tr><td><code>&lt;blockquote&gt;</code></td><td>Cita con sangr&iacute;a.</td><td><code>&lt;blockquote&gt;Una cita&lt;/blockquote&gt;</code></td></tr>
+  <tr><td><code>&lt;pre&gt;</code></td><td>Conserva espacios y saltos.</td><td><code>&lt;pre&gt;columna valor&lt;/pre&gt;</code></td></tr>
+  <tr><td><code>&lt;code&gt;</code></td><td>C&oacute;digo en letra monoespaciada.</td><td><code>&lt;code&gt;print("Hola")&lt;/code&gt;</code></td></tr>
+  <tr><td><code>&lt;!-- --&gt;</code></td><td>Comentario: no se ve, solo en el c&oacute;digo.</td><td><code>&lt;!-- nota --&gt;</code></td></tr>
+</table>
+
+<h3>Enlaces e im&aacute;genes</h3>
+<table>
+  <tr><th scope="col" style="width:24%">Comando</th><th scope="col" style="width:44%">Qu&eacute; hace</th><th scope="col" style="width:32%">Ejemplo</th></tr>
+  <tr><td><code>&lt;a&gt;</code></td><td>Enlace; el destino va en <code>href</code>.</td><td><code>&lt;a href="pagina.html"&gt;Ir&lt;/a&gt;</code></td></tr>
+  <tr><td><code>&lt;img&gt;</code></td><td>Imagen (autocontenida): <code>src</code> y <code>alt</code>.</td><td><code>&lt;img src="foto.jpg" alt="Foto"&gt;</code></td></tr>
+  <tr><td><code>&lt;figure&gt;</code></td><td>Agrupa imagen + pie de foto.</td><td><code>&lt;figure&gt;&lt;img …&gt;&lt;/figure&gt;</code></td></tr>
+  <tr><td><code>&lt;iframe&gt;</code></td><td>Incrusta otra web (v&iacute;deos, mapas).</td><td><code>&lt;iframe src="url"&gt;&lt;/iframe&gt;</code></td></tr>
+</table>
+
+<h3>Listas</h3>
+<table>
+  <tr><th scope="col" style="width:24%">Comando</th><th scope="col" style="width:44%">Qu&eacute; hace</th><th scope="col" style="width:32%">Ejemplo</th></tr>
+  <tr><td><code>&lt;ul&gt;</code></td><td>Lista <u>sin</u> orden (vi&ntilde;etas).</td><td><code>&lt;ul&gt;&lt;li&gt;Uno&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
+  <tr><td><code>&lt;ol&gt;</code></td><td>Lista ordenada (1, 2, 3…).</td><td><code>&lt;ol&gt;&lt;li&gt;Primero&lt;/li&gt;&lt;/ol&gt;</code></td></tr>
+  <tr><td><code>&lt;li&gt;</code></td><td>Cada elemento; va dentro de <code>ul</code> u <code>ol</code>. Se puede <b>anidar</b>.</td><td><code>&lt;li&gt;Producto&lt;/li&gt;</code></td></tr>
+</table>
+
+<h3>Tablas</h3>
+<table>
+  <tr><th scope="col" style="width:24%">Comando</th><th scope="col" style="width:44%">Qu&eacute; hace</th><th scope="col" style="width:32%">Ejemplo</th></tr>
+  <tr><td><code>&lt;table&gt;</code></td><td>Tabla; dentro van filas y celdas.</td><td><code>&lt;table&gt;…&lt;/table&gt;</code></td></tr>
+  <tr><td><code>&lt;tr&gt;</code></td><td>Fila (<i>table row</i>).</td><td><code>&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;</code></td></tr>
+  <tr><td><code>&lt;th&gt;</code></td><td>Celda de cabecera: negrita y centrada.</td><td><code>&lt;th&gt;Nombre&lt;/th&gt;</code></td></tr>
+  <tr><td><code>&lt;td&gt;</code></td><td>Celda de datos.</td><td><code>&lt;td&gt;Ana&lt;/td&gt;</code></td></tr>
+  <tr><td><code>&lt;caption&gt;</code></td><td>T&iacute;tulo de la tabla, se ve encima.</td><td><code>&lt;caption&gt;Ventas&lt;/caption&gt;</code></td></tr>
+</table>
+
+<h3>Formularios</h3>
+<table>
+  <tr><th scope="col" style="width:24%">Comando</th><th scope="col" style="width:44%">Qu&eacute; hace</th><th scope="col" style="width:32%">Ejemplo</th></tr>
+  <tr><td><code>&lt;form&gt;</code></td><td>Formulario: <code>action</code> (d&oacute;nde se env&iacute;a) y <code>method</code>.</td><td><code>&lt;form action="enviar.php"&gt;</code></td></tr>
+  <tr><td><code>&lt;input&gt;</code></td><td>Campo (autocontenida); <code>type</code> define el tipo.</td><td><code>&lt;input type="text"&gt;</code></td></tr>
+  <tr><td><code>&lt;label&gt;</code></td><td>Etiqueta visible de un campo.</td><td><code>&lt;label&gt;Correo&lt;/label&gt;</code></td></tr>
+  <tr><td><code>&lt;textarea&gt;</code></td><td>Campo de varias l&iacute;neas.</td><td><code>&lt;textarea rows="5"&gt;&lt;/textarea&gt;</code></td></tr>
+  <tr><td><code>&lt;select&gt;</code> / <code>&lt;option&gt;</code></td><td>Desplegable y sus opciones.</td><td><code>&lt;select&gt;&lt;option&gt;Galicia&lt;/option&gt;</code></td></tr>
+  <tr><td><code>&lt;button&gt;</code></td><td>Bot&oacute;n; el de env&iacute;o lleva <code>type="submit"</code>.</td><td><code>&lt;button type="submit"&gt;Enviar&lt;/button&gt;</code></td></tr>
+</table>
+
+<h3>Contenedores y sem&aacute;ntica</h3>
+<table>
+  <tr><th scope="col" style="width:24%">Comando</th><th scope="col" style="width:44%">Qu&eacute; hace</th><th scope="col" style="width:32%">Ejemplo</th></tr>
+  <tr><td><code>&lt;div&gt;</code></td><td>Contenedor de <b>bloque</b> (agrupa para dar formato).</td><td><code>&lt;div class="caja"&gt;…&lt;/div&gt;</code></td></tr>
+  <tr><td><code>&lt;span&gt;</code></td><td>Contenedor <b>dentro de una l&iacute;nea</b> (no rompe la l&iacute;nea).</td><td><code>&lt;span class="precio"&gt;9 €&lt;/span&gt;</code></td></tr>
+  <tr><td><code>&lt;header&gt;</code> / <code>&lt;footer&gt;</code></td><td>Cabecera y pie de la p&aacute;gina o de una secci&oacute;n.</td><td><code>&lt;header&gt;&lt;h1&gt;Tienda&lt;/h1&gt;&lt;/header&gt;</code></td></tr>
+  <tr><td><code>&lt;nav&gt;</code></td><td>Bloque de men&uacute;s y navegaci&oacute;n.</td><td><code>&lt;nav&gt;&lt;a href="/"&gt;Inicio&lt;/a&gt;&lt;/nav&gt;</code></td></tr>
+  <tr><td><code>&lt;main&gt;</code></td><td>Contenido principal (uno solo por p&aacute;gina).</td><td><code>&lt;main&gt;…&lt;/main&gt;</code></td></tr>
+  <tr><td><code>&lt;section&gt;</code> / <code>&lt;article&gt;</code></td><td>Bloques con significado propio (apartado, noticia).</td><td><code>&lt;section&gt;…&lt;/section&gt;</code></td></tr>
+  <tr><td><code>&lt;style&gt;</code></td><td>Reglas CSS dentro del propio HTML.</td><td><code>&lt;style&gt;p{color:red}&lt;/style&gt;</code></td></tr>
+  <tr><td><code>&lt;script&gt;</code></td><td>JavaScript (comportamiento).</td><td><code>&lt;script&gt;alert("Hola")&lt;/script&gt;</code></td></tr>
+</table>
+
+<!-- ============================================================
+     3. CSS
+     ============================================================ -->
+<h2>3. CSS &mdash; sintaxis</h2>
+
+<pre><code>selector { propiedad: valor; propiedad: valor; }
+
+h1        { color: #003366; font-size: 24px; }
+.caja     { background: #fff; border: 1px solid #ccc; padding: 16px; }
+#precio   { font-size: 26px; }
+h1, h2    { color: navy; }              &lt;!-- grupo --&gt;
+main p    { font-size: 16px; }          &lt;!-- descendiente --&gt;
+a:hover   { color: red; }               &lt;!-- pseudo-clase --&gt;</code></pre>
+
+<table>
+  <tr><th scope="col" style="width:30%">Selector</th><th scope="col" style="width:70%">A qu&eacute; afecta</th></tr>
+  <tr><td><code>h1</code></td><td>Todos los elementos de ese tipo.</td></tr>
+  <tr><td><code>.caja</code></td><td>Los que llevan <code>class="caja"</code> (pueden ser varios).</td></tr>
+  <tr><td><code>#precio</code></td><td>El &uacute;nico elemento con <code>id="precio"</code> (solo uno por p&aacute;gina).</td></tr>
+  <tr><td><code>h1, h2</code></td><td>Grupo: la misma regla para varios selectores.</td></tr>
+  <tr><td><code>main p</code></td><td>Descendiente: solo los <code>p</code> que est&aacute;n dentro de <code>main</code>.</td></tr>
+  <tr><td><code>*</code></td><td>Todos los elementos.</td></tr>
+  <tr><td><code>a:hover</code></td><td>Pseudo-clase: un estado (aqu&iacute;, rat&oacute;n encima).</td></tr>
+</table>
+
+<div class="aviso">
+  <b>Importancia si dos reglas chocan:</b> <code>#id</code> &gt; <code>.clase</code> &gt;
+  <code>elemento</code>. Si empatan, gana la que est&aacute; <b>m&aacute;s abajo</b> en el archivo.<br>
+  <b>Tres formas de a&ntilde;adir estilos:</b> 1) en l&iacute;nea, atributo
+  <code>style="…"</code> &middot; 2) en el <code>&lt;head&gt;</code> con
+  <code>&lt;style&gt;</code> &middot; 3) archivo <code>.css</code> aparte, enlazado con
+  <code>&lt;link rel="stylesheet" href="estilos.css"&gt;</code>.
+</div>
+
+<h2>4. Propiedades CSS</h2>
+
+<h3>Texto y tipograf&iacute;a</h3>
+<table>
+  <tr><th scope="col" style="width:28%">Propiedad</th><th scope="col" style="width:38%">Qu&eacute; hace</th><th scope="col" style="width:34%">Ejemplo</th></tr>
+  <tr><td><code>color</code></td><td>Color del texto.</td><td><code>color: #003366;</code></td></tr>
+  <tr><td><code>font-family</code></td><td>Tipograf&iacute;a (con respaldo).</td><td><code>font-family: Arial, sans-serif;</code></td></tr>
+  <tr><td><code>font-size</code></td><td>Tama&ntilde;o.</td><td><code>font-size: 18px;</code></td></tr>
+  <tr><td><code>font-weight</code></td><td>Grosor: <code>bold</code> / <code>normal</code>.</td><td><code>font-weight: bold;</code></td></tr>
+  <tr><td><code>font-style</code></td><td><code>italic</code> = cursiva.</td><td><code>font-style: italic;</code></td></tr>
+  <tr><td><code>text-align</code></td><td>Alineaci&oacute;n: left, center, right, justify.</td><td><code>text-align: center;</code></td></tr>
+  <tr><td><code>text-decoration</code></td><td>Subrayado (<code>none</code> lo quita).</td><td><code>text-decoration: none;</code></td></tr>
+  <tr><td><code>line-height</code></td><td>Interl&iacute;nea.</td><td><code>line-height: 1.6;</code></td></tr>
+  <tr><td><code>text-transform</code></td><td>May&uacute;sculas / min&uacute;sculas.</td><td><code>text-transform: uppercase;</code></td></tr>
+</table>
+
+<h3>Color y fondo</h3>
+<table>
+  <tr><th scope="col" style="width:28%">Propiedad</th><th scope="col" style="width:38%">Qu&eacute; hace</th><th scope="col" style="width:34%">Ejemplo</th></tr>
+  <tr><td><code>background-color</code></td><td>Color de fondo.</td><td><code>background-color: #eef2f5;</code></td></tr>
+  <tr><td><code>background-image</code></td><td>Imagen de fondo.</td><td><code>background-image: url("f.jpg");</code></td></tr>
+  <tr><td><code>background</code></td><td>Atajo: color + imagen + repetici&oacute;n.</td><td><code>background: #fff url("f.jpg") no-repeat;</code></td></tr>
+</table>
+
+<div class="consejo">
+  <b>Colores:</b> con nombre (<code>red</code>, <code>navy</code>), RGB
+  (<code>rgb(0, 51, 102)</code>) o <b>hexadecimal</b> (<code>#003366</code>), que es lo
+  habitual: 6 cifras y siempre empiezan por <code>#</code>.
+</div>
+
+<h3>La caja: espacios y bordes</h3>
+
+<pre><code>  margin   → espacio FUERA del borde
+  border   → el borde
+  padding  → espacio DENTRO del borde
+  [ contenido de la caja ]</code></pre>
+
+<table>
+  <tr><th scope="col" style="width:28%">Propiedad</th><th scope="col" style="width:38%">Qu&eacute; hace</th><th scope="col" style="width:34%">Ejemplo</th></tr>
+  <tr><td><code>width</code> / <code>height</code></td><td>Ancho y alto.</td><td><code>width: 800px;</code></td></tr>
+  <tr><td><code>max-width</code></td><td>Ancho m&aacute;ximo.</td><td><code>max-width: 900px;</code></td></tr>
+  <tr><td><code>padding</code></td><td>Espacio interior.</td><td><code>padding: 18px;</code></td></tr>
+  <tr><td><code>margin</code></td><td>Espacio exterior (<code>auto</code> centra).</td><td><code>margin: 20px auto;</code></td></tr>
+  <tr><td><code>border</code></td><td>Borde: grosor, estilo, color.</td><td><code>border: 2px solid #003366;</code></td></tr>
+  <tr><td><code>border-radius</code></td><td>Esquinas redondeadas.</td><td><code>border-radius: 8px;</code></td></tr>
+  <tr><td><code>display</code></td><td><code>block</code>, <code>inline</code>, <code>none</code> (no se muestra).</td><td><code>display: none;</code></td></tr>
+  <tr><td><code>box-shadow</code></td><td>Sombra de la caja.</td><td><code>box-shadow: 2px 2px 6px #999;</code></td></tr>
+</table>
+
+<h3>Enlaces, listas, tablas y efectos</h3>
+<table>
+  <tr><th scope="col" style="width:28%">Propiedad</th><th scope="col" style="width:38%">Qu&eacute; hace</th><th scope="col" style="width:34%">Ejemplo</th></tr>
+  <tr><td><code>a:link</code> / <code>a:visited</code></td><td>Enlace sin visitar / visitado.</td><td><code>a:visited { color: #6b4c9a; }</code></td></tr>
+  <tr><td><code>a:hover</code> / <code>a:active</code></td><td>Rat&oacute;n encima / mientras se pulsa.</td><td><code>a:hover { color: #e0a800; }</code></td></tr>
+  <tr><td><code>list-style-type</code></td><td>Vi&ntilde;eta: disc, circle, square, none, decimal.</td><td><code>list-style-type: square;</code></td></tr>
+  <tr><td><code>border-collapse</code></td><td>Funde los bordes de la tabla.</td><td><code>border-collapse: collapse;</code></td></tr>
+  <tr><td><code>cursor</code></td><td>Aspecto del puntero.</td><td><code>cursor: pointer;</code></td></tr>
+  <tr><td><code>opacity</code></td><td>Transparencia (0 a 1).</td><td><code>opacity: 0.8;</code></td></tr>
+  <tr><td><code>text-shadow</code></td><td>Sombra del texto.</td><td><code>text-shadow: 1px 1px 2px #999;</code></td></tr>
+  <tr><td><code>transition</code></td><td>Cambios suavizados.</td><td><code>transition: all .3s;</code></td></tr>
+</table>
+
+<!-- ============================================================
+     5. ENTIDADES Y ERRORES
+     ============================================================ -->
+<h2>5. Entidades HTML y errores t&iacute;picos</h2>
+
+<div class="dos">
+  <div>
+    <h3>Entidades (para s&iacute;mbolos especiales)</h3>
+    <table>
+      <tr><th scope="col" style="width:34%">Se escribe</th><th scope="col" style="width:66%">Se ve</th></tr>
+      <tr><td><code>&amp;amp;</code></td><td><code>&amp;</code></td></tr>
+      <tr><td><code>&amp;lt;</code> / <code>&amp;gt;</code></td><td><code>&lt;</code> / <code>&gt;</code></td></tr>
+      <tr><td><code>&amp;quot;</code></td><td><code>"</code></td></tr>
+      <tr><td><code>&amp;euro;</code></td><td><code>&euro;</code></td></tr>
+      <tr><td><code>&amp;copy;</code></td><td><code>&copy;</code></td></tr>
+      <tr><td><code>&amp;ntilde;</code> / <code>&amp;Ntilde;</code></td><td><code>&ntilde;</code> / <code>&Ntilde;</code></td></tr>
+      <tr><td><code>&amp;aacute;</code> / <code>&amp;Aacute;</code></td><td><code>&aacute;</code> / <code>&Aacute;</code></td></tr>
+      <tr><td><code>&amp;nbsp;</code></td><td>espacio que no se colapsa</td></tr>
+    </table>
+  </div>
+  <div>
+    <h3>Errores m&aacute;s frecuentes</h3>
+    <table>
+      <tr><th scope="col" style="width:44%">Problema</th><th scope="col" style="width:56%">Soluci&oacute;n</th></tr>
+      <tr><td>Salen s&iacute;mbolos raros.</td><td>Falta <code>&lt;meta charset="utf-8"&gt;</code>.</td></tr>
+      <tr><td>La p&aacute;gina no se ve bien en el m&oacute;vil.</td><td>Falta <code>&lt;meta name="viewport"&gt;</code>.</td></tr>
+      <tr><td>Los estilos no se aplican.</td><td>Falta un <code>;</code>, sobra/falta una llave o el selector no existe.</td></tr>
+      <tr><td>404 al abrir un archivo.</td><td>Ruta o nombre mal (ojo con may&uacute;sculas) o no lo has subido.</td></tr>
+      <tr><td>La p&aacute;gina se rompe a mitad.</td><td>Hay una etiqueta sin cerrar: revisa desde ese punto.</td></tr>
+      <tr><td>No cambia nada tras guardar.</td><td>Pulsa <b>F5</b> para refrescar.</td></tr>
+      <tr><td>El <code>.css</code> no funciona.</td><td>Est&aacute; en otra carpeta, se llam&oacute; <code>.css.txt</code> o el <code>href</code> no coincide.</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="consejo">
+  <b>Antes de entregar:</b> que el archivo termine en <code>.html</code> &middot; que
+  <code>&lt;title&gt;</code> y <code>&lt;meta charset&gt;</code> est&eacute;n en el
+  <code>&lt;head&gt;</code> &middot; que todas las etiquetas est&eacute;n cerradas &middot;
+  que la p&aacute;gina abra en el navegador con <b>F5</b> &middot; que, si usas CSS aparte,
+  hayas subido <b>los dos archivos</b>.
+</div>
+
+
+</main>
+<footer class="pie-nuevo">
+  <div class="pie-cols">
+    <div>
+      <h2>Servidor de clase</h2>
+      <p>Raspberry Pi conectada al aula de inform&aacute;tica: publica el material del
+      curso y recibe los trabajos que sub&eacute;is.</p>
+      <p class="nota">Curso 2026&ndash;2027 &middot; disponible en la red del centro
+      (puerto 80).</p>
+    </div>
+    <div>
+      <h2>Materias</h2>
+      <ul>
+        <li><a href="/polos-creativos/">Polos creativos</a></li>
+        <li><a href="/comercio-electronico/">Comercio electr&oacute;nico</a></li>
+        <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Uso diario</h2>
+      <ul>
+        <li><a href="/entregas.html">Entregas de los alumnos</a></li>
+        <li><a href="/historial.html">Historial de entregas</a></li>
+        <li><a href="/avisos/">Avisos</a></li>
+        <li><a href="/calendario/">Calendario de plazos</a></li>
+        <li><a href="/listado/">Listado de archivos</a></li>
+        <li><a href="/comercio-electronico/tema3/resumen/">Hoja de resumen</a></li>
+        <li><a href="/#novedades">Novedades</a></li>
+        <li><a href="/poloscreativos/">Trabajos publicados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>C&oacute;mo conectarte</h2>
+      <ul>
+        <li>Navegador: <a href="/">raspberrypi.local</a></li>
+        <li>FTP: puerto 21</li>
+        <li>Panel de administraci&oacute;n: puerto 9090</li>
+      </ul>
+      <p class="nota">Las credenciales est&aacute;n en el <code>LEEME</code> de
+      <a href="/polos-creativos/">Polos creativos</a>.</p>
+    </div>
+  </div>
+  <div class="pie-final">
+    Servidor Raspberry Pi del aula de inform&aacute;tica &middot; Curso 2026&ndash;2027<br>
+    Comercio electr&oacute;nico &middot; Tema 3 &middot; Hoja de resumen HTML + CSS &middot; <b>&Uacute;ltima actualizaci&oacute;n: 10 de diciembre de 2026</b>
+  </div>
+</footer>
+
+</body>
+</html>

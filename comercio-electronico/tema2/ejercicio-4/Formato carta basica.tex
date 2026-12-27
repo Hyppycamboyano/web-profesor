@@ -1,0 +1,36 @@
+\documentclass[a4paper,12pt]{letter}
+
+\usepackage[galician]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{geometry}
+\geometry{left=2.4cm, right=2.4cm, top=2.2cm, bottom=2.2cm}
+
+\begin{document}
+% Datos del remitente
+\signature{Nome do/a remitente}
+\address{Enderezo do/a remitente}
+\date{Data}
+
+\begin{document}
+	
+	% Destinatario
+	\begin{letter}{Nome do/a destinatario\\Enderezo do destinatario}
+		
+		% Cabecera opcional
+		\opening{Estimado/a:}
+		
+		% Cuerpo de la carta
+		Aquí vai o texto principal da carta. Podes usar comandos como:
+		\textbf{negrita}, \textit{cursiva}, \underline{subliñado}.
+		
+		% Despedida
+		\closing{Un cordial saúdo,}
+		
+		% Posdata opcional
+		\ps{Posdata aquí}
+		
+	\end{letter}
+	
+\end{document}

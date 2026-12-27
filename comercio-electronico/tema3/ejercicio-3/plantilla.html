@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title> <<< FICHA DE PRODUCTO - con estilos >>> </title>
+
+  <!-- =========================================================
+       EJERCICIO 3 - ESTILOS DENTRO DEL <head>
+       Todo el CSS de esta página va aquí, dentro de esta etiqueta
+       <style>, y NUNCA fuera del <head>.
+       ========================================================= -->
+  <style>
+    /* ---------------------------------------------------------
+       REGLA = selector { propiedad: valor; }
+       Ejemplo:  p { color: #003366; }
+
+       AQUÍ VAN TUS REGLAS. Necesitas:
+       - Al menos 8 reglas
+       - Selectores de ELEMENTO (body, h1, h2, p, table...)
+       - Al menos una CLASE (.nombre) usada en 2 elementos
+       - Al menos un ID (#nombre) usado en 1 elemento
+       --------------------------------------------------------- */
+
+    /* Ejemplo (cámbialo por los tuyos): */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #1a1a1a;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="cabecera">
+    <h1> Auriculares inalámbricos «Vega 300» </h1>
+    <nav>
+      <a href="/">Inicio del servidor</a> ·
+      <a href="/comercio-electronico/">Comercio electrónico</a> ·
+      <a href="/comercio-electronico/tema3/">Tema 3</a>
+    </nav>
+  </header>
+
+  <hr>
+
+  <main>
+
+    <section class="bloque">
+      <h2>Descripción</h2>
+      <p>Los <strong>Vega 300</strong> son unos auriculares ligeros, con
+         <strong>30 horas de batería</strong> y conexión Bluetooth 5.3. El micrófono
+         incluido <em>reduce el ruido</em> del fondo, por lo que sirven tanto para
+         escuchar música como para las clases en línea.</p>
+      <p>Se doblan para guardarlos en el bolsillo.<br>Peso: 240 gramos.</p>
+    </section>
+
+    <hr>
+
+    <section class="bloque">
+      <h2>Características técnicas</h2>
+      <table>
+        <caption>Características técnicas</caption>
+        <tr>
+          <th>Característica</th>
+          <th>Detalle</th>
+        </tr>
+        <tr>
+          <td>Batería</td>
+          <td>30 horas de reproducción</td>
+        </tr>
+        <tr>
+          <td>Bluetooth</td>
+          <td>versión 5.3</td>
+        </tr>
+        <tr>
+          <td>Micrófono</td>
+          <td>sí, con reducción de ruido</td>
+        </tr>
+        <tr>
+          <td>Peso</td>
+          <td>240 gramos</td>
+        </tr>
+        <tr>
+          <td>Garantía</td>
+          <td>2 años</td>
+        </tr>
+      </table>
+    </section>
+
+    <hr>
+
+    <section class="bloque">
+      <h2>Opiniones y puntos importantes</h2>
+
+      <h3>Puntos fuertes</h3>
+      <ul>
+        <li>Sonido nítido
+          <ul>
+            <li>Negro</li>
+            <li>Blanco</li>
+            <li>Azul marino</li>
+          </ul>
+        </li>
+        <li>Ligeros y cómodos</li>
+        <li>Buena batería</li>
+      </ul>
+
+      <h3>Cómo comprar</h3>
+      <ol>
+        <li>Elige el producto.</li>
+        <li>Añádelo al carrito.</li>
+        <li>Rellena los datos de envío.</li>
+        <li>Paga y espera el pedido por correo.</li>
+      </ol>
+
+      <h3>Opinión de un cliente</h3>
+      <blockquote>
+        «Llevaba un mes usándolos a diario y la batería aún aguanta varios días.
+        El sonido es nítido y pesan muy poco.»
+      </blockquote>
+      <p>Marta R. &mdash; código promocional <code>VERANO10</code></p>
+    </section>
+
+    <hr>
+
+    <section class="bloque">
+      <h2>Código promocional</h2>
+      <pre><code>VERANO10
+10 % de descuento en la compra</code></pre>
+      <p>Precio final: <span id="precio">49,99 €</span></p>
+      <!-- Este <span> es un contenedor DENTRO de una línea (para poder
+           darle un estilo propio con #precio). El <div> es de BLOQUE. -->
+      <div class="aviso">
+        <p>Envío gratis a partir de 40 €. &copy; 2026 &mdash; soporte: &lt;soporte&gt;</p>
+      </div>
+    </section>
+
+  </main>
+
+  <hr>
+
+  <footer class="pie">
+    <p>&copy; 2026 Ficha de producto &mdash; <a href="/">Volver al inicio del servidor</a></p>
+  </footer>
+
+</body>
+</html>

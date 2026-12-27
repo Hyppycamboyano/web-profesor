@@ -1,0 +1,281 @@
+========================================================================
+ EXERCICIO 2  ·  Tema 2  ·  Comercio electrónico
+========================================================================
+
+TEXTO: A INTELIXENCIA ARTIFICIAL NAS COMPRAS EN LIÑA
+
+Como está organizado o texto:
+  - TRES capítulos curtos; xunto coas imaxes, as notas e a
+    bibliografía, o documento completo suma uns 7 carillas.
+  - CINCO notas ao pé, marcadas no corpo do texto coas ordes
+    [1], [2], [3], [4] e [5]. O texto de cada nota vai ao FINAL
+    do documento, na sección "NOTAS".
+  - CINCO imaxes, marcadas no texto coa orde [IMAXE 1] ... [IMAXE 5].
+    O pie de cada imaxe é o NOME do ficheiro .jpg correspondiente
+    (escribes ese mesmo texto no \caption, sen a extensión .jpg).
+  - Unha TÁBOA de datos no capítulo 2, marcada coa orde [TÁBOA 1],
+    coas súas filas e co seu título (pie) indicados.
+  - Ao final van tamén a BIBLIOGRAFÍA (tres libros distintos) e os
+    créditos das cinco imaxes.
+
+========================================================================
+ A INTELIXENCIA ARTIFICIAL NAS COMPRAS EN LIÑA
+========================================================================
+
+
+CAPÍTULO 1. A INTELIXENCIA ARTIFICIAL CHEGA Á TENDA EN LIÑA
+
+A intelixencia artificial deixou de ser unha promesa do futuro para
+converterse nunha ferramenta cotiá nas tendas en liña. En 2025, o 20%
+das empresas da Unión Europea con dez ou máis empregados declaraba
+usar algunha tecnoloxía de IA, 6,5 puntos porcentuais máis que un ano
+antes, e o 34,7% das empresas que a empregan aplícaa ao marketing e
+ás vendas [1]. No comercio minorista a cifra é aínda máis alta: case
+a metade das empresas do sector que usan intelixencia artificial
+úsana para vender mellor, é dicir, para coñecer mellor á súa clientela
+e anticiparse ás súas necesidades.
+
+Este avance tamén se nota no comportamento dos compradores. En
+España, o 13% dos compradores en liña xa recurre a ferramentas de
+intelixencia artificial para informarse antes de pagar, e un 9%
+utiliza chats ou asistentes xerativos como canle de busca; entre a
+xeración Z, a primeira cifra sube ata o 23% [2]. Aínda estamos lonxe
+de que sexa o habitual, pero a tendencia é clara: cada vez máis
+persoas pregúntanlle a unha máquina que produto mercar en lugar de
+navegar páxina por páxina dunha tenda.
+
+O uso máis estendido é o das recomendacións. Aquela frase tan
+coñecida —«quen levou este produto tamén comprou...»— esconde
+algoritmos que analizan miles de compras parecidas e dedúcen que pode
+interesarnos. A personalización xa non se limita á portada: os correos
+electrónicos, as promocións, os prezos e mesmo a orde dos resultados
+de busca adaptánselle a cada persoa. As grandes plataformas levan
+anos facéndoo, pero servizos como Shopify ou WooCommerce puxeron a
+tecnoloxía ao alcance de calquera peme, que hoxe pode ofrecer unha
+atención case tan personalizada como a dunha tenda de barrio.
+
+Outra cara visible son os asistentes virtuais. Un chatbot (ou robó
+de conversa) atende dúbidas as vinte e catro horas: «cando chega o
+pedido?», «como devolvo un produto?», «que talle me vai?». Os
+modelos xerativos entenden preguntas escritas con palabras distintas
+das do manual e responden co ton da marca, e ademais redactan
+descricións de produto, traducen as páxinas a outros idiomas e
+revisan imaxes antes de publicalas.
+
+[IMAXE 1: usuario_en_conversa_cun_chatbot_de_intelixencia_artificial.jpg]
+
+A intelixencia artificial entra tamén na propia forma de buscar.
+No canto de escribir «zapatos negros talla 40», o comprador pode
+preguntar «necesito zapatos de traballo cómodos para estar de pé
+oito horas» e recibir unha lista curta e explicada. Ese xeito de
+conversar coa tenda, semellante ao dun dependente experimentado, é
+o que está a cambiar por completo a nosa idea de comercio en liña.
+
+Todo isto ten un obxectivo único: reducir a fricción. Canto menos
+custa atopar o produto correcto, máis probable é que remate a compra.
+A intelixencia artificial é, en definitiva, un vendedor incansable
+que coñece a cada cliente polo seu nome.
+
+[IMAXE 2: compra_en_liña_dende_o_traballo_con_tarxeta_de_credito.jpg]
+
+Pero detrás dese vendedor incansable hai sempre unha persoa cunha
+tarxeta na man, e é aí onde comeza o segundo capítulo.
+
+
+CAPÍTULO 2. O COMPRADOR MÓBIL, OS PAGAMENTOS E A LOXÍSTICA
+
+Non é o mesmo unha tenda que unha tenda no peto. A maioría das
+persoas que compran en liña fan desde o teléfono móbil, en
+calquera lugar e a calquera hora, e as tendas responderon con
+aplicacións propias, pagos en poucos toques e avisos do estado do
+pedido. O comercio electrónico en España xa é un sector maduro: en
+2024, o 26,6% das empresas con dez ou máis empregados vendeu por
+internet, cun volume de negocio de 399.368 millóns de euros, un 3,5%
+máis que o ano anterior [3]. Non se trata xa dunha novidade para as
+empresas, senón da forma normal de vender.
+
+[TÁBOA 1 — insírese aquí, despois do parágrafo anterior]
+
+  Indicador                                     Valor
+  ---------------------------------------- --------------------------
+  Empresas que venden en liña (2024)            26,6%
+  Volume de negocio das vendas en liña (2024)   399.368 millóns de euros
+  Crecemento das vendas en liña (2023-2024)     3,5%
+  Internautas que compran en liña               77%
+  Gasto medio por pedido                        68 euros
+  Compras en liña ao mes (media)                2,5
+  Dispositivo principal para comprar            Teléfono móbil (80%)
+  Compradores que usan IA para informarse       13%
+  Empresas que usan IA (1.º trim. de 2025)      21,1%
+  Abandono do carriño de compra                 Arredor do 70%
+
+  TÍTULO da táboa (para o \caption; NON escribes "Táboa 1:", xa o
+  engade o propio LaTeX):
+  O comercio electrónico e a intelixencia artificial en España,
+  en cifras (fontes: INE e IAB Spain, 2025; Baymard Institute, 2024)
+
+O pagamento é o momento máis delicado de todo o proceso. Xunto coa
+tarxeta de crédito e a de débito están hoxe os monedeiros dixitais,
+os pagamentos desde o móbil e as compras a prazos —«paga agora,
+despois»—, ademais da autenticación reforzada do cliente, que
+obriga a confirmar a operación con algo máis que un contrasinal.
+Cada paso engadido dá seguridade fronte á fraude, pero tamén pode
+facer que o comprador abandone no último momento; por iso as
+tendas buscan o equilibrio exacto entre seguridade e comodidade.
+
+A parte invisible é a loxística. Un pedido dun só produto oculta
+un almacén automatizado onde os robots recollen, agrupan e preparan
+as caixas, rutas calculadas por software, puntos de recollida,
+mensaxeiros e prazos de entrega cada vez máis curtos. A promesa de
+ter «mañá» o que se mercou hoxe só é posible grazas a ese traballo
+automático, que ademais reduce erros, devolucións e custos.
+
+[IMAXE 3: robos_autónomos_nun_almacén_automatizado_de_pedidos.jpg]
+
+Pero hai un freo que a tecnoloxía aínda non resolveu: o abandono do
+carriño de compra. Estímase que arredor de sete de cada dez compras
+en liña remátanse sen pagar [4]. As razóns son coñecidas: custos
+ocultos que aparecen ao final, prazos de entrega pouco claros, a
+obriga de rexistrarse ou a simple dúbida antes de dar o paso. Reducir
+ese abandono —coa información clara desde o principio, o envío visible
+antes de pagar e un proceso de pago en poucos pasos— segue sendo un
+dos grandes retos das tendas en liña.
+
+[IMAXE 4: abandono_do_carriño_de_compra_nas_compras_en_liña.jpg]
+
+Ao pé de todo isto está a confianza. Os compradores elixen tenda
+polo prezo, pero tamén polos prazos de entrega, pola política de
+devolucións e polas valoracións doutros clientes. Unha boa
+experiencia de compra converte a un cliente nun cliente habitual;
+unha mala experiencia, en cambio, multiplícase polo boca a boca
+dixital en cuestión de horas.
+
+
+CAPÍTULO 3. PRIVACIDADE, REGULACIÓN E FUTURO
+
+A personalización ten un prezo: os datos. Para recomendar é preciso
+saber que se busca, que se compra e cando, e esa información debe
+tratarse coas garantías que exixe o Regulamento Xeral de Protección
+de Datos. O cliente ten que saber que datos se recollen, para que
+serven e pode pedir que se eliminen; a confianza é, xunto ao prezo
+e ao prazo de entrega, un dos criterios principais á hora de elixir
+unha tenda. Unha mala xestión dos datos non só supón multas: pode
+arruinar en poucos días a reputación construída durante anos.
+
+[IMAXE 5: privacidade_e_protección_de_datos_nas_compras_en_liña.jpg]
+
+A intelixencia artificial tamén comeza a regularse. O regulamento
+europeo coñecido como AI Act entrou en vigor o 1 de agosto de 2024
+e aplícase por fases: prohibiu certas prácticas desde febreiro de
+2025, obriga aos modelos de uso xeral desde agosto dese mesmo ano e
+será de aplicación xeral desde agosto de 2026 [5]. A norma clasifica
+os sistemas segundo o seu risco —o comercio en liña está maiormente
+no de risco limitado— e esixe transparencia: cando unha
+recomendación ou un chatbot interveñen no proceso de compra, o
+cliente ten que sabelo. Tamén obriga a ter en conta que os
+algoritmos poden cometer erros e reproducir sesgos se se alimentan
+con datos pouco representativos.
+
+Falar de máis eficiencia implica falar tamén de emprego e de
+sostentabilidade. A automatización libera tempo para tarefas de
+maior valor, pero require formación continua, e o crecemento das
+devolucións e dos envíos rápidos ten un custo ambiental que as
+tendas comezan a contabilizar. No futuro inmediato chegarán as
+compras por voz, a realidade aumentada para probarse roupa ou
+amoblar a casa antes de mercar, o comercio social —vendas a través
+das redes sociais e retransmisións en directo— e asistentes que
+compran por nós, comparan prezos e mesmo esperan ao mellor momento
+para facelo.
+
+A intelixencia artificial xa sabe vendernos. O reto que ten por
+diante o comercio electrónico non é só vender máis, senón facelo
+sen perder a confianza de quen compra.
+
+
+========================================================================
+ NOTAS (os cinco pies de páxina marcados no texto)
+========================================================================
+
+[1] EUROSTAT (2025). «Use of artificial intelligence in enterprises»,
+    en Statistics Explained. En 2025, o 20% das empresas da Unión
+    Europea con 10 ou máis empregados usou tecnoloxías de intelixencia
+    artificial (6,5 puntos máis que en 2024); o 34,7% das empresas
+    usuarias aplícaa a marketing e vendas.
+    https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises
+
+[2] IAB SPAIN; ELOGIA (2025). Estudio Ecommerce 2025. 12.ª edición.
+    Madrid: IAB Spain. O 77% dos internautas compra en liña; o
+    teléfono móbil é o principal dispositivo de compra (80%); o gasto
+    medio por pedido é de 68 euros; o 13% dos compradores usa
+    intelixencia artificial para informarse (23% na xeración Z) e o 9%
+    busca a través de modelos de linguaxe.
+    https://iabspain.es/estudio/estudio-ecommerce-2025-iab-spain/
+
+[3] INE (2025). Enquisa sobre o uso das tecnoloxías da información e
+    das comunicacións e do comercio electrónico nas empresas. Ano
+    2024 – 1.º trimestre de 2025. Madrid: INE. O 26,6% das empresas
+    con 10 ou máis empregados vendeu por comercio electrónico en 2024,
+    cun volume de negocio de 399.368 millóns de euros, un 3,5% máis
+    que en 2023; o 21,1% empregaba intelixencia artificial no 1.º
+    trimestre de 2025.
+    https://www.ine.es/
+
+[4] BAYMARD INSTITUTE (2024). Cart Abandonment Rate Statistics.
+    Media documentada do abandono do carriño de compra en liña:
+    arredor do 70%.
+    https://baymard.com/lists/cart-abandonment-rate
+
+[5] REGULAMENTO (UE) 2024/1689 do Parlamento Europeo e do Consello,
+    do 13 de xuño de 2024, polo que se establecen normas harmonizadas
+    sobre intelixencia artificial («AI Act»). DOUE L, 2024/1689,
+    12-7-2024. Entrou en vigor o 1 de agosto de 2024; as prohibicións
+    aplicáronse desde o 2 de febreiro de 2025; os modelos de uso
+    xeral, desde o 2 de agosto de 2025; e a súa aplicación xeral
+    estará en vigor desde o 2 de agosto de 2026.
+    https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+
+
+========================================================================
+ BIBLIOGRAFÍA
+========================================================================
+
+[1] LAUDON, Kenneth C.; TRAVER, Carol G. (2023). E-commerce
+    2023–2024: business, technology and society. 18.ª edición.
+    Harlow: Pearson.
+
+[2] CHAFFY, Dave; ELLIS-CHADWICK, Fiona (2022). Digital marketing:
+    strategy, implementation and practice. 8.ª edición.
+    Harlow: Pearson.
+
+[3] TURBAN, Efraim; OUTLAND, Jon; KING, David; LEE, Jae Kyu;
+    LIANG, Ting-Peng; TURBAN, Deborrah C. (2018). Electronic
+    Commerce 2018: a managerial and social networks perspective.
+    9.ª edición. Cham: Springer.
+
+
+========================================================================
+ CRÉDITOS DAS IMAXES
+========================================================================
+
+[IMAXE 1] usuario_en_conversa_cun_chatbot_de_intelixencia_artificial.jpg
+    «Mensch und Chatbot Interaktion», de Wortulo. Dominio público.
+    Wikimedia Commons.
+
+[IMAXE 2] compra_en_liña_dende_o_traballo_con_tarxeta_de_credito.jpg
+    «Business professional engages in online shopping from home
+    workspace while using credit card», de Shixart1985. CC BY 2.0.
+    Wikimedia Commons.
+
+[IMAXE 3] robos_autónomos_nun_almacén_automatizado_de_pedidos.jpg
+    «Ocado warehouse bots», de Techwords. CC BY-SA 4.0.
+    Wikimedia Commons.
+
+[IMAXE 4] abandono_do_carriño_de_compra_nas_compras_en_liña.jpg
+    «Ecommerce Shopping Cart Abandonment Concept», de Zuko.io Images.
+    CC BY 2.0. Wikimedia Commons.
+
+[IMAXE 5] privacidade_e_protección_de_datos_nas_compras_en_liña.jpg
+    «Gdpr-Regulation-Laptop», de TheDigitalArtist. CC0.
+    Wikimedia Commons.
+
+========================================================================
