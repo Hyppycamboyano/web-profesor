@@ -15,8 +15,10 @@ preparada para trabajar el código desde GitHub.
   versiones **en blanco** (sin alumnos ni notas) generadas por el script para poder
   trabajar su código. En la Raspberry se regeneran cada minuto con los datos reales.
 
-## Datos de alumnos
+## Datos de alumnos:
 
 Los datos reales (alumnos, notas, entregas, trabajos de alumnos) viven solo en la
 Raspberry (`/srv/actividad4eso` y `/var/lib/actividad4eso`) y **no se suben al repo**.
 No añadas nombres, correos ni notas reales a este repositorio.
+
+Los datos de los alumnos están protegidos.
