@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase de ejemplo &mdash; Notas &mdash; Servidor de clase</title>
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="/js/navegacion.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="menu" aria-label="Men&uacute; principal">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Men&uacute; <span aria-hidden="true">&#9662;</span></button>
+  <ul id="menu-principal">
+    <li><a href="/">Inicio</a></li>
+    <li class="desplegable">
+      <a href="/polos-creativos/">Polos creativos</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-polos" aria-label="Mostrar u ocultar submen&uacute; de Polos creativos"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-polos">
+        <li><a href="/polos-creativos/">La actividad</a></li>
+        <li><a href="/poloscreativos/">Trabajos de los alumnos</a></li>
+      </ul>
+    </li>
+    <li class="desplegable">
+      <a href="/comercio-electronico/">Comercio electr&oacute;nico</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-comercio" aria-label="Mostrar u ocultar submen&uacute; de Comercio electr&oacute;nico"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-comercio">
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/entregas.html">Entregas</a></li>
+      </ul>
+    </li>
+    <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+    <li><a href="/calendario/">Calendario</a></li>
+    <li><a href="/avisos/">Avisos</a></li>
+    <li><a href="/listado/">Listado</a></li>
+    <li><a href="/historial.html">Historial</a></li>
+  </ul>
+</nav>
+
+<header class="cabecera">
+  <h1>Notas &mdash; Clase de ejemplo</h1>
+  <p>Tres trimestres con notas y nota final &mdash; Curso 2026&ndash;2027</p>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<p class="migas"><a href="/">Inicio</a> &rsaquo; <a href="/gestion/">Gesti&oacute;n</a>
+&rsaquo; <a href="/gestion/notas/">Notas</a> &rsaquo; Clase de ejemplo</p>
+
+<div class="pestanas" role="group" aria-label="Secciones">
+  <a class="pestana" href="/gestion/?p=avisos">Avisos</a>
+  <a class="pestana" href="/gestion/?p=correo">Correo a los alumnos</a>
+  <a class="pestana" href="/gestion/?p=familias">Correo a las familias</a>
+  <a class="pestana" href="/gestion/?p=buzon">Correo recibido</a>
+  <a class="pestana" href="/gestion/?p=calendario">Calendario</a>
+  <a class="pestana" href="/gestion/?p=diario">Diario de clase</a>
+  <a class="pestana activa" href="/gestion/notas/" aria-current="page">Notas</a>
+</div>
+
+<div class="aviso">
+  <b>Zona privada.</b> Las notas s&oacute;lo se guardan en este servidor. Cada cambio se
+  guarda solo, sin bot&oacute;n: escribe la nota y ya est&aacute; (arriba sale
+  <i>Guardado</i>). &Uacute;ltima generaci&oacute;n de la p&aacute;gina: <b>27/12/2026 17:29:22</b>.
+</div>
+
+<div class="pestanas" role="group" aria-label="Trimestres">
+  <button type="button" class="pestana activa" data-t="0" aria-pressed="true">Trimestre 1</button>
+  <button type="button" class="pestana" data-t="1" aria-pressed="false">Trimestre 2</button>
+  <button type="button" class="pestana" data-t="2" aria-pressed="false">Trimestre 3</button>
+</div>
+
+<section class="panel activa" id="p-tri">
+
+<h2 id="titTrimestre">Trimestre 1</h2>
+
+<p class="ayuda">La primera fila es el <b>% de peso</b> de cada prueba. La <b>Nota final</b>
+de cada alumno se calcula sola: suma de (nota &times; peso) dividida entre la suma de los
+pesos, <b>sobre 10</b>. Las casillas vac&iacute;as no cuentan.</p>
+
+<div class="barra-notas">
+  <button type="button" class="btn btn-suave" id="bCsvTri">CSV de este trimestre</button>
+  <button type="button" class="btn btn-suave" id="bCsvTodo">CSV de los 3 trimestres</button>
+  <span id="eNotas" class="ayuda" role="status" aria-live="polite">&Uacute;ltima generaci&oacute;n: 27/12/2026 17:29:22</span>
+</div>
+
+<div class="tabla-notas" id="tablaNotas"></div>
+
+<p class="suma-pesos" id="sumaPesos" aria-live="polite"></p>
+
+<h2>A&ntilde;adir</h2>
+
+<form id="fPrueba" class="campo">
+  <div class="dos">
+    <div class="campo">
+      <label for="pNombre">Prueba nueva (al trimestre que est&aacute;s viendo)</label>
+      <input type="text" id="pNombre" maxlength="60" placeholder="Ej.: Examen tema 3">
+    </div>
+    <div class="campo">
+      <label for="pPeso">Peso de la prueba (%)</label>
+      <input type="number" id="pPeso" min="0" max="100" step="1" placeholder="% de peso">
+    </div>
+  </div>
+  <p style="margin:10px 0 0">
+    <button type="submit" class="btn">A&ntilde;adir prueba</button>
+    <span id="ePrueba" class="ayuda" role="status" aria-live="polite"></span>
+  </p>
+</form>
+
+<form id="fAlumno" class="campo">
+  <label for="aNombre">Alumno nuevo (uno por l&iacute;nea si son varios)</label>
+  <textarea id="aNombre" style="min-height:80px" placeholder="Nombre Apellido"></textarea>
+  <p style="margin:10px 0 0">
+    <button type="submit" class="btn">A&ntilde;adir alumno</button>
+    <span id="eAlumno" class="ayuda" role="status" aria-live="polite"></span>
+  </p>
+</form>
+
+<div class="consejo">
+  <b>C&oacute;mo se usa:</b> el % de peso se pone una vez por columna; debajo, cada casilla
+  es la nota de ese alumno en esa prueba (de 0 a 10, con coma o con punto). Para cambiar el
+  nombre de un alumno o de una prueba, haz clic y teclea: <b>las notas le siguen</b>. Para
+  quitar una columna o a un alumno, pulsa la <span style="color:#c0392b">&times;</span> de su
+  cabecera. Los <b>CSV</b> salen con punto y coma, listos para abrir en la hoja de c&aacute;lculo.
+</div>
+
+</section>
+
+</main>
+
+<footer class="pie-nuevo">
+  <div class="pie-cols">
+    <div>
+      <h2>Servidor de clase</h2>
+      <p>Raspberry Pi conectada al aula de inform&aacute;tica: publica el material del
+      curso y recibe los trabajos que sub&eacute;is.</p>
+      <p class="nota">Curso 2026&ndash;2027 &middot; disponible en la red del centro
+      (puerto 80).</p>
+    </div>
+    <div>
+      <h2>Materias</h2>
+      <ul>
+        <li><a href="/polos-creativos/">Polos creativos</a></li>
+        <li><a href="/comercio-electronico/">Comercio electr&oacute;nico</a></li>
+        <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Uso diario</h2>
+      <ul>
+        <li><a href="/entregas.html">Entregas de los alumnos</a></li>
+        <li><a href="/historial.html">Historial de entregas</a></li>
+        <li><a href="/avisos/">Avisos</a></li>
+        <li><a href="/calendario/">Calendario de plazos</a></li>
+        <li><a href="/listado/">Listado de archivos</a></li>
+        <li><a href="/comercio-electronico/tema3/resumen/">Hoja de resumen</a></li>
+        <li><a href="/#novedades">Novedades</a></li>
+        <li><a href="/poloscreativos/">Trabajos publicados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>C&oacute;mo conectarte</h2>
+      <ul>
+        <li>Navegador: <a href="/">raspberrypi.local</a></li>
+        <li>FTP: puerto 21</li>
+        <li>Panel de administraci&oacute;n: puerto 9090</li>
+      </ul>
+      <p class="nota">Las credenciales est&aacute;n en el <code>LEEME</code> de
+      <a href="/polos-creativos/">Polos creativos</a>.</p>
+    </div>
+  </div>
+  <div class="pie-final">
+    Servidor Raspberry Pi del aula de inform&aacute;tica &middot; Curso 2026&ndash;2027<br>
+    Notas de los alumnos &middot; <b>generada el 27/12/2026 17:29:22</b>
+  </div>
+</footer>
+
+<script type="application/json" id="datosNotas">{"clase": "Clase de ejemplo", "alumnos": [], "trimestres": [{"pruebas": [], "notas": {}}, {"pruebas": [], "notas": {}}, {"pruebas": [], "notas": {}}]}</script>
+
+<script>
+
+var TOK = "";
+var SLUG = "clase-de-ejemplo";
+var TRI = 0;
+var DATOS = { alumnos: [], trimestres: [] };
+try {
+  DATOS = JSON.parse(document.getElementById("datosNotas").textContent);
+} catch (e) {}
+while (DATOS.trimestres.length < 3) DATOS.trimestres.push({ pruebas: [], notas: {} });
+DATOS.trimestres.forEach(function (t) {
+  if (!t || typeof t !== "object") t = {};
+  if (!Array.isArray(t.pruebas)) t.pruebas = [];
+  if (!t.notas || typeof t.notas !== "object") t.notas = {};
+});
+if (!Array.isArray(DATOS.alumnos)) DATOS.alumnos = [];
+
+var cont = document.getElementById("tablaNotas");
+
+function decir(id, txt, clase) {
+  var e = document.getElementById(id);
+  if (!e) return;
+  e.textContent = txt;
+  e.className = clase || "";
+}
+async function put(url, cuerpo, tipo) {
+  var h = { "X-Aviso-Token": TOK };
+  if (tipo) h["Content-Type"] = tipo;
+  return fetch(url, { method: "PUT", headers: h, body: cuerpo });
+}
+function esc(t) {
+  return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function aNumero(v) {
+  if (typeof v === "number") return isFinite(v) ? v : null;
+  var s = String(v == null ? "" : v).trim().replace(",", ".");
+  if (!s) return null;
+  var n = parseFloat(s);
+  return isFinite(n) ? n : null;
+}
+function fmt(n) {
+  if (n == null || !isFinite(n)) return "";
+  return (Math.round(n * 100) / 100).toString().replace(".", ",");
+}
+function tri() { return DATOS.trimestres[TRI]; }
+
+/* nota final = suma(nota × peso) ÷ suma(pesos), sobre 10 */
+function finalDe(alumno) {
+  var t = tri(), suma = 0, pesos = 0;
+  t.pruebas.forEach(function (p) {
+    var peso = Number(p.peso) || 0;
+    if (peso <= 0) return;
+    var n = t.notas[alumno] ? t.notas[alumno][p.id] : undefined;
+    if (n == null || n === "") return;
+    suma += Number(n) * peso;
+    pesos += peso;
+  });
+  return pesos > 0 ? suma / pesos : null;
+}
+function pintarFinal(j) {
+  var c = document.getElementById("fin-" + j);
+  if (!c) return;
+  var n = finalDe(DATOS.alumnos[j]);
+  c.textContent = fmt(n);
+  c.className = "c-fin" + (n == null ? " vacia" : "");
+}
+function pintarTodosFinales() {
+  DATOS.alumnos.forEach(function (_a, j) { pintarFinal(j); });
+}
+function pintarSuma() {
+  var e = document.getElementById("sumaPesos");
+  if (!e) return;
+  var s = tri().pruebas.reduce(function (t, p) { return t + (Number(p.peso) || 0); }, 0);
+  if (!tri().pruebas.length) {
+    e.textContent = "Todavía no hay ninguna prueba en este trimestre.";
+    e.className = "suma-pesos";
+  } else if (s <= 0) {
+    e.textContent = "Ninguna prueba tiene % de peso: la nota final no se puede calcular.";
+    e.className = "suma-pesos mal";
+  } else {
+    e.textContent = "Los pesos de este trimestre suman " + fmt(s) + "%." +
+      (Math.round(s) === 100 ? "" : " (no tiene por qué ser 100, pero conviene.)");
+    e.className = "suma-pesos" + (Math.round(s) === 100 ? "" : " mal");
+  }
+}
+
+function pintar() {
+  var t = tri(), h = "";
+  document.getElementById("titTrimestre").textContent = "Trimestre " + (TRI + 1);
+  h += '<table class="notas"><caption class="sr-only">Notas del trimestre ' + (TRI + 1) +
+       '</caption><thead><tr><th scope="col" class="c-alum"><span class="sr-only">Alumno</span></th>';
+  t.pruebas.forEach(function (p, i) {
+    h += '<th scope="col"><input class="i-pr" data-i="' + i + '" value="' + esc(p.nombre) +
+         '" title="Nombre de la prueba" aria-label="Nombre de la prueba">' +
+         '<button type="button" class="quitar" data-del-pr="' + i +
+         '" title="Quitar esta prueba" aria-label="Quitar la prueba: ' + esc(p.nombre) +
+         '">&times;</button></th>';
+  });
+  h += '<th scope="col" class="c-fin">Nota final</th></tr></thead><tbody>';
+
+  h += '<tr class="f-peso"><th scope="row" class="c-alum">% peso</th>';
+  t.pruebas.forEach(function (p, i) {
+    h += '<td><input class="i-peso" data-i="' + i + '" type="number" min="0" max="100" ' +
+         'step="1" value="' + (Number(p.peso) || 0) + '" ' +
+         'title="% de peso de la prueba" aria-label="% de peso"></td>';
+  });
+  h += '<td class="c-fin"></td></tr>';
+
+  if (!DATOS.alumnos.length) {
+    h += '<tr><td class="c-alum" colspan="' + (t.pruebas.length + 2) +
+         '" style="text-align:center;color:#5b6770">No hay ningún alumno: ' +
+         'añádelo abajo.</td></tr>';
+  }
+  DATOS.alumnos.forEach(function (a, j) {
+    h += '<tr><td class="c-alum"><input class="i-al" data-j="' + j + '" value="' +
+         esc(a) + '" title="Nombre del alumno" aria-label="Nombre del alumno">' +
+         '<button type="button" class="quitar" data-del-al="' + j +
+         '" title="Quitar este alumno" aria-label="Quitar al alumno: ' + esc(a) +
+         '">&times;</button></td>';
+    t.pruebas.forEach(function (p, i) {
+      var n = t.notas[a] ? t.notas[a][p.id] : undefined;
+      h += '<td><input class="i-nota" data-j="' + j + '" data-i="' + i +
+           '" inputmode="decimal" value="' + (n == null ? "" : fmt(n)) +
+           '" title="Nota de ' + esc(a) + ' en ' + esc(p.nombre) +
+           '" aria-label="Nota"></td>';
+    });
+    h += '<td class="c-fin" id="fin-' + j + '"></td></tr>';
+  });
+  h += "</tbody></table>";
+  cont.innerHTML = h;
+  pintarTodosFinales();
+  pintarSuma();
+}
+
+async function guardar() {
+  decir("eNotas", "Guardando…", "estado-par");
+  try {
+    var g = await put("/g/notas/" + SLUG + ".json", JSON.stringify(DATOS),
+                      "application/json; charset=utf-8");
+    if (!g.ok) throw new Error("HTTP " + g.status);
+    decir("eNotas", "Guardado ✓ " + new Date().toLocaleTimeString("es-ES"),
+          "estado-ok");
+  } catch (e) {
+    decir("eNotas", "No se ha podido guardar: " + e.message, "estado-mal");
+  }
+}
+function nuevoId() {
+  return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+/* ---- cambios en la tabla ---- */
+cont.addEventListener("input", function (ev) {
+  var el = ev.target, t = tri();
+  if (el.classList.contains("i-nota")) {
+    var j = +el.getAttribute("data-j"), i = +el.getAttribute("data-i");
+    var p = t.pruebas[i];
+    if (!p) return;
+    var v = aNumero(el.value);
+    var alumno = DATOS.alumnos[j];
+    if (alumno == null) return;
+    if (!t.notas[alumno]) t.notas[alumno] = {};
+    if (v == null || v < 0 || v > 10) delete t.notas[alumno][p.id];
+    else t.notas[alumno][p.id] = v;
+    pintarFinal(j);
+  } else if (el.classList.contains("i-peso")) {
+    var ip = +el.getAttribute("data-i"), pr = t.pruebas[ip];
+    if (!pr) return;
+    var pv = aNumero(el.value);
+    pr.peso = pv == null ? 0 : Math.max(0, Math.min(100, pv));
+    pintarTodosFinales();
+    pintarSuma();
+  }
+});
+
+cont.addEventListener("change", async function (ev) {
+  var el = ev.target, t = tri();
+  if (el.classList.contains("i-nota") || el.classList.contains("i-peso")) {
+    await guardar();
+    return;
+  }
+  if (el.classList.contains("i-pr")) {
+    var i = +el.getAttribute("data-i"), p = t.pruebas[i];
+    if (!p) return;
+    var nombre = el.value.trim().slice(0, 60);
+    if (!nombre) { el.value = p.nombre; return; }
+    p.nombre = nombre;
+    await guardar();
+    return;
+  }
+  if (el.classList.contains("i-al")) {
+    var j = +el.getAttribute("data-j"), viejo = DATOS.alumnos[j];
+    var nuevo = el.value.trim().slice(0, 80);
+    if (!nuevo) { el.value = viejo; return; }
+    if (nuevo.toLowerCase() !== viejo.toLowerCase() &&
+        DATOS.alumnos.some(function (a, k) {
+          return k !== j && a.toLowerCase() === nuevo.toLowerCase();
+        })) {
+      alert("Ya hay un alumno con ese nombre.");
+      el.value = viejo;
+      return;
+    }
+    DATOS.alumnos[j] = nuevo;
+    if (nuevo !== viejo) {
+      DATOS.trimestres.forEach(function (tt) {
+        if (tt.notas && tt.notas[viejo]) {
+          tt.notas[nuevo] = tt.notas[viejo];
+          delete tt.notas[viejo];
+        }
+      });
+    }
+    await guardar();
+    return;
+  }
+});
+
+cont.addEventListener("click", async function (ev) {
+  var b = ev.target.closest("[data-del-pr]");
+  var t = tri();
+  if (b) {
+    var i = +b.getAttribute("data-del-pr"), p = t.pruebas[i];
+    if (!p) return;
+    if (!confirm("¿Quitar la prueba «" + p.nombre + "» y sus notas?")) return;
+    t.pruebas.splice(i, 1);
+    Object.keys(t.notas).forEach(function (a) {
+      if (t.notas[a]) delete t.notas[a][p.id];
+    });
+    pintar();
+    await guardar();
+    return;
+  }
+  b = ev.target.closest("[data-del-al]");
+  if (b) {
+    var j = +b.getAttribute("data-del-al"), alumno = DATOS.alumnos[j];
+    if (alumno == null) return;
+    if (!confirm("¿Quitar a " + alumno + " de la clase? Se borran sus notas.")) return;
+    DATOS.alumnos.splice(j, 1);
+    DATOS.trimestres.forEach(function (tt) { if (tt.notas) delete tt.notas[alumno]; });
+    pintar();
+    await guardar();
+  }
+});
+
+/* ---- pestañas de trimestre (sólo las de arriba: la barra de gestión
+   de arriba son enlaces a otras páginas) ---- */
+document.querySelectorAll(".pestana[data-t]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    TRI = +b.getAttribute("data-t") || 0;
+    document.querySelectorAll(".pestana[data-t]").forEach(function (x) {
+      x.classList.toggle("activa", x === b);
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    pintar();
+  });
+});
+
+/* ---- añadir ---- */
+document.getElementById("fPrueba").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var nombre = document.getElementById("pNombre").value.trim().slice(0, 60);
+  var peso = aNumero(document.getElementById("pPeso").value);
+  if (!nombre) { decir("ePrueba", "Falta el nombre de la prueba.", "estado-mal"); return; }
+  tri().pruebas.push({ id: nuevoId(), nombre: nombre,
+                       peso: peso == null ? 0 : Math.max(0, Math.min(100, peso)) });
+  document.getElementById("pNombre").value = "";
+  document.getElementById("pPeso").value = "";
+  decir("ePrueba", "Prueba añadida ✓", "estado-ok");
+  pintar();
+  await guardar();
+});
+document.getElementById("fAlumno").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var lineas = document.getElementById("aNombre").value.split(/\r?\n/)
+                 .map(function (s) { return s.trim().slice(0, 80); }).filter(Boolean);
+  if (!lineas.length) { decir("eAlumno", "Escribe al menos un nombre.", "estado-mal"); return; }
+  var nuevos = 0, repetidos = 0;
+  lineas.forEach(function (n) {
+    if (DATOS.alumnos.some(function (a) { return a.toLowerCase() === n.toLowerCase(); })) {
+      repetidos++;
+      return;
+    }
+    DATOS.alumnos.push(n);
+    nuevos++;
+  });
+  document.getElementById("aNombre").value = "";
+  decir("eAlumno", nuevos + " alumno" + (nuevos === 1 ? "" : "s") + " añadido" +
+        (nuevos === 1 ? "" : "s") + (repetidos ? " · " + repetidos + " ya estaba" : ""),
+        nuevos ? "estado-ok" : "estado-mal");
+  if (nuevos) { pintar(); await guardar(); }
+});
+
+/* ---- exportar a CSV ---- */
+function celda(v) {
+  var s = String(v == null ? "" : v);
+  return /[;"\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function descargarCsv(nombre, lineas) {
+  var texto = "\ufeff" + lineas.join("\r\n");
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texto], { type: "text/csv;charset=utf-8;" }));
+  a.download = nombre;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+function csvDe(tri_, titulo) {
+  var lineas = [];
+  if (titulo) lineas.push(["Trimestre " + (DATOS.trimestres.indexOf(tri_) + 1)].join(";"));
+  var cab = ["Alumno"];
+  tri_.pruebas.forEach(function (p) {
+    cab.push(p.nombre + " (" + fmt(p.peso) + "%)");
+  });
+  cab.push("Nota final");
+  lineas.push(cab.map(celda).join(";"));
+  DATOS.alumnos.forEach(function (a) {
+    var fila = [a];
+    tri_.pruebas.forEach(function (p) {
+      var n = tri_.notas[a] ? tri_.notas[a][p.id] : undefined;
+      fila.push(n == null ? "" : fmt(n));
+    });
+    fila.push(fmt(finalDe(a)));
+    lineas.push(fila.map(celda).join(";"));
+  });
+  return lineas;
+}
+document.getElementById("bCsvTri").addEventListener("click", function () {
+  var lineas = [["Notas", DATOS.clase || "", "Trimestre " + (TRI + 1)].join(";")];
+  lineas = lineas.concat(csvDe(tri(), false));
+  descargarCsv("notas-" + SLUG + "-t" + (TRI + 1) + ".csv", lineas);
+});
+document.getElementById("bCsvTodo").addEventListener("click", function () {
+  var lineas = [["Notas", DATOS.clase || "", "Curso 2026-2027"].join(";")];
+  DATOS.trimestres.forEach(function (t, i) {
+    lineas.push("");
+    lineas.push(["Trimestre " + (i + 1)].join(";"));
+    lineas = lineas.concat(csvDe(t, false));
+  });
+  descargarCsv("notas-" + SLUG + ".csv", lineas);
+});
+
+pintar();
+
+</script>
+
+</body>
+</html>

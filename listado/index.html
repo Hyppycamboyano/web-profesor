@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listado de archivos &mdash; Servidor de clase</title>
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="/js/navegacion.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="menu" aria-label="Men&uacute; principal">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Men&uacute; <span aria-hidden="true">&#9662;</span></button>
+  <ul id="menu-principal">
+    <li><a href="/">Inicio</a></li>
+    <li class="desplegable">
+      <a href="/polos-creativos/">Polos creativos</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-polos" aria-label="Mostrar u ocultar submen&uacute; de Polos creativos"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-polos">
+        <li><a href="/polos-creativos/">La actividad</a></li>
+        <li><a href="/poloscreativos/">Trabajos de los alumnos</a></li>
+      </ul>
+    </li>
+    <li class="desplegable">
+      <a href="/comercio-electronico/">Comercio electr&oacute;nico</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-comercio" aria-label="Mostrar u ocultar submen&uacute; de Comercio electr&oacute;nico"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-comercio">
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/entregas.html">Entregas</a></li>
+      </ul>
+    </li>
+    <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+    <li><a href="/calendario/">Calendario</a></li>
+    <li><a href="/avisos/">Avisos</a></li>
+    <li><a href="/listado/" class="activo" aria-current="page">Listado</a></li>
+    <li><a href="/historial.html">Historial</a></li>
+  </ul>
+</nav>
+
+<header class="cabecera">
+  <h1>Listado de archivos</h1>
+  <p>Todo lo que hay en el servidor &mdash; Curso 2026&ndash;2027</p>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<p class="migas"><a href="/">Inicio</a> &rsaquo; Listado</p>
+
+<div class="aviso">
+  <b>P&aacute;gina autom&aacute;tica.</b> Se genera sola cada minuto con todos los archivos
+  del servidor; no se edita a mano. &Uacute;ltima actualizaci&oacute;n: <b>27/12/2026 17:29:22</b>.
+</div>
+
+<div class="buscador" role="search">
+  <input type="search" id="q" placeholder="Busca por nombre, carpeta o extensi&oacute;n&hellip;"
+         autocomplete="off" aria-label="Buscar archivos">
+  <span class="cuenta" id="cuentaQ" aria-live="polite">105 archivos</span>
+</div>
+
+<div class="atajos">
+      <button type="button" data-filtro="aplicaciones-informaticas">aplicaciones-informaticas</button>
+      <button type="button" data-filtro="avisos">avisos</button>
+      <button type="button" data-filtro="calendario">calendario</button>
+      <button type="button" data-filtro="comercio-electronico">comercio-electronico</button>
+      <button type="button" data-filtro="css">css</button>
+      <button type="button" data-filtro="gestion">gestion</button>
+      <button type="button" data-filtro="img">img</button>
+      <button type="button" data-filtro="js">js</button>
+      <button type="button" data-filtro="polos-creativos">polos-creativos</button>
+</div>
+
+<table id="tabla">
+  <caption class="sr-only">Listado de archivos del servidor</caption>
+  <tr>
+    <th scope="col" style="width:44%">Archivo</th>
+    <th scope="col" style="width:26%">Carpeta</th>
+    <th scope="col" style="width:12%">Tama&ntilde;o</th>
+    <th scope="col" style="width:18%">Subido</th>
+  </tr>
+      <tr data-buscar="00_leeme.txt"><td><a href="/00_LEEME.txt">00_LEEME.txt</a></td><td class="carpeta-gris">&mdash;</td><td>8,3 KB</td><td>10/12/2026 12:34</td></tr>
+      <tr data-buscar="01_comprobacion.txt"><td><a href="/01_comprobacion.txt">01_comprobacion.txt</a></td><td class="carpeta-gris">&mdash;</td><td>2,7 KB</td><td>10/12/2026 12:35</td></tr>
+      <tr data-buscar="aplicaciones-informaticas/index.html"><td><a href="/listado/aplicaciones-informaticas/index.html">index.html</a></td><td class="carpeta-gris">aplicaciones-informaticas</td><td>7,0 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="avisos/index.html"><td><a href="/listado/avisos/index.html">index.html</a></td><td class="carpeta-gris">avisos</td><td>5,0 KB</td><td>25/12/2026 02:23</td></tr>
+      <tr data-buscar="calendario/index.html"><td><a href="/listado/calendario/index.html">index.html</a></td><td class="carpeta-gris">calendario</td><td>5,5 KB</td><td>25/12/2026 02:23</td></tr>
+      <tr data-buscar="comercio-electronico/index.html"><td><a href="/listado/comercio-electronico/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico</td><td>11,9 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema1/base de datos final.pdf"><td><a href="/listado/comercio-electronico/tema1/base%20de%20datos%20final.pdf">base de datos final.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema1</td><td>48,7 KB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema1/base_datos_gmac.pdf"><td><a href="/listado/comercio-electronico/tema1/base_datos_gmac.pdf">base_datos_gmac.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema1</td><td>67,1 KB</td><td>08/10/2026 15:32</td></tr>
+      <tr data-buscar="comercio-electronico/tema1/bases de datos en papel ii.pdf"><td><a href="/listado/comercio-electronico/tema1/Bases%20de%20datos%20en%20papel%20II.pdf">Bases de datos en papel II.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema1</td><td>68,2 KB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema1/examen 2026 2gmac recuperacion.pdf"><td><a href="/listado/comercio-electronico/tema1/examen%202026%202gmac%20recuperacion.pdf">examen 2026 2gmac recuperacion.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema1</td><td>105,5 KB</td><td>08/11/2026 11:04</td></tr>
+      <tr data-buscar="comercio-electronico/tema1/examen tema 1 comercio electrónico 2026.pdf"><td><a href="/listado/comercio-electronico/tema1/examen%20tema%201%20Comercio%20electr%C3%B3nico%202026.pdf">examen tema 1 Comercio electrónico 2026.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema1</td><td>170,0 KB</td><td>10/10/2026 18:27</td></tr>
+      <tr data-buscar="comercio-electronico/tema1/examen tipo 1 2025.pdf"><td><a href="/listado/comercio-electronico/tema1/Examen%20tipo%201%202025.pdf">Examen tipo 1 2025.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema1</td><td>36,8 KB</td><td>16/09/2026 10:10</td></tr>
+      <tr data-buscar="comercio-electronico/tema1/examen tipo 2 2025.pdf"><td><a href="/listado/comercio-electronico/tema1/Examen%20tipo%202%202025.pdf">Examen tipo 2 2025.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema1</td><td>34,5 KB</td><td>16/09/2026 10:11</td></tr>
+      <tr data-buscar="comercio-electronico/tema1/examen tipo 3 2025.pdf"><td><a href="/listado/comercio-electronico/tema1/Examen%20tipo%203%202025.pdf">Examen tipo 3 2025.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema1</td><td>32,8 KB</td><td>21/09/2026 19:57</td></tr>
+      <tr data-buscar="comercio-electronico/tema1/folla examen en branco.pdf"><td><a href="/listado/comercio-electronico/tema1/Folla%20examen%20en%20branco.pdf">Folla examen en branco.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema1</td><td>70,6 KB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema1/index.html"><td><a href="/listado/comercio-electronico/tema1/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema1</td><td>7,4 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/ejercicio 1 profesor.pdf"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/Ejercicio%201%20profesor.pdf">Ejercicio 1 profesor.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1</td><td>223,4 KB</td><td>20/10/2026 10:59</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/ejercicio 1 resuelto.pdf"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/Ejercicio%201%20resuelto.pdf">Ejercicio 1 resuelto.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1</td><td>219,7 KB</td><td>18/10/2026 19:27</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/foto_barrio_pilar.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/foto_barrio_pilar.jpg">foto_barrio_pilar.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1</td><td>274,2 KB</td><td>20/10/2026 10:48</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/foto_bloques_madrid.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/foto_bloques_madrid.jpg">foto_bloques_madrid.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1</td><td>270,2 KB</td><td>20/10/2026 10:48</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/foto_expropiacion_lavapies.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/foto_expropiacion_lavapies.jpg">foto_expropiacion_lavapies.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1</td><td>184,3 KB</td><td>20/10/2026 10:48</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/grafica_aluguer.png"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/grafica_aluguer.png">grafica_aluguer.png</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1</td><td>53,5 KB</td><td>18/10/2026 19:07</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/grafica_emancipacion.png"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/grafica_emancipacion.png">grafica_emancipacion.png</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1</td><td>35,8 KB</td><td>18/10/2026 19:07</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/index.html"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1</td><td>5,8 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/soluciones/ejercicio 1 resuelto.pdf"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/soluciones/Ejercicio%201%20resuelto.pdf">Ejercicio 1 resuelto.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1/soluciones</td><td>154,6 KB</td><td>18/10/2026 19:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/soluciones/ejercicio 1 resuelto.tex"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/soluciones/Ejercicio%201%20resuelto.tex">Ejercicio 1 resuelto.tex</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1/soluciones</td><td>3,2 KB</td><td>18/10/2026 19:30</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/soluciones/index.html"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/soluciones/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1/soluciones</td><td>4,1 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/texto_ejercicio1.txt"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/texto_ejercicio1.txt">texto_ejercicio1.txt</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1</td><td>12,5 KB</td><td>18/10/2026 19:27</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-1/texto_ejercicio1_ampliacion.txt"><td><a href="/listado/comercio-electronico/tema2/ejercicio-1/texto_ejercicio1_ampliacion.txt">texto_ejercicio1_ampliacion.txt</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-1</td><td>10,7 KB</td><td>20/10/2026 10:55</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-2/abandono_do_carriño_de_compra_nas_compras_en_liña.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-2/abandono_do_carri%C3%B1o_de_compra_nas_compras_en_li%C3%B1a.jpg">abandono_do_carriño_de_compra_nas_compras_en_liña.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-2</td><td>346,9 KB</td><td>02/11/2026 16:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-2/compra_en_liña_dende_o_traballo_con_tarxeta_de_credito.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-2/compra_en_li%C3%B1a_dende_o_traballo_con_tarxeta_de_credito.jpg">compra_en_liña_dende_o_traballo_con_tarxeta_de_credito.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-2</td><td>229,9 KB</td><td>02/11/2026 16:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-2/index.html"><td><a href="/listado/comercio-electronico/tema2/ejercicio-2/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-2</td><td>5,2 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-2/privacidade_e_protección_de_datos_nas_compras_en_liña.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-2/privacidade_e_protecci%C3%B3n_de_datos_nas_compras_en_li%C3%B1a.jpg">privacidade_e_protección_de_datos_nas_compras_en_liña.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-2</td><td>96,5 KB</td><td>02/11/2026 17:31</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-2/robos_autónomos_nun_almacén_automatizado_de_pedidos.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-2/robos_aut%C3%B3nomos_nun_almac%C3%A9n_automatizado_de_pedidos.jpg">robos_autónomos_nun_almacén_automatizado_de_pedidos.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-2</td><td>778,4 KB</td><td>02/11/2026 16:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-2/texto_ejercicio2.txt"><td><a href="/listado/comercio-electronico/tema2/ejercicio-2/texto_ejercicio2.txt">texto_ejercicio2.txt</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-2</td><td>13,9 KB</td><td>03/11/2026 09:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-2/usuario_en_conversa_cun_chatbot_de_intelixencia_artificial.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-2/usuario_en_conversa_cun_chatbot_de_intelixencia_artificial.jpg">usuario_en_conversa_cun_chatbot_de_intelixencia_artificial.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-2</td><td>285,5 KB</td><td>02/11/2026 16:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-3/creador_de_contido_saúdando_a_súa_audiencia.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-3/creador_de_contido_sa%C3%BAdando_a_s%C3%BAa_audiencia.jpg">creador_de_contido_saúdando_a_súa_audiencia.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-3</td><td>159,5 KB</td><td>03/11/2026 10:38</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-3/iconos_de_redes_sociais_na_pantalla_dun_teléfono_móbil.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-3/iconos_de_redes_sociais_na_pantalla_dun_tel%C3%A9fono_m%C3%B3bil.jpg">iconos_de_redes_sociais_na_pantalla_dun_teléfono_móbil.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-3</td><td>308,1 KB</td><td>03/11/2026 10:38</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-3/index.html"><td><a href="/listado/comercio-electronico/tema2/ejercicio-3/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-3</td><td>5,2 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-3/mozos_e_mozas_mensaxear_cos_teléfonos_móbiles.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-3/mozos_e_mozas_mensaxear_cos_tel%C3%A9fonos_m%C3%B3biles.jpg">mozos_e_mozas_mensaxear_cos_teléfonos_móbiles.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-3</td><td>370,5 KB</td><td>03/11/2026 10:38</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-3/muller_fotografiando_un_produto_co_teléfono_nun_mercado.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-3/muller_fotografiando_un_produto_co_tel%C3%A9fono_nun_mercado.jpg">muller_fotografiando_un_produto_co_teléfono_nun_mercado.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-3</td><td>536,5 KB</td><td>03/11/2026 10:38</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-3/producción_dunha_retransmisión_en_directo_nun_estudio_de_croma.jpg"><td><a href="/listado/comercio-electronico/tema2/ejercicio-3/producci%C3%B3n_dunha_retransmisi%C3%B3n_en_directo_nun_estudio_de_croma.jpg">producción_dunha_retransmisión_en_directo_nun_estudio_de_croma.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-3</td><td>147,3 KB</td><td>03/11/2026 10:43</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-3/texto_ejercicio3.txt"><td><a href="/listado/comercio-electronico/tema2/ejercicio-3/texto_ejercicio3.txt">texto_ejercicio3.txt</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-3</td><td>15,3 KB</td><td>03/11/2026 10:50</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-4/carta comercial modelo resolto.pdf"><td><a href="/listado/comercio-electronico/tema2/ejercicio-4/Carta%20comercial%20modelo%20resolto.pdf">Carta comercial modelo resolto.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-4</td><td>126,6 KB</td><td>17/11/2026 22:56</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-4/carta comercial modelo resolto.tex"><td><a href="/listado/comercio-electronico/tema2/ejercicio-4/Carta%20comercial%20modelo%20resolto.tex">Carta comercial modelo resolto.tex</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-4</td><td>4,1 KB</td><td>17/11/2026 22:36</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-4/ejercicio 4 - carta comercial.pdf"><td><a href="/listado/comercio-electronico/tema2/ejercicio-4/Ejercicio%204%20-%20Carta%20comercial.pdf">Ejercicio 4 - Carta comercial.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-4</td><td>324,1 KB</td><td>17/11/2026 22:56</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-4/ejercicio 4 - carta comercial.tex"><td><a href="/listado/comercio-electronico/tema2/ejercicio-4/Ejercicio%204%20-%20Carta%20comercial.tex">Ejercicio 4 - Carta comercial.tex</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-4</td><td>14,6 KB</td><td>17/11/2026 22:47</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-4/formato carta basica.tex"><td><a href="/listado/comercio-electronico/tema2/ejercicio-4/Formato%20carta%20basica.tex">Formato carta basica.tex</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-4</td><td>774 B</td><td>17/11/2026 23:01</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-4/index.html"><td><a href="/listado/comercio-electronico/tema2/ejercicio-4/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-4</td><td>4,9 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/ejercicio-4/texto_ejercicio4.txt"><td><a href="/listado/comercio-electronico/tema2/ejercicio-4/texto_ejercicio4.txt">texto_ejercicio4.txt</a></td><td class="carpeta-gris">comercio-electronico/tema2/ejercicio-4</td><td>7,4 KB</td><td>17/11/2026 22:48</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/index.html"><td><a href="/listado/comercio-electronico/tema2/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema2</td><td>7,4 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/manuales/1346-2019-04-12-basix latex básico con ejercicios resueltos27.pdf"><td><a href="/listado/comercio-electronico/tema2/manuales/1346-2019-04-12-BaSix%20LaTeX%20b%C3%A1sico%20con%20ejercicios%20resueltos27.pdf">1346-2019-04-12-BaSix LaTeX básico con ejercicios resueltos27.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/manuales</td><td>4,9 MB</td><td>22/07/2026 12:32</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/manuales/index.html"><td><a href="/listado/comercio-electronico/tema2/manuales/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema2/manuales</td><td>4,2 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/manuales/manual latex 15 sesiones.pdf"><td><a href="/listado/comercio-electronico/tema2/manuales/Manual%20LaTeX%2015%20sesiones.pdf">Manual LaTeX 15 sesiones.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/manuales</td><td>640,5 KB</td><td>10/09/2026 19:15</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/manuales/manual latex.pdf"><td><a href="/listado/comercio-electronico/tema2/manuales/Manual%20LaTeX.pdf">Manual LaTeX.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/manuales</td><td>340,7 KB</td><td>14/10/2026 00:11</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/otros-ejercicios/1.png"><td><a href="/listado/comercio-electronico/tema2/otros-ejercicios/1.png">1.png</a></td><td class="carpeta-gris">comercio-electronico/tema2/otros-ejercicios</td><td>1,8 MB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/otros-ejercicios/2.png"><td><a href="/listado/comercio-electronico/tema2/otros-ejercicios/2.png">2.png</a></td><td class="carpeta-gris">comercio-electronico/tema2/otros-ejercicios</td><td>2,3 MB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/otros-ejercicios/ejercicio latex 2.pdf"><td><a href="/listado/comercio-electronico/tema2/otros-ejercicios/Ejercicio%20latex%202.pdf">Ejercicio latex 2.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/otros-ejercicios</td><td>141,3 KB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/otros-ejercicios/ejercicio latex 3.pdf"><td><a href="/listado/comercio-electronico/tema2/otros-ejercicios/Ejercicio%20latex%203.pdf">Ejercicio latex 3.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/otros-ejercicios</td><td>294,4 KB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/otros-ejercicios/ejercicio latex antes de examen.pdf"><td><a href="/listado/comercio-electronico/tema2/otros-ejercicios/Ejercicio%20latex%20antes%20de%20examen.pdf">Ejercicio latex antes de examen.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/otros-ejercicios</td><td>109,0 KB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/otros-ejercicios/ejercicio latex de creacion propia.pdf"><td><a href="/listado/comercio-electronico/tema2/otros-ejercicios/Ejercicio%20latex%20de%20creacion%20propia.pdf">Ejercicio latex de creacion propia.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/otros-ejercicios</td><td>69,5 KB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/otros-ejercicios/ejercicio latex.pdf"><td><a href="/listado/comercio-electronico/tema2/otros-ejercicios/Ejercicio%20latex.pdf">Ejercicio latex.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/otros-ejercicios</td><td>6,9 MB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/otros-ejercicios/formato carta basica.pdf"><td><a href="/listado/comercio-electronico/tema2/otros-ejercicios/Formato%20carta%20basica.pdf">Formato carta basica.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/otros-ejercicios</td><td>48,4 KB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/otros-ejercicios/img_9427.jpg"><td><a href="/listado/comercio-electronico/tema2/otros-ejercicios/IMG_9427.JPG">IMG_9427.JPG</a></td><td class="carpeta-gris">comercio-electronico/tema2/otros-ejercicios</td><td>6,8 MB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/otros-ejercicios/index.html"><td><a href="/listado/comercio-electronico/tema2/otros-ejercicios/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema2/otros-ejercicios</td><td>5,7 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema2/otros-ejercicios/latexsheet modificado.pdf"><td><a href="/listado/comercio-electronico/tema2/otros-ejercicios/latexsheet%20modificado.pdf">latexsheet modificado.pdf</a></td><td class="carpeta-gris">comercio-electronico/tema2/otros-ejercicios</td><td>325,1 KB</td><td>22/07/2026 12:33</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-1/1.jpg"><td><a href="/listado/comercio-electronico/tema3/ejercicio-1/1.jpg">1.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-1</td><td>139,6 KB</td><td>22/07/2026 12:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-1/2.jpg"><td><a href="/listado/comercio-electronico/tema3/ejercicio-1/2.jpg">2.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-1</td><td>163,3 KB</td><td>22/07/2026 12:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-1/3.jpg"><td><a href="/listado/comercio-electronico/tema3/ejercicio-1/3.jpg">3.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-1</td><td>194,0 KB</td><td>22/07/2026 12:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-1/ejercicio-1-completo.zip"><td><a href="/listado/comercio-electronico/tema3/ejercicio-1/ejercicio-1-completo.zip">ejercicio-1-completo.zip</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-1</td><td>747,3 KB</td><td>02/12/2026 00:13</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-1/enunciado.jpg"><td><a href="/listado/comercio-electronico/tema3/ejercicio-1/enunciado.jpg">enunciado.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-1</td><td>283,7 KB</td><td>22/07/2026 12:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-1/index.html"><td><a href="/listado/comercio-electronico/tema3/ejercicio-1/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-1</td><td>11,9 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-1/plantilla.html"><td><a href="/listado/comercio-electronico/tema3/ejercicio-1/plantilla.html">plantilla.html</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-1</td><td>1,0 KB</td><td>22/07/2026 12:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-1/texto-ejercicio.txt"><td><a href="/listado/comercio-electronico/tema3/ejercicio-1/texto-ejercicio.txt">texto-ejercicio.txt</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-1</td><td>5,2 KB</td><td>22/07/2026 12:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-2/index.html"><td><a href="/listado/comercio-electronico/tema3/ejercicio-2/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-2</td><td>17,9 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-2/plantilla.html"><td><a href="/listado/comercio-electronico/tema3/ejercicio-2/plantilla.html">plantilla.html</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-2</td><td>3,0 KB</td><td>09/12/2026 18:21</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-3/index.html"><td><a href="/listado/comercio-electronico/tema3/ejercicio-3/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-3</td><td>15,0 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-3/plantilla.html"><td><a href="/listado/comercio-electronico/tema3/ejercicio-3/plantilla.html">plantilla.html</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-3</td><td>4,0 KB</td><td>09/12/2026 18:21</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-4/estilos.css"><td><a href="/listado/comercio-electronico/tema3/ejercicio-4/estilos.css">estilos.css</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-4</td><td>2,7 KB</td><td>09/12/2026 18:21</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-4/index.html"><td><a href="/listado/comercio-electronico/tema3/ejercicio-4/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-4</td><td>16,7 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio-4/plantilla.html"><td><a href="/listado/comercio-electronico/tema3/ejercicio-4/plantilla.html">plantilla.html</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio-4</td><td>3,3 KB</td><td>09/12/2026 18:21</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio/ejercicio-completo.zip"><td><a href="/listado/comercio-electronico/tema3/ejercicio/ejercicio-completo.zip">ejercicio-completo.zip</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio</td><td>958,8 KB</td><td>01/12/2026 23:58</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio/fotos/foto1.jpg"><td><a href="/listado/comercio-electronico/tema3/ejercicio/fotos/foto1.jpg">foto1.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio/fotos</td><td>229,9 KB</td><td>02/11/2026 16:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio/fotos/foto2.jpg"><td><a href="/listado/comercio-electronico/tema3/ejercicio/fotos/foto2.jpg">foto2.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio/fotos</td><td>346,9 KB</td><td>02/11/2026 16:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio/fotos/foto3.jpg"><td><a href="/listado/comercio-electronico/tema3/ejercicio/fotos/foto3.jpg">foto3.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio/fotos</td><td>96,5 KB</td><td>02/11/2026 17:31</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio/fotos/foto4.jpg"><td><a href="/listado/comercio-electronico/tema3/ejercicio/fotos/foto4.jpg">foto4.jpg</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio/fotos</td><td>285,5 KB</td><td>02/11/2026 16:34</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio/fotos/index.html"><td><a href="/listado/comercio-electronico/tema3/ejercicio/fotos/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio/fotos</td><td>5,4 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio/index.html"><td><a href="/listado/comercio-electronico/tema3/ejercicio/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio</td><td>12,9 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/ejercicio/texto-ejercicio.txt"><td><a href="/listado/comercio-electronico/tema3/ejercicio/texto-ejercicio.txt">texto-ejercicio.txt</a></td><td class="carpeta-gris">comercio-electronico/tema3/ejercicio</td><td>3,5 KB</td><td>01/12/2026 23:57</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/estilos/index.html"><td><a href="/listado/comercio-electronico/tema3/estilos/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema3/estilos</td><td>21,7 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/index.html"><td><a href="/listado/comercio-electronico/tema3/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema3</td><td>22,3 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/tema3/resumen/index.html"><td><a href="/listado/comercio-electronico/tema3/resumen/index.html">index.html</a></td><td class="carpeta-gris">comercio-electronico/tema3/resumen</td><td>23,7 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="comercio-electronico/temario comercio electrónico.pdf"><td><a href="/listado/comercio-electronico/Temario%20Comercio%20electr%C3%B3nico.pdf">Temario Comercio electrónico.pdf</a></td><td class="carpeta-gris">comercio-electronico</td><td>146,9 KB</td><td>10/09/2026 20:08</td></tr>
+      <tr data-buscar="css/estilos.css"><td><a href="/listado/css/estilos.css">estilos.css</a></td><td class="carpeta-gris">css</td><td>35,5 KB</td><td>25/12/2026 02:21</td></tr>
+      <tr data-buscar="datos.csv"><td><a href="/datos.csv">datos.csv</a></td><td class="carpeta-gris">&mdash;</td><td>387 B</td><td>10/12/2026 12:34</td></tr>
+      <tr data-buscar="entregas.html"><td><a href="/entregas.html">entregas.html</a></td><td class="carpeta-gris">&mdash;</td><td>6,0 KB</td><td>27/12/2026 17:29</td></tr>
+      <tr data-buscar="gestion/index.html"><td><a href="/listado/gestion/index.html">index.html</a></td><td class="carpeta-gris">gestion</td><td>60,3 KB</td><td>27/12/2026 17:29</td></tr>
+      <tr data-buscar="gestion/notas/clase-de-ejemplo.html"><td><a href="/listado/gestion/notas/clase-de-ejemplo.html">clase-de-ejemplo.html</a></td><td class="carpeta-gris">gestion/notas</td><td>20,7 KB</td><td>27/12/2026 17:29</td></tr>
+      <tr data-buscar="gestion/notas/index.html"><td><a href="/listado/gestion/notas/index.html">index.html</a></td><td class="carpeta-gris">gestion/notas</td><td>8,5 KB</td><td>27/12/2026 17:29</td></tr>
+      <tr data-buscar="historial.html"><td><a href="/historial.html">historial.html</a></td><td class="carpeta-gris">&mdash;</td><td>6,6 KB</td><td>27/12/2026 17:29</td></tr>
+      <tr data-buscar="img/hero.svg"><td><a href="/listado/img/hero.svg">hero.svg</a></td><td class="carpeta-gris">img</td><td>2,9 KB</td><td>10/12/2026 12:01</td></tr>
+      <tr data-buscar="index.html"><td><a href="/index.html">index.html</a></td><td class="carpeta-gris">&mdash;</td><td>11,4 KB</td><td>25/12/2026 02:19</td></tr>
+      <tr data-buscar="js/navegacion.js"><td><a href="/listado/js/navegacion.js">navegacion.js</a></td><td class="carpeta-gris">js</td><td>2,8 KB</td><td>25/12/2026 02:17</td></tr>
+      <tr data-buscar="plantilla.html"><td><a href="/plantilla.html">plantilla.html</a></td><td class="carpeta-gris">&mdash;</td><td>1,2 KB</td><td>10/12/2026 12:34</td></tr>
+      <tr data-buscar="polos-creativos/index.html"><td><a href="/listado/polos-creativos/index.html">index.html</a></td><td class="carpeta-gris">polos-creativos</td><td>7,7 KB</td><td>25/12/2026 02:19</td></tr>
+</table>
+
+<div class="sin-resultado" id="sinResultado">
+  No hay ning&uacute;n archivo con ese texto. Prueba con otra palabra o pulsa
+  <button type="button" class="atajos" style="border:0;background:none;color:#003362;
+          text-decoration:underline;cursor:pointer;font-family:inherit;font-size:15px"
+          id="limpiar">borrar la b&uacute;squeda</button>.
+</div>
+
+<div class="consejo">
+  <b>C&oacute;mo se usa:</b> escribe en el recuadro de arriba y la tabla se va filtrando
+  mientras escribes (por nombre, carpeta o extensi&oacute;n). Los botones de la derecha
+  filtran por carpeta. Haz clic en el nombre del archivo para abrirlo o descargarlo.
+  Para navegar carpeta a carpeta, sigue los enlaces.
+</div>
+
+</main>
+
+<footer class="pie-nuevo">
+  <div class="pie-cols">
+    <div>
+      <h2>Servidor de clase</h2>
+      <p>Raspberry Pi conectada al aula de inform&aacute;tica: publica el material del
+      curso y recibe los trabajos que sub&eacute;is.</p>
+      <p class="nota">Curso 2026&ndash;2027 &middot; disponible en la red del centro
+      (puerto 80).</p>
+    </div>
+    <div>
+      <h2>Materias</h2>
+      <ul>
+        <li><a href="/polos-creativos/">Polos creativos</a></li>
+        <li><a href="/comercio-electronico/">Comercio electr&oacute;nico</a></li>
+        <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Uso diario</h2>
+      <ul>
+        <li><a href="/entregas.html">Entregas de los alumnos</a></li>
+        <li><a href="/historial.html">Historial de entregas</a></li>
+        <li><a href="/avisos/">Avisos</a></li>
+        <li><a href="/calendario/">Calendario de plazos</a></li>
+        <li><a href="/listado/">Listado de archivos</a></li>
+        <li><a href="/comercio-electronico/tema3/resumen/">Hoja de resumen</a></li>
+        <li><a href="/#novedades">Novedades</a></li>
+        <li><a href="/poloscreativos/">Trabajos publicados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>C&oacute;mo conectarte</h2>
+      <ul>
+        <li>Navegador: <a href="/">raspberrypi.local</a></li>
+        <li>FTP: puerto 21</li>
+        <li>Panel de administraci&oacute;n: puerto 9090</li>
+      </ul>
+      <p class="nota">Las credenciales est&aacute;n en el <code>LEEME</code> de
+      <a href="/polos-creativos/">Polos creativos</a>.</p>
+    </div>
+  </div>
+  <div class="pie-final">
+    Servidor Raspberry Pi del aula de inform&aacute;tica &middot; Curso 2026&ndash;2027<br>
+    Listado de archivos &middot; <b>generada el 27/12/2026 17:29:22</b>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var q = document.getElementById("q");
+  var filas = Array.prototype.slice.call(document.querySelectorAll("#tabla tbody tr, #tabla tr"));
+  filas = filas.filter(function (t) { return t.hasAttribute("data-buscar"); });
+  var cuenta = document.getElementById("cuentaQ");
+  var sin = document.getElementById("sinResultado");
+  function filtrar(texto) {
+    var t = (texto || "").toLowerCase().trim();
+    var n = 0;
+    filas.forEach(function (f) {
+      var visible = !t || f.getAttribute("data-buscar").indexOf(t) >= 0;
+      f.classList.toggle("oculta", !visible);
+      if (visible) n++;
+    });
+    cuenta.textContent = n + " de 105 archivos";
+    sin.style.display = (t && n === 0) ? "block" : "none";
+  }
+  q.addEventListener("input", function () { filtrar(q.value); });
+  document.getElementById("limpiar").addEventListener("click", function () {
+    q.value = ""; filtrar(""); q.focus();
+  });
+  document.querySelectorAll(".atajos button[data-filtro]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      q.value = b.getAttribute("data-filtro"); filtrar(q.value);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+  filtrar("");
+})();
+</script>
+
+</body>
+</html>

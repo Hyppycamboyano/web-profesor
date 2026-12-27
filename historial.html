@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historial de entregas &mdash; Servidor de clase</title>
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="/js/navegacion.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="menu" aria-label="Men&uacute; principal">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Men&uacute; <span aria-hidden="true">&#9662;</span></button>
+  <ul id="menu-principal">
+    <li><a href="/">Inicio</a></li>
+    <li class="desplegable">
+      <a href="/polos-creativos/">Polos creativos</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-polos" aria-label="Mostrar u ocultar submen&uacute; de Polos creativos"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-polos">
+        <li><a href="/polos-creativos/">La actividad</a></li>
+        <li><a href="/poloscreativos/">Trabajos de los alumnos</a></li>
+      </ul>
+    </li>
+    <li class="desplegable">
+      <a href="/comercio-electronico/">Comercio electr&oacute;nico</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-comercio" aria-label="Mostrar u ocultar submen&uacute; de Comercio electr&oacute;nico"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-comercio">
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/entregas.html">Entregas</a></li>
+      </ul>
+    </li>
+    <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+    <li><a href="/calendario/">Calendario</a></li>
+    <li><a href="/avisos/">Avisos</a></li>
+    <li><a href="/listado/">Listado</a></li>
+    <li><a href="/historial.html" class="activo" aria-current="page">Historial</a></li>
+  </ul>
+</nav>
+
+<header class="cabecera">
+  <h1>Historial de entregas</h1>
+  <p>Todas las entregas, archivo a archivo &mdash; Curso 2026&ndash;2027</p>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<p class="migas"><a href="/">Inicio</a> &rsaquo; <a href="/entregas.html">Entregas</a> &rsaquo; Historial</p>
+
+<div class="aviso">
+  <b>P&aacute;gina autom&aacute;tica.</b> Se genera sola con el registro de entregas y
+  <b>no se edita a mano</b>: cualquier cambio que hagas aqu&iacute; se perder&aacute;.
+  &Uacute;ltima generaci&oacute;n: <b>27/12/2026 17:29:06</b>.
+</div>
+
+<div class="resumen">
+  <div><b>0</b><span>registros</span></div>
+  <div><b>0</b><span>carpetas</span></div>
+  <div class="fecha"><b>&mdash;</b><span>&uacute;ltima subida</span></div>
+</div>
+
+
+
+  <div class='aviso'>Todav&iacute;a no hay entregas registradas.</div>
+
+<div class="consejo">
+  <b>C&oacute;mo se lee:</b> cada l&iacute;nea es un archivo que ha llegado (o que se ha
+  borrado) de la carpeta de un alumno, con la hora exacta en que se subi&oacute; al servidor.
+  <span class="tipo subida">Subida</span> es un archivo nuevo;
+  <span class="tipo modificado">Modificado</span> es una reentrega (han vuelto a subir el
+  mismo archivo); <span class="tipo inicial">Carga inicial</span> es lo que ya estaba
+  subido cuando se puso en marcha el registro; <span class="tipo borrado">Borrado</span>
+  es un archivo eliminado. Los dos desplegables de arriba dejan ver s&oacute;lo un alumno
+  o s&oacute;lo un tipo de evento. En la <a href="/entregas.html">tabla de entregas</a>
+  estas mismas l&iacute;neas aparecen agrupadas: lo que se sube con menos de 30 minutos de
+  diferencia entre un archivo y otro cuenta como una entrega.
+</div>
+
+</main>
+
+<footer class="pie-nuevo">
+  <div class="pie-cols">
+    <div>
+      <h2>Servidor de clase</h2>
+      <p>Raspberry Pi conectada al aula de inform&aacute;tica: publica el material del
+      curso y recibe los trabajos que sub&eacute;is.</p>
+      <p class="nota">Curso 2026&ndash;2027 &middot; disponible en la red del centro
+      (puerto 80).</p>
+    </div>
+    <div>
+      <h2>Materias</h2>
+      <ul>
+        <li><a href="/polos-creativos/">Polos creativos</a></li>
+        <li><a href="/comercio-electronico/">Comercio electr&oacute;nico</a></li>
+        <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Uso diario</h2>
+      <ul>
+        <li><a href="/entregas.html">Entregas de los alumnos</a></li>
+        <li><a href="/historial.html">Historial de entregas</a></li>
+        <li><a href="/avisos/">Avisos</a></li>
+        <li><a href="/calendario/">Calendario de plazos</a></li>
+        <li><a href="/listado/">Listado de archivos</a></li>
+        <li><a href="/comercio-electronico/tema3/resumen/">Hoja de resumen</a></li>
+        <li><a href="/#novedades">Novedades</a></li>
+        <li><a href="/poloscreativos/">Trabajos publicados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>C&oacute;mo conectarte</h2>
+      <ul>
+        <li>Navegador: <a href="/">raspberrypi.local</a></li>
+        <li>FTP: puerto 21</li>
+        <li>Panel de administraci&oacute;n: puerto 9090</li>
+      </ul>
+      <p class="nota">Las credenciales est&aacute;n en el <code>LEEME</code> de
+      <a href="/polos-creativos/">Polos creativos</a>.</p>
+    </div>
+  </div>
+  <div class="pie-final">
+    Servidor Raspberry Pi del aula de inform&aacute;tica &middot; Curso 2026&ndash;2027<br>
+    Historial de entregas &middot; <b>generada el 27/12/2026 17:29:06</b>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var fc = document.getElementById('f-carpeta');
+  var ft = document.getElementById('f-tipo');
+  var cuenta = document.getElementById('f-cuenta');
+  var filas = document.querySelectorAll('#historial tr[data-carpeta]');
+  function aplicar() {
+    var c = fc.value, t = ft.value, n = 0;
+    for (var i = 0; i < filas.length; i++) {
+      var f = filas[i];
+      var ok = (!c || f.getAttribute('data-carpeta') === c) &&
+               (!t || f.getAttribute('data-tipo') === t);
+      f.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    }
+    cuenta.textContent = n + ' de ' + filas.length + ' registros';
+  }
+  fc.addEventListener('change', aplicar);
+  ft.addEventListener('change', aplicar);
+  aplicar();
+})();
+</script>
+
+</body>
+</html>

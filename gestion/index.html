@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesti&oacute;n de avisos &mdash; Servidor de clase</title>
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="/js/navegacion.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="menu" aria-label="Men&uacute; principal">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Men&uacute; <span aria-hidden="true">&#9662;</span></button>
+  <ul id="menu-principal">
+    <li><a href="/">Inicio</a></li>
+    <li class="desplegable">
+      <a href="/polos-creativos/">Polos creativos</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-polos" aria-label="Mostrar u ocultar submen&uacute; de Polos creativos"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-polos">
+        <li><a href="/polos-creativos/">La actividad</a></li>
+        <li><a href="/poloscreativos/">Trabajos de los alumnos</a></li>
+      </ul>
+    </li>
+    <li class="desplegable">
+      <a href="/comercio-electronico/">Comercio electr&oacute;nico</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-comercio" aria-label="Mostrar u ocultar submen&uacute; de Comercio electr&oacute;nico"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-comercio">
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/entregas.html">Entregas</a></li>
+      </ul>
+    </li>
+    <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+    <li><a href="/calendario/">Calendario</a></li>
+    <li><a href="/avisos/">Avisos</a></li>
+    <li><a href="/listado/">Listado</a></li>
+    <li><a href="/historial.html">Historial</a></li>
+  </ul>
+</nav>
+
+<header class="cabecera">
+  <h1>Gesti&oacute;n de avisos</h1>
+  <p>Publica avisos y av&iacute;salos por correo &mdash; Curso 2026&ndash;2027</p>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<p class="migas"><a href="/">Inicio</a> &rsaquo; Gesti&oacute;n de avisos</p>
+
+<div class="aviso">
+  <b>Zona privada.</b> Esta p&aacute;gina est&aacute; protegida con usuario y
+  contrase&ntilde;a: no la compartas. Los correos de los alumnos <b>no se publican
+  en ning&uacute;n sitio</b>, s&oacute;lo se usan aqu&iacute; para enviar el correo.
+  &Uacute;ltima actualizaci&oacute;n: <b>27/12/2026 17:29:06</b> &middot; &Uacute;ltima copia de
+  seguridad: <b>todavía no hay ninguna</b>.
+</div>
+
+<div class="pestanas" role="group" aria-label="Secciones">
+  <button type="button" class="pestana" data-p="avisos" aria-pressed="false">Avisos</button>
+  <button type="button" class="pestana" data-p="correo" aria-pressed="false">Correo a los alumnos</button>
+  <button type="button" class="pestana" data-p="familias" aria-pressed="false">Correo a las familias</button>
+  <button type="button" class="pestana" data-p="buzon" aria-pressed="false">Correo recibido</button>
+  <button type="button" class="pestana" data-p="calendario" aria-pressed="false">Calendario</button>
+  <button type="button" class="pestana" data-p="diario" aria-pressed="false">Diario de clase</button>
+  <a class="pestana" href="/gestion/notas/">Notas</a>
+</div>
+
+<section class="panel" id="p-avisos">
+
+<h2>1 &middot; Publicar un aviso</h2>
+
+<form id="fAviso" class="campo">
+  <label for="titulo">T&iacute;tulo</label>
+  <input type="text" id="titulo" maxlength="90" placeholder="Ej.: Cambio de horario del jueves">
+  <label for="cuerpo" style="margin-top:10px">Texto del aviso</label>
+  <textarea id="cuerpo" placeholder="Escribe aqu&iacute; el aviso. Se publica tal cual."></textarea>
+  <p style="margin:12px 0 0">
+    <button type="submit" class="btn">Publicar aviso</button>
+    <span id="eAviso" role="status" aria-live="polite"></span>
+  </p>
+</form>
+
+<p class="ayuda" style="font-size:15px;color:#5b6770">El aviso sale en el recuadro de la
+<a href="/">portada</a> y en la p&aacute;gina <a href="/avisos/">Avisos</a>. Si cambias
+algo, guarda otra vez: se ense&ntilde;a la &uacute;ltima versi&oacute;n.</p>
+
+<h2>Avisos publicados</h2>
+
+  <div class="aviso">Todav&iacute;a no hay avisos.</div>
+
+</section>
+
+<section class="panel" id="p-correo">
+
+<h2>2 &middot; Enviar el aviso por correo</h2>
+
+<form id="fCorreo">
+  <fieldset class="campo">
+    <legend>Alumnos que lo reciben (marca los que quieras)</legend>
+    <p class="acciones-grupo">
+      <button type="button" class="btn btn-suave" onclick="marcar(true)">Marcar todos</button>
+      <button type="button" class="btn btn-suave" onclick="marcar(false)">Ninguno</button>
+      <span class="cuenta-grupo" id="cuenta" aria-live="polite"></span>
+    </p>
+  <div class="aviso">No hay ning&uacute;n alumno en el listado. Ed&iacute;talo en el apartado siguiente.</div>
+  </fieldset>
+  <div class="dos">
+    <div class="campo">
+      <label for="asunto">Asunto</label>
+      <input type="text" id="asunto" maxlength="120" placeholder="Aviso del profesor">
+    </div>
+  </div>
+  <div class="campo">
+    <label for="texto">Texto del correo</label>
+    <textarea id="texto" placeholder="Puedes pegar aqu&iacute; el mismo texto del aviso."></textarea>
+  </div>
+  <div class="campo">
+    <label for="adj">Adjuntos (opcional)</label>
+    <input type="file" id="adj" multiple>
+    <span id="adjAviso" class="ayuda" role="status" aria-live="polite"></span>
+    <p class="ayuda">Hasta 5 archivos y 20 MB en total. Cada destinatario
+    recibe su propio correo con los adjuntos; en la cola s&oacute;lo se
+    guarda una copia.</p>
+    <ul class="adjuntos" id="listaAdj"></ul>
+  </div>
+  <p style="margin:12px 0 0">
+    <button type="submit" class="btn">Enviar por correo</button>
+    <span id="eCorreo" role="status" aria-live="polite"></span>
+  </p>
+  <ul class="envios" id="detalle" aria-label="Destinatarios con error"></ul>
+</form>
+
+<p class="ayuda" style="font-size:15px;color:#5b6770">El correo sale de la cuenta del
+profesor, <b>uno a uno</b> (cada alumno recibe su propio mensaje, sin ver a los
+dem&aacute;s). Llega en menos de un minuto: el formulario comprueba el resultado
+hasta que el servidor responde.</p>
+
+<h2>3 &middot; Listado de alumnos</h2>
+
+<form id="fCsv" class="campo">
+  <label for="csv">Nombre, curso y correo (una fila por alumno)</label>
+  <textarea id="csv" style="font-family:'DejaVu Sans Mono',Consolas,monospace;font-size:14px;min-height:160px">nombre,curso,correo</textarea>
+  <p class="ayuda">Este listado <b>no se publica</b>: est&aacute; guardado fuera de la
+  web y s&oacute;lo lo t&uacute; y el servidor lo leen. A&ntilde;ade o borra filas y pulsa
+  guardar.</p>
+  <p style="margin:12px 0 0">
+    <button type="submit" class="btn">Guardar listado</button>
+    <span id="eCsv" role="status" aria-live="polite"></span>
+  </p>
+</form>
+
+<h2>4 &middot; Configuraci&oacute;n del correo</h2>
+
+<form id="fSmtp">
+  <div class="dos">
+    <div class="campo">
+      <label for="sHost">Servidor saliente</label>
+      <input type="text" id="sHost" value="mail.colegiovigo.com">
+    </div>
+    <div class="campo">
+      <label for="sPuerto">Puerto</label>
+      <input type="number" id="sPuerto" value="465" min="1" max="65535">
+    </div>
+  </div>
+  <div class="dos">
+    <div class="campo">
+      <label for="sUsuario">Usuario</label>
+      <input type="text" id="sUsuario" value="">
+    </div>
+    <div class="campo">
+      <label for="sClave">Contrase&ntilde;a</label>
+      <input type="password" id="sClave" value="" placeholder="Dejar en blanco para no cambiarla">
+    </div>
+  </div>
+  <div class="dos">
+    <div class="campo">
+      <label for="sNombre">Nombre que aparece en el correo</label>
+      <input type="text" id="sNombre" value="Profesor">
+    </div>
+    <div class="campo">
+      <label for="sCorreo">Direcci&oacute;n que aparece como remitente</label>
+      <input type="text" id="sCorreo" value="">
+    </div>
+  </div>
+  <p style="margin:12px 0 0">
+    <button type="submit" class="btn">Guardar configuraci&oacute;n</button>
+    <span id="eSmtp" role="status" aria-live="polite"></span>
+  </p>
+</form>
+
+<h2>5 &middot; &Uacute;ltimo env&iacute;o</h2>
+
+  <div class="aviso">Todav&iacute;a no se ha enviado ning&uacute;n correo desde este formulario.</div>
+
+</section>
+
+<section class="panel" id="p-familias">
+
+<h2>Correo a las familias</h2>
+
+<p class="ayuda">Para escribir a los padres y madres de 1&ordm; de Grado Medio de
+Actividades Comerciales. El nombre del alumno va entre par&eacute;ntesis junto al de la
+persona que recibe el correo, para que sepas a qui&eacute;n se lo mandas. Sale de la
+cuenta del profesor y <b>uno a uno</b>: cada familia recibe su propio mensaje y no
+ve a las dem&aacute;s. Las direcciones salen de la hoja de comprobaci&oacute;n de datos del
+centro; si alguna falta o est&aacute; mal, a&ntilde;&aacute;dela en el listado de abajo.</p>
+
+<form id="fFamilias">
+  <fieldset class="campo">
+    <legend>Familias que lo reciben (marca las que quieras)</legend>
+    <p class="acciones-grupo">
+      <span class="cuenta-grupo" id="cuentaFamilias" aria-live="polite"></span>
+    </p>
+  <div class="aviso">No hay ninguna familia en el listado. Ed&iacute;talo en el apartado de abajo.</div>
+  </fieldset>
+  <div class="campo">
+    <label for="asuntoF">Asunto</label>
+    <input type="text" id="asuntoF" maxlength="120" placeholder="Aviso a las familias">
+  </div>
+  <div class="campo">
+    <label for="textoF">Texto del correo</label>
+    <textarea id="textoF" placeholder="Buenos d&iacute;as: ..."></textarea>
+  </div>
+  <div class="campo">
+    <label for="adjF">Adjuntos (opcional)</label>
+    <input type="file" id="adjF" multiple>
+    <span id="adjFAviso" class="ayuda" role="status" aria-live="polite"></span>
+    <p class="ayuda">Hasta 5 archivos y 20 MB en total. Cada familia recibe
+    su propio correo con los adjuntos.</p>
+    <ul class="adjuntos" id="listaAdjF"></ul>
+  </div>
+  <p style="margin:12px 0 0">
+    <button type="submit" class="btn">Enviar por correo</button>
+    <span id="eFamilias" role="status" aria-live="polite"></span>
+  </p>
+  <ul class="envios" id="detalleFamilias" aria-label="Destinatarios con error"></ul>
+</form>
+
+<h2>Listado de familias</h2>
+
+<form id="fFamiliasCsv" class="campo">
+  <label for="csvFamilias">Nombre, alumno y correo (una fila por familia)</label>
+  <textarea id="csvFamilias" style="font-family:'DejaVu Sans Mono',Consolas,monospace;font-size:14px;min-height:160px">nombre,alumno,correo</textarea>
+  <p class="ayuda">Este listado <b>no se publica</b>: est&aacute; guardado fuera de la web
+  y s&oacute;lo lo t&uacute; y el servidor lo leen. Los hermanos comparten fila, con los dos
+  nombres en la misma columna. A&ntilde;ade o borra filas y pulsa guardar.</p>
+  <p style="margin:12px 0 0">
+    <button type="submit" class="btn">Guardar listado</button>
+    <span id="eFamiliasCsv" role="status" aria-live="polite"></span>
+  </p>
+</form>
+
+</section>
+
+<section class="panel" id="p-buzon">
+
+<h2>Correo recibido</h2>
+
+<p class="ayuda">Lo que llega a <b>represasd@colegiovigo.com</b>, la cuenta
+desde la que salen todos los correos: las respuestas de los alumnos y de las
+familias. Se comprueba solo cada 3 minutos y s&oacute;lo se guardan los
+&uacute;ltimos 25 correos. Aqu&iacute; no se marca nada como le&iacute;do ni se
+borra nada del servidor de correo: es s&oacute;lo una copia para leer.</p>
+
+<p style="margin:12px 0">
+  <button type="button" class="btn btn-suave" id="bActualizarBuzon">Recargar la p&aacute;gina</button>
+  <span id="eBuzon" class="ayuda">&Uacute;ltima comprobaci&oacute;n del buz&oacute;n: <b>27/12/2026 17:29:06</b></span>
+</p>
+
+<div id="listaBuzon"></div>
+
+</section>
+
+<section class="panel" id="p-calendario">
+
+<h2>Calendario de plazos</h2>
+
+<p class="ayuda">Lo que a&ntilde;adas aqu&iacute; sale en la p&aacute;gina p&uacute;blica
+<a href="/calendario/">Calendario</a> y en el men&uacute; de todas las p&aacute;ginas, con los
+d&iacute;as que faltan para cada cosa. Se actualiza sola en menos de un minuto.</p>
+
+<form id="fEvento" class="campo">
+  <div class="dos">
+    <div class="campo">
+      <label for="evFecha">Fecha</label>
+      <input type="date" id="evFecha">
+    </div>
+    <div class="campo">
+      <label for="evTipo">Tipo</label>
+      <select id="evTipo">
+        <option value="entrega">Entrega</option>
+        <option value="examen">Examen</option>
+        <option value="clase">Clase</option>
+        <option value="otro">Importante</option>
+      </select>
+    </div>
+  </div>
+  <div class="campo">
+    <label for="evTitulo">T&iacute;tulo</label>
+    <input type="text" id="evTitulo" maxlength="140" placeholder="Ej.: Ejercicio 5 &mdash; entrega">
+  </div>
+  <div class="campo">
+    <label for="evDetalle">Detalle (opcional)</label>
+    <input type="text" id="evDetalle" maxlength="300"
+           placeholder="Ej.: antes de las 14:00, por FileZilla">
+  </div>
+  <p style="margin:12px 0 0">
+    <button type="submit" class="btn">A&ntilde;adir al calendario</button>
+    <span id="eEvento" role="status" aria-live="polite"></span>
+  </p>
+</form>
+
+<h3>Todo lo que hay</h3>
+<div id="listaEventos"></div>
+
+</section>
+
+<section class="panel" id="p-diario">
+
+<h2>Diario de clase</h2>
+
+<p class="ayuda">Tu cuaderno de notas: qu&eacute; se ha hecho cada d&iacute;a, dudas que han
+surgido, incidencias. <b>S&oacute;lo lo ves t&uacute; aqu&iacute;</b>: no se publica en
+ning&uacute;n sitio. El calendario marca con un aro los d&iacute;as con entradas y con
+colores las marcas de las hojas del centro (festivos, evaluaciones, juntas, notas, FCT&hellip;),
+con su leyenda debajo; pulsa un d&iacute;a para ver s&oacute;lo ese d&iacute;a.</p>
+
+<div class="mini" id="miniCal"></div>
+
+<div class="diario-lado">
+  <div>
+    <form id="fDiario" class="campo">
+      <div class="dos">
+        <div class="campo">
+          <label for="dFecha">Fecha</label>
+          <input type="date" id="dFecha">
+        </div>
+        <div class="campo">
+          <label for="dHora">Hora</label>
+          <select id="dHora"></select>
+          <p class="ayuda">S&oacute;lo aparecen las horas en las que tienes clase ese d&iacute;a.</p>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="dTexto">Entrada</label>
+        <textarea id="dTexto" placeholder="Hoy: ..."></textarea>
+      </div>
+      <div class="campo">
+        <label for="dEtiquetas">Etiquetas (opcional, separadas por coma)</label>
+        <input type="text" id="dEtiquetas" placeholder="1&ordm;GMAC, tema2, incidencia">
+        <p class="ayuda">Se guardan con <code>#</code> delante, como en jrnl.</p>
+      </div>
+      <p style="margin:12px 0 0">
+        <button type="submit" class="btn">Guardar entrada</button>
+        <span id="eDiario" role="status" aria-live="polite"></span>
+      </p>
+    </form>
+  </div>
+  <div>
+    <h3>Entradas</h3>
+    <p class="ayuda" style="margin:0 0 12px">
+      <button type="button" class="btn btn-suave" id="bDescargarDiario">Descargar diario (.txt)</button>
+      <span id="eDescarga" role="status" aria-live="polite"></span>
+    </p>
+    <div id="listaDiario"></div>
+  </div>
+</div>
+
+</section>
+
+</main>
+
+<footer class="pie-nuevo">
+  <div class="pie-cols">
+    <div>
+      <h2>Servidor de clase</h2>
+      <p>Raspberry Pi conectada al aula de inform&aacute;tica: publica el material del
+      curso y recibe los trabajos que sub&eacute;is.</p>
+      <p class="nota">Curso 2026&ndash;2027 &middot; disponible en la red del centro
+      (puerto 80).</p>
+    </div>
+    <div>
+      <h2>Materias</h2>
+      <ul>
+        <li><a href="/polos-creativos/">Polos creativos</a></li>
+        <li><a href="/comercio-electronico/">Comercio electr&oacute;nico</a></li>
+        <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Uso diario</h2>
+      <ul>
+        <li><a href="/entregas.html">Entregas de los alumnos</a></li>
+        <li><a href="/historial.html">Historial de entregas</a></li>
+        <li><a href="/avisos/">Avisos</a></li>
+        <li><a href="/calendario/">Calendario de plazos</a></li>
+        <li><a href="/listado/">Listado de archivos</a></li>
+        <li><a href="/comercio-electronico/tema3/resumen/">Hoja de resumen</a></li>
+        <li><a href="/#novedades">Novedades</a></li>
+        <li><a href="/poloscreativos/">Trabajos publicados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>C&oacute;mo conectarte</h2>
+      <ul>
+        <li>Navegador: <a href="/">raspberrypi.local</a></li>
+        <li>FTP: puerto 21</li>
+        <li>Panel de administraci&oacute;n: puerto 9090</li>
+      </ul>
+      <p class="nota">Las credenciales est&aacute;n en el <code>LEEME</code> de
+      <a href="/polos-creativos/">Polos creativos</a>.</p>
+    </div>
+  </div>
+  <div class="pie-final">
+    Servidor Raspberry Pi del aula de inform&aacute;tica &middot; Curso 2026&ndash;2027<br>
+    Gesti&oacute;n de avisos &middot; <b>generada el 27/12/2026 17:29:06</b>
+  </div>
+</footer>
+
+<script type="application/json" id="datosCalendario">{"eventos": []}</script>
+<script type="application/json" id="datosDiario">{"entradas": []}</script>
+<script type="application/json" id="datosBuzon">{"mensajes": [], "error": "falta el usuario o la contraseña del correo"}</script>
+
+<script>
+
+var TOK = "";
+function dos(n) { return (n < 10 ? "0" : "") + n; }
+function decir(id, txt, clase) {
+  var e = document.getElementById(id);
+  e.textContent = txt;
+  e.className = clase || "";
+}
+async function put(url, cuerpo, tipo) {
+  var h = { "X-Aviso-Token": TOK };
+  if (tipo) h["Content-Type"] = tipo;
+  return fetch(url, { method: "PUT", headers: h, body: cuerpo });
+}
+
+/* ---------- 1 · publicar un aviso ---------- */
+document.getElementById("fAviso").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var t = document.getElementById("titulo").value.trim();
+  var c = document.getElementById("cuerpo").value.trim();
+  if (!t || !c) { decir("eAviso", "Falta el título o el texto del aviso.", "estado-mal"); return; }
+  decir("eAviso", "Guardando…", "estado-par");
+  try {
+    var r = await fetch("/avisos/avisos.txt", { cache: "no-store" });
+    var viejo = r.ok ? await r.text() : "";
+    var d = new Date();
+    var marca = "### [" + dos(d.getDate()) + "/" + dos(d.getMonth() + 1) + "/" +
+                d.getFullYear() + " " + dos(d.getHours()) + ":" + dos(d.getMinutes()) + "] ";
+    var g = await put("/g/avisos.txt", marca + t + "\n" + c + "\n\n" + viejo);
+    if (!g.ok) throw new Error("HTTP " + g.status);
+    decir("eAviso", "Aviso publicado ✓  En unos segundos aparece en la portada y en Avisos.", "estado-ok");
+    document.getElementById("titulo").value = "";
+    document.getElementById("cuerpo").value = "";
+  } catch (e) {
+    decir("eAviso", "No se ha podido guardar: " + e.message, "estado-mal");
+  }
+});
+
+/* ---------- 2 · enviar por correo ---------- */
+function elegidos() {
+  var out = [];
+  document.querySelectorAll('input[type=checkbox][data-correo]:checked').forEach(function (x) {
+    out.push({ nombre: x.getAttribute("data-nombre"),
+               curso: x.getAttribute("data-curso"),
+               correo: x.getAttribute("data-correo") });
+  });
+  return out;
+}
+function marcar(todo, curso) {
+  document.querySelectorAll('input[type=checkbox][data-correo]').forEach(function (x) {
+    if ((!curso || x.getAttribute("data-curso") === curso) && x.checked !== todo) {
+      x.checked = todo;
+      x.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  });
+}
+function marcarCurso(boton, todo) {
+  marcar(todo, boton.getAttribute("data-curso"));
+}
+/* Deja el paquete en la cola y espera el resultado del servidor (el cron lo
+   manda en menos de un minuto). `colectivo` dice cómo se le llama a quien lo
+   recibe: ["alumno","alumnos"] o ["familia","familias"]. */
+async function mandarCola(paquete, idEstado, idDetalle, colectivo, limpiar) {
+  var n = 0;
+  var conAdj = paquete.adjuntos && paquete.adjuntos.length
+    ? " + " + paquete.adjuntos.length + " adjunto" +
+      (paquete.adjuntos.length > 1 ? "s" : "") : "";
+  decir(idEstado, "En cola: se enviará en menos de un minuto… (" +
+        paquete.destinatarios.length + " destinatario" +
+        (paquete.destinatarios.length > 1 ? "s" : "") + conAdj + ")", "estado-par");
+  try {
+    var g = await put("/g/cola/" + paquete.id + ".json", JSON.stringify(paquete),
+                      "application/json; charset=utf-8");
+    if (!g.ok) throw new Error("HTTP " + g.status);
+    if (limpiar) limpiar();        /* los adjuntos ya están en la cola */
+  } catch (e) {
+    decir(idEstado, "No se ha podido encolar: " + e.message, "estado-mal");
+    return;
+  }
+  var reloj = setInterval(async function () {
+    n++;
+    try {
+      var r = await fetch("/g/resultado.json", { headers: { "X-Aviso-Token": TOK },
+                                                 cache: "no-store" });
+      if (r.ok) {
+        var d = await r.json();
+        var m = d.resultados && d.resultados[paquete.id];
+        if (m) { clearInterval(reloj); pintarEnvio(m, idEstado, idDetalle, colectivo); return; }
+      }
+    } catch (e) { /* seguimos esperando */ }
+    if (n >= 40) {
+      clearInterval(reloj);
+      decir(idEstado, "Todavía no hay respuesta del servidor. Recarga la página dentro de un minuto.", "estado-mal");
+    }
+  }, 3000);
+}
+
+function paqueteNuevo(dest, asunto, cuerpo, adjuntos) {
+  var p = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+           asunto: asunto, cuerpo: cuerpo, destinatarios: dest,
+           cuando: new Date().toLocaleString("es-ES") };
+  if (adjuntos && adjuntos.length) p.adjuntos = adjuntos;
+  return p;
+}
+
+/* ---------- adjuntos ---------- */
+var MAX_ADJ_N = 5, MAX_ADJ_BYTES = 20 * 1024 * 1024;
+
+function tamano(b) {
+  if (b < 1024) return b + " B";
+  if (b < 1024 * 1024) return (b / 1024).toFixed(0) + " KB";
+  return (b / (1024 * 1024)).toFixed(1) + " MB";
+}
+
+/* Lee el input de archivos y deja la lista pintada. Devuelve un objeto
+   con `.lista()` (para el paquete) y `.vaciar()`. */
+function gestorAdjuntos(idInput, idLista) {
+  var input = document.getElementById(idInput);
+  var cont = document.getElementById(idLista);
+  var elegidos = [];          /* {nombre, tipo, datos(base64), tam} */
+  var gen = 0;                /* nº de veces que se ha vaciado la lista */
+  if (!input) return { lista: function () { return []; }, vaciar: function () {} };
+
+  function pintar() {
+    cont.innerHTML = "";
+    elegidos.forEach(function (a, i) {
+      var li = document.createElement("li");
+      var n = document.createElement("span");
+      n.className = "a-nombre"; n.textContent = a.nombre;
+      var t = document.createElement("span");
+      t.className = "a-tam"; t.textContent = tamano(a.tam);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "a-quitar"; b.textContent = "quitar";
+      b.setAttribute("aria-label", "Quitar " + a.nombre);
+      b.addEventListener("click", function () { elegidos.splice(i, 1); pintar(); });
+      li.appendChild(n); li.appendChild(t); li.appendChild(b);
+      cont.appendChild(li);
+    });
+  }
+
+  function leer(f) {
+    return new Promise(function (ok, mal) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var d = String(fr.result || "");
+        var i = d.indexOf("base64,");
+        ok({ nombre: f.name, tipo: f.type || "application/octet-stream",
+             datos: i >= 0 ? d.slice(i + 7) : "", tam: f.size });
+      };
+      fr.onerror = function () { mal(new Error("no se pudo leer " + f.name)); };
+      fr.readAsDataURL(f);
+    });
+  }
+
+  input.addEventListener("change", async function () {
+    var aviso = document.getElementById(input.id + "Aviso");
+    var decir = function (t, clase) {
+      if (aviso) { aviso.textContent = t; aviso.className = clase || "ayuda"; }
+    };
+    decir("");
+    var miGen = gen;               /* si se vacía la lista mientras leemos,
+                                      lo que se acabe de leer no se guarda */
+    var nuevos = Array.prototype.slice.call(input.files);
+    input.value = "";
+    for (var i = 0; i < nuevos.length; i++) {
+      var f = nuevos[i];
+      if (elegidos.length >= MAX_ADJ_N) {
+        decir("Sólo se pueden adjuntar " + MAX_ADJ_N + " archivos: se ha dejado fuera «" +
+              f.name + "».", "estado-mal");
+        continue;
+      }
+      if (elegidos.some(function (a) { return a.nombre === f.name && a.tam === f.size; })) {
+        continue;                     /* el mismo archivo dos veces: no */
+      }
+      var total = elegidos.reduce(function (s, a) { return s + a.tam; }, 0);
+      if (total + f.size > MAX_ADJ_BYTES) {
+        decir("No caben más archivos: el límite son " + tamano(MAX_ADJ_BYTES) +
+              " en total («" + f.name + "» pesa " + tamano(f.size) + ").", "estado-mal");
+        continue;
+      }
+      try {
+        var leido = await leer(f);
+        if (miGen !== gen) return;        /* se ha vaciado: fuera */
+        if (elegidos.some(function (a) {
+              return a.nombre === leido.nombre && a.tam === leido.tam;
+            })) continue;                 /* el mismo archivo dos veces: no */
+        elegidos.push(leido);
+      } catch (e) {
+        decir("No se ha podido leer «" + f.name + "».", "estado-mal");
+      }
+    }
+    if (miGen === gen) pintar();
+  });
+
+  return {
+    lista: function () { return elegidos; },
+    vaciar: function () { gen++; elegidos = []; pintar(); }
+  };
+}
+
+var adjAlumnos = gestorAdjuntos("adj", "listaAdj");
+var adjFamilias = gestorAdjuntos("adjF", "listaAdjF");
+
+document.getElementById("fCorreo").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var dest = elegidos();
+  var asunto = document.getElementById("asunto").value.trim();
+  var cuerpo = document.getElementById("texto").value.trim();
+  if (!dest.length) { decir("eCorreo", "No has marcado a ningún alumno.", "estado-mal"); return; }
+  if (!asunto || !cuerpo) { decir("eCorreo", "Falta el asunto o el texto del correo.", "estado-mal"); return; }
+  await mandarCola(paqueteNuevo(dest, asunto, cuerpo, adjAlumnos.lista()),
+                   "eCorreo", "detalle", ["alumno", "alumnos"],
+                   function () { adjAlumnos.vaciar(); });
+});
+
+/* ---------- 2 · correo a las familias ---------- */
+function elegidosFamilias() {
+  var out = [];
+  document.querySelectorAll('input[type=checkbox][data-f-correo]:checked').forEach(function (x) {
+    out.push({ nombre: x.getAttribute("data-f-nombre"),
+               curso: "", correo: x.getAttribute("data-f-correo") });
+  });
+  return out;
+}
+function marcarFamilias(todo) {
+  document.querySelectorAll('input[type=checkbox][data-f-correo]').forEach(function (x) {
+    if (x.checked !== todo) {
+      x.checked = todo;
+      x.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  });
+}
+document.getElementById("fFamilias").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var dest = elegidosFamilias();
+  var asunto = document.getElementById("asuntoF").value.trim();
+  var cuerpo = document.getElementById("textoF").value.trim();
+  if (!dest.length) { decir("eFamilias", "No has marcado a ninguna familia.", "estado-mal"); return; }
+  if (!asunto || !cuerpo) { decir("eFamilias", "Falta el asunto o el texto del correo.", "estado-mal"); return; }
+  await mandarCola(paqueteNuevo(dest, asunto, cuerpo, adjFamilias.lista()),
+                   "eFamilias", "detalleFamilias", ["familia", "familias"],
+                   function () { adjFamilias.vaciar(); });
+});
+
+/* ---------- 3 · listado de familias ---------- */
+document.getElementById("fFamiliasCsv").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  try {
+    var g = await put("/g/familias.csv", document.getElementById("csvFamilias").value,
+                      "text/plain; charset=utf-8");
+    if (!g.ok) throw new Error("HTTP " + g.status);
+    decir("eFamiliasCsv", "Listado guardado ✓", "estado-ok");
+  } catch (e) {
+    decir("eFamiliasCsv", "No se ha podido guardar: " + e.message, "estado-mal");
+  }
+});
+
+function pintarEnvio(m, idEstado, idDetalle, colectivo) {
+  idEstado = idEstado || "eCorreo";
+  idDetalle = idDetalle || "detalle";
+  colectivo = colectivo || ["alumno", "alumnos"];
+  var e = document.getElementById(idEstado);
+  if (m.error) {
+    e.className = "estado-mal";
+    e.textContent = "No se ha podido enviar: " + m.error;
+    return;
+  }
+  if (m.enviados === m.total) {
+    e.className = "estado-ok";
+    e.textContent = "Enviado ✓ a " + m.enviados + " " +
+                    colectivo[m.enviados === 1 ? 0 : 1] + ".";
+  } else {
+    e.className = "estado-par";
+    e.textContent = "Enviado a " + m.enviados + " de " + m.total + ".";
+  }
+  var ul = document.getElementById(idDetalle);
+  ul.innerHTML = "";
+  (m.con_error || []).forEach(function (f) {
+    var li = document.createElement("li");
+    li.textContent = f.correo + " — " + (f.error || "error");
+    ul.appendChild(li);
+  });
+}
+
+/* ---------- 3 · listado de alumnos ---------- */
+document.getElementById("fCsv").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  try {
+    var g = await put("/g/alumnos.csv", document.getElementById("csv").value,
+                      "text/plain; charset=utf-8");
+    if (!g.ok) throw new Error("HTTP " + g.status);
+    decir("eCsv", "Listado guardado ✓", "estado-ok");
+  } catch (e) {
+    decir("eCsv", "No se ha podido guardar: " + e.message, "estado-mal");
+  }
+});
+
+/* ---------- 4 · configuración del correo ---------- */
+document.getElementById("fSmtp").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var cfg = {
+    host: document.getElementById("sHost").value.trim(),
+    puerto: parseInt(document.getElementById("sPuerto").value, 10) || 465,
+    usuario: document.getElementById("sUsuario").value.trim(),
+    remitente_nombre: document.getElementById("sNombre").value.trim(),
+    remitente_correo: document.getElementById("sCorreo").value.trim()
+  };
+  try {
+    var g = await put("/g/smtp.json", JSON.stringify(cfg),
+                      "application/json; charset=utf-8");
+    if (!g.ok) throw new Error("HTTP " + g.status);
+    var clave = document.getElementById("sClave").value;
+    if (clave) {
+      var g2 = await put("/g/clave.json", JSON.stringify({ contrasena: clave }),
+                         "application/json; charset=utf-8");
+      if (!g2.ok) throw new Error("HTTP " + g2.status);
+      document.getElementById("sClave").value = "";
+    }
+    decir("eSmtp", "Configuración guardada ✓", "estado-ok");
+  } catch (e) {
+    decir("eSmtp", "No se ha podido guardar: " + e.message, "estado-mal");
+  }
+});
+
+/* ---------- pestañas ---------- */
+(function () {
+  function mostrar(p, guardar) {
+    if (!document.getElementById("p-" + p)) p = "avisos";
+    document.querySelectorAll(".pestana").forEach(function (b) {
+      var activa = b.getAttribute("data-p") === p;
+      b.classList.toggle("activa", activa);
+      if (b.hasAttribute("data-p")) b.setAttribute("aria-pressed", activa ? "true" : "false");
+    });
+    document.querySelectorAll(".panel").forEach(function (s) {
+      s.classList.toggle("activa", s.id === "p-" + p);
+    });
+    if (guardar) { try { localStorage.setItem("gestion-pestanas", p); } catch (e) {} }
+  }
+  document.querySelectorAll("button.pestana").forEach(function (b) {
+    b.addEventListener("click", function () { mostrar(b.getAttribute("data-p"), true); });
+  });
+  var p = null;
+  try { p = localStorage.getItem("gestion-pestanas"); } catch (e) {}
+  /* /gestion/?p=correo llega desde las páginas de Notas: abre esa pestaña */
+  try {
+    var q = new URLSearchParams(location.search).get("p");
+    if (q && document.getElementById("p-" + q)) p = q;
+  } catch (e) {}
+  mostrar(p || "avisos", false);
+  document.addEventListener("click", function (e) {
+    var h = e.target && e.target.closest && e.target.closest("[data-ver-pestana]");
+    if (h) mostrar(h.getAttribute("data-ver-pestana"), true);
+  });
+})();
+
+/* ---------- 5 · calendario de plazos ---------- */
+var CALENDARIO = [];
+try {
+  var _cal = JSON.parse(document.getElementById("datosCalendario").textContent);
+  if (_cal && Array.isArray(_cal.eventos)) CALENDARIO = _cal.eventos;
+} catch (e) {}
+
+function isoHoy() {
+  var d = new Date();
+  return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" +
+         ("0" + d.getDate()).slice(-2);
+}
+
+function pintarEventos() {
+  var cont = document.getElementById("listaEventos");
+  var hoy = isoHoy();
+  var prox = CALENDARIO.filter(function (e) { return e.fecha >= hoy; });
+  var pas = CALENDARIO.filter(function (e) { return e.fecha < hoy; }).reverse();
+  var html = "";
+  function fila(e, i, pasado) {
+    var d = Math.round((new Date(e.fecha + "T00:00:00") - new Date(hoy + "T00:00:00")) / 86400000);
+    var cuenta = pasado ? "" :
+      (d === 0 ? '<span class="chip chip-otro">hoy</span>' :
+       d === 1 ? '<span class="chip chip-otro">ma&ntilde;ana</span>' :
+                 '<span class="chip chip-otro">faltan ' + d + ' d&iacute;as</span>');
+    return '<div class="ev' + (pasado ? " pasado" : "") + '">' +
+      '<span class="fecha">' + e.fecha.slice(8) + "/" + e.fecha.slice(5, 7) + "</span>" +
+      '<span class="cuerpo"><b>' + escapa(e.titulo) + "</b>" +
+      '<span class="chip chip-' + e.tipo + '">' + TIPO[e.tipo] + "</span>" + cuenta +
+      (e.detalle ? '<br><span class="detalle">' + escapa(e.detalle) + "</span>" : "") +
+      "</span>" +
+      '<button type="button" class="btn-peligro" data-borrar-ev="' + i +
+      '" aria-label="Borrar evento: ' + escapa(e.titulo) + '">borrar</button>' +
+      "</div>";
+  }
+  CALENDARIO.forEach(function (e, i) {
+    if (e.fecha >= hoy) html += fila(e, i, false);
+  });
+  if (!prox.length) html += '<p class="ayuda">Todav&iacute;a no hay nada pr&oacute;ximo.</p>';
+  if (pas.length) {
+    html += '<h3 style="margin:18px 0 6px;color:#5b6770">Ya pasaron</h3>';
+    pas.forEach(function (e) { html += fila(e, CALENDARIO.indexOf(e), true); });
+  }
+  cont.innerHTML = html;
+}
+function escapa(t) {
+  var d = document.createElement("div");
+  d.textContent = t || "";
+  return d.innerHTML;
+}
+var TIPO = { entrega: "Entrega", examen: "Examen", clase: "Clase", otro: "Importante" };
+
+document.getElementById("fEvento").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var fecha = document.getElementById("evFecha").value;
+  var titulo = document.getElementById("evTitulo").value.trim();
+  if (!fecha || !titulo) { decir("eEvento", "Falta la fecha o el título.", "estado-mal"); return; }
+  CALENDARIO.push({ fecha: fecha, tipo: document.getElementById("evTipo").value,
+                    titulo: titulo, detalle: document.getElementById("evDetalle").value.trim() });
+  CALENDARIO.sort(function (a, b) { return a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0; });
+  decir("eEvento", "Guardando…", "estado-par");
+  try {
+    var g = await put("/g/calendario.json", JSON.stringify({ eventos: CALENDARIO }),
+                      "application/json; charset=utf-8");
+    if (!g.ok) throw new Error("HTTP " + g.status);
+    decir("eEvento", "Guardado ✓ En unos segundos aparece en /calendario/.", "estado-ok");
+    document.getElementById("evTitulo").value = "";
+    document.getElementById("evDetalle").value = "";
+    pintarEventos();
+  } catch (e) {
+    decir("eEvento", "No se ha podido guardar: " + e.message, "estado-mal");
+  }
+});
+
+document.getElementById("listaEventos").addEventListener("click", async function (ev) {
+  var b = ev.target.closest("[data-borrar-ev]");
+  if (!b) return;
+  var i = parseInt(b.getAttribute("data-borrar-ev"), 10);
+  if (!confirm("¿Borrar este evento del calendario?")) return;
+  CALENDARIO.splice(i, 1);
+  try {
+    var g = await put("/g/calendario.json", JSON.stringify({ eventos: CALENDARIO }),
+                      "application/json; charset=utf-8");
+    if (!g.ok) throw new Error("HTTP " + g.status);
+    pintarEventos();
+  } catch (e) { alert("No se ha podido borrar: " + e.message); }
+});
+
+/* ---------- 6 · diario de clase ---------- */
+var DIARIO = [];
+/* Sello de escritura (fecha + hora del reloj) para exportar en formato jrnl:
+   si la entrada no lo trae, se monta con su hora de clase o a las 00:00 */
+function conSello(lista) {
+  return (lista || []).map(function (e) {
+    if (!e.ts) {
+      var m = /^(\d{1,2}):(\d{2})$/.exec(e.hora || "");
+      e.ts = e.fecha + " " +
+             (m ? ("0" + m[1]).slice(-2) + ":" + m[2] : "00:00");
+    }
+    return e;
+  });
+}
+try {
+  var _dia = JSON.parse(document.getElementById("datosDiario").textContent);
+  if (_dia && Array.isArray(_dia.entradas)) DIARIO = conSello(_dia.entradas);
+} catch (e) {}
+
+/* Marcas de las hojas oficiales del centro: [tipo, desde, hasta, detalle, cursos] */
+var MARCAS = [["festivo", "2026-09-09", "2026-09-09", "Inicio de curso", "todos los cursos"], ["festivo", "2026-10-12", "2026-10-12", "Festa Nacional", "todos los cursos"], ["festivo", "2026-11-01", "2026-11-01", "Todos os Santos", "todos los cursos"], ["festivo", "2026-12-06", "2026-12-06", "Día da Constitución", "todos los cursos"], ["festivo", "2026-12-07", "2026-12-07", "Día do Ensino", "todos los cursos"], ["festivo", "2026-12-08", "2026-12-08", "Inmaculada Concepción", "todos los cursos"], ["festivo", "2026-12-22", "2027-01-07", "Nadal", "todos los cursos"], ["festivo", "2027-02-08", "2027-02-10", "Entroido", "todos los cursos"], ["festivo", "2027-03-19", "2027-03-19", "San Xosé", "todos los cursos"], ["festivo", "2027-03-22", "2027-03-29", "Semana Santa", "todos los cursos"], ["festivo", "2027-04-05", "2027-04-05", "Festividade local de Redondela", "todos los cursos"], ["festivo", "2027-05-01", "2027-05-01", "Festa do Traballo", "todos los cursos"], ["festivo", "2027-05-17", "2027-05-17", "Día das Letras Galegas", "todos los cursos"], ["festivo", "2027-05-27", "2027-05-27", "Corpus (festividade local de Redondela)", "todos los cursos"], ["evaluacion", "2026-11-09", "2026-11-13", "1ª Evaluación", "2º GB, 2º GM"], ["evaluacion", "2026-12-09", "2026-12-11", "1ª Evaluación", "1º GB, 1º GM"], ["evaluacion", "2026-12-14", "2026-12-15", "1ª Evaluación", "1º GB, 1º GM"], ["evaluacion", "2027-02-11", "2027-02-12", "2ª Evaluación intermedia", "2º GM"], ["evaluacion", "2027-02-15", "2027-02-17", "2ª Evaluación intermedia", "2º GM"], ["evaluacion", "2027-02-19", "2027-02-19", "2ª Evaluación", "2º GM"], ["evaluacion", "2027-02-22", "2027-02-24", "2ª Evaluación", "2º GM"], ["evaluacion", "2027-03-01", "2027-03-05", "2ª Evaluación intermedia", "2º GB"], ["evaluacion", "2027-03-10", "2027-03-12", "2ª Evaluación", "1º GB, 1º GM"], ["evaluacion", "2027-03-11", "2027-03-12", "2ª Evaluación", "2º GB"], ["evaluacion", "2027-03-15", "2027-03-16", "2ª Evaluación", "1º GB, 1º GM, 2º GB"], ["evaluacion", "2027-05-25", "2027-05-26", "3ª Evaluación", "1º GB"], ["evaluacion", "2027-05-28", "2027-05-28", "3ª Evaluación", "1º GB"], ["evaluacion", "2027-05-31", "2027-06-01", "3ª Evaluación", "1º GB"], ["evaluacion", "2027-06-02", "2027-06-04", "3ª Evaluación", "1º GM"], ["evaluacion", "2027-06-04", "2027-06-04", "Final ordinaria", "1º GB"], ["evaluacion", "2027-06-07", "2027-06-08", "3ª Evaluación", "1º GM"], ["evaluacion", "2027-06-07", "2027-06-10", "Final ordinaria", "1º GB"], ["evaluacion", "2027-06-11", "2027-06-11", "Final", "2º GB, 2º GM"], ["evaluacion", "2027-06-14", "2027-06-14", "Final", "2º GB, 2º GM"], ["evaluacion", "2027-06-14", "2027-06-16", "Final extraordinaria", "1º GB"], ["evaluacion", "2027-06-14", "2027-06-17", "Final", "1º GM"], ["junta", "2026-11-18", "2026-11-18", "Junta de evaluación", "2º GB, 2º GM"], ["junta", "2026-12-16", "2026-12-16", "Junta de evaluación", "1º GB, 1º GM"], ["junta", "2027-02-17", "2027-02-17", "Junta de evaluación", "2º GM"], ["junta", "2027-02-24", "2027-02-24", "Junta de evaluación", "2º GM"], ["junta", "2027-03-09", "2027-03-09", "Junta de evaluación", "2º GB"], ["junta", "2027-03-17", "2027-03-17", "Junta de evaluación", "1º GB, 1º GM, 2º GB"], ["junta", "2027-06-02", "2027-06-02", "Junta de evaluación", "1º GB"], ["junta", "2027-06-09", "2027-06-09", "Junta de evaluación", "1º GM"], ["junta", "2027-06-10", "2027-06-10", "Junta de evaluación", "1º GB"], ["junta", "2027-06-15", "2027-06-15", "Junta de evaluación", "2º GB, 2º GM"], ["junta", "2027-06-22", "2027-06-22", "Junta de evaluación", "1º GB, 1º GM"], ["notas", "2026-11-19", "2026-11-19", "Notas", "2º GB, 2º GM"], ["notas", "2026-12-21", "2026-12-21", "Notas", "1º GB, 1º GM"], ["notas", "2027-02-18", "2027-02-18", "Notas", "2º GM"], ["notas", "2027-02-25", "2027-02-25", "Notas", "2º GM"], ["notas", "2027-03-10", "2027-03-10", "Notas", "2º GB"], ["notas", "2027-03-18", "2027-03-18", "Notas", "1º GB, 1º GM, 2º GB"], ["notas", "2027-06-03", "2027-06-03", "Notas", "1º GB"], ["notas", "2027-06-09", "2027-06-09", "Notas", "1º GM"], ["notas", "2027-06-11", "2027-06-11", "Notas", "1º GB"], ["notas", "2027-06-16", "2027-06-16", "Notas", "2º GB, 2º GM"], ["notas", "2027-06-23", "2027-06-23", "Notas", "1º GB, 1º GM"], ["pendientes", "2027-01-25", "2027-01-29", "Pendientes de 1º CM", "2º GB, 2º GM"], ["fct", "2027-03-02", "2027-06-04", "FCT", "2º GM"], ["fct", "2027-03-22", "2027-06-07", "FCT", "2º GB"], ["festas", "2027-06-17", "2027-06-21", "Festas escolares", "todos los cursos"], ["graduacion", "2027-06-10", "2027-06-10", "Acto de Graduación e orlas", "2º GB, 2º GM"], ["proyecto", "2027-03-17", "2027-03-17", "Límite para presentar el Proxecto Intermodal", "2º GB"], ["proyecto", "2027-06-07", "2027-06-11", "Clase obligatoria (Proxecto Intermodal / módulos pendentes)", "2º GB"], ["proyecto", "2027-06-07", "2027-06-15", "Clase obligatoria (Proxecto Intermodal)", "2º GM"]];
+/* Horario: clave "0" = lunes … "4" = viernes; clase = [mañana/tarde, nº, materia] */
+var HORARIO = {"0": [["mañana", 1, "Informática 1º GMAC"], ["mañana", 2, "SAC 2º GMAC"], ["mañana", 3, "Almacenaje 1º GB SSCC"], ["mañana", 4, "Economía 1º Bachillerato"], ["mañana", 5, "Almacenaje 1º GB SSCC"], ["mañana", 6, "Dixitalización 2º GMAC"], ["tarde", 2, "Almacenaje 1º GB SSCC"]], "1": [["mañana", 1, "SAC 2º GMAC"], ["mañana", 2, "Comercio electrónico 2º GMAC"], ["mañana", 3, "Electricidad 2º GB MV"], ["mañana", 4, "Comercio electrónico 2º GMAC"], ["mañana", 5, "Almacenaje 1º GB SSCC"]], "2": [["mañana", 1, "Atención al Cliente 2º GB SSCC"], ["mañana", 3, "Comercio electrónico 2º GMAC"], ["mañana", 4, "Dixitalización 2º GM Electrom"], ["mañana", 5, "Fluidos 1º GM Electrom"]], "3": [["mañana", 1, "Atención al Cliente 2º GB SSCC"], ["mañana", 3, "Atención al Cliente 2º GB SSCC"], ["mañana", 4, "SAC 2º GMAC"], ["mañana", 6, "Almacenaje 1º GB SSCC"], ["tarde", 1, "Informática 1º GMAC"], ["tarde", 2, "Informática 1º GMAC"]], "4": [["mañana", 2, "Economía 1º Bachillerato"], ["mañana", 3, "Informática 1º GMAC"], ["mañana", 4, "SAC 2º GMAC"], ["mañana", 5, "Economía 1º Bachillerato"]]};
+var ORDEN_MARCAS = ["festivo", "graduacion", "evaluacion", "junta", "notas",
+                    "pendientes", "festas", "proyecto", "fct"];
+var NOMBRE_MARCA = {
+  festivo: "Festivo", graduacion: "Graduación",
+  evaluacion: "Evaluación", junta: "Junta de evaluación",
+  notas: "Notas", pendientes: "Pendientes", festas: "Festas escolares",
+  proyecto: "Proyecto / clase obligatoria", fct: "FCT"
+};
+var MAPA = {};
+(function () {
+  function sumar(iso, n) {
+    var d = new Date(iso + "T00:00:00");
+    d.setDate(d.getDate() + n);
+    return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate());
+  }
+  MARCAS.forEach(function (m) {
+    var actual = m[1], i = 0;
+    while (actual <= m[2] && i < 400) {
+      (MAPA[actual] = MAPA[actual] || []).push(
+        { tipo: m[0], texto: m[3], cursos: m[4] });
+      actual = sumar(actual, 1);
+      i++;
+    }
+  });
+})();
+var miniAnio, miniMes, filtroDia = null;
+
+function pintarDiario() {
+  var cont = document.getElementById("listaDiario");
+  var lista = DIARIO.filter(function (e) { return !filtroDia || e.fecha === filtroDia; });
+  var html = "";
+  var diaActual = null;
+  lista.forEach(function (e, i) {
+    if (e.fecha !== diaActual) {
+      diaActual = e.fecha;
+      html += '<div class="diario-dia">' +
+        (e.fecha === isoHoy() ? "Hoy &middot; " : "") + escapa(fechaBonita(e.fecha)) + "</div>";
+    }
+    html += '<div class="entrada"><div class="cab"><span class="hora">' +
+      (e.hora ? escapa(e.hora) : "") + "</span><span>" +
+      (e.etiquetas || []).map(function (t) { return '<span class="etiqueta">#' + escapa(t) + "</span>"; }).join("") +
+      '<button type="button" class="btn-peligro" data-borrar-ent="' + i +
+      '" aria-label="Borrar entrada del ' + escapa(fechaBonita(e.fecha)) + '">borrar</button>' +
+      '</span></div><div class="texto">' + escapa(e.texto) + "</div></div>";
+  });
+  if (!lista.length) {
+    if (filtroDia === isoHoy()) {
+      html = '<p class="ayuda">Hoy a&uacute;n no hay entradas: escribe la primera arriba. ' +
+             '<a href="#" data-quitar-filtro>Ver todas las entradas</a></p>';
+    } else if (filtroDia) {
+      html = '<p class="ayuda">Ese d&iacute;a no hay entradas. ' +
+             '<a href="#" data-quitar-filtro>Ver todas las entradas</a></p>';
+    } else {
+      html = '<p class="ayuda">Todav&iacute;a no has escrito nada en el diario.</p>';
+    }
+  } else if (filtroDia) {
+    var que = filtroDia === isoHoy()
+      ? "hoy, " + escapa(fechaBonita(filtroDia))
+      : escapa(fechaBonita(filtroDia));
+    html = '<p class="ayuda">Mostrando s&oacute;lo <b>' + que +
+           '</b>. <a href="#" data-quitar-filtro>Ver todas las entradas</a></p>' + html;
+  }
+  cont.innerHTML = html;
+  pintarMini();
+}
+
+function fechaBonita(iso) {
+  var d = new Date(iso + "T00:00:00");
+  if (isNaN(d)) return iso;
+  var dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+               "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  return dias[d.getDay()] + ", " + d.getDate() + " de " + meses[d.getMonth()] + " de " + d.getFullYear();
+}
+
+function leyendaMini() {
+  var items = ORDEN_MARCAS.map(function (t) {
+    return '<span><i class="li-' + t + '"></i>' + NOMBRE_MARCA[t] + "</span>";
+  });
+  items.push('<span><i class="li-ent"></i>d&iacute;a con entradas</span>');
+  items.push('<span><i class="li-hoy"></i>hoy</span>');
+  return '<div class="leyenda-mini">' + items.join("") + "</div>";
+}
+
+function pintarMini() {
+  var cont = document.getElementById("miniCal");
+  var marcados = {};
+  DIARIO.forEach(function (e) { marcados[e.fecha] = (marcados[e.fecha] || 0) + 1; });
+  var hoy = isoHoy();
+  var primero = new Date(miniAnio, miniMes, 1);
+  var dias = new Date(miniAnio, miniMes + 1, 0).getDate();
+  var hueco = (primero.getDay() + 6) % 7;          // lunes = 0
+  var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+               "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  var html = '<div class="mes"><button type="button" data-mini="-1" aria-label="Mes anterior">&#9664;</button>' +
+    "<b>" + meses[miniMes] + " " + miniAnio + "</b>" +
+    '<button type="button" data-mini="1" aria-label="Mes siguiente">&#9654;</button></div>' +
+    '<table><caption class="sr-only">Calendario de ' + meses[miniMes] + " " + miniAnio + '</caption>' +
+    '<tr><th scope="col" aria-label="lunes">lu</th><th scope="col" aria-label="martes">ma</th>' +
+    '<th scope="col" aria-label="miércoles">mi</th><th scope="col" aria-label="jueves">ju</th>' +
+    '<th scope="col" aria-label="viernes">vi</th><th scope="col" aria-label="sábado">s&aacute;</th>' +
+    '<th scope="col" aria-label="domingo">do</th></tr><tr>';
+  for (var i = 0; i < hueco; i++) html += '<td class="vacio"></td>';
+  for (var d = 1; d <= dias; d++) {
+    var iso = miniAnio + "-" + ("0" + (miniMes + 1)).slice(-2) + "-" + ("0" + d).slice(-2);
+    var marcas = MAPA[iso] || [];
+    var tipo = null;
+    ORDEN_MARCAS.forEach(function (t) {
+      if (!tipo && marcas.some(function (x) { return x.tipo === t; })) tipo = t;
+    });
+    var cls = ["dia"];
+    if (tipo) cls.push("m-" + tipo);
+    if (marcados[iso]) cls.push("ent");
+    if (iso === hoy) cls.push("hoy");
+    if (iso === filtroDia) cls.push("sel");
+    var tit = marcas.map(function (x) { return x.texto + " (" + x.cursos + ")"; });
+    if (marcados[iso]) {
+      tit.push(marcados[iso] + (marcados[iso] === 1
+        ? " entrada en el diario" : " entradas en el diario"));
+    }
+    if (iso === hoy) tit.push("hoy");
+    var etiqueta = fechaBonita(iso) + (tit.length ? ". " + tit.join(". ") : "");
+    html += '<td><button type="button" class="' + cls.join(" ") + '" data-dia="' + iso + '"' +
+      ' aria-pressed="' + (iso === filtroDia ? "true" : "false") + '"' +
+      (iso === hoy ? ' aria-current="date"' : "") +
+      ' aria-label="' + escapa(etiqueta) + '"' +
+      (tit.length ? ' title="' + escapa(tit.join(" · ")) + '"' : "") +
+      ">" + d + "</button></td>";
+    if ((hueco + d) % 7 === 0 && d !== dias) html += "</tr><tr>";
+  }
+  html += "</tr></table>" + leyendaMini();
+  cont.innerHTML = html;
+}
+
+/* al pulsar un día del calendario se llevan a la vista las entradas de ese
+   día (el calendario está arriba y la lista debajo, así que hay que bajar);
+   si el día no cabe entero, se ve desde su principio */
+function verLista() {
+  var c = document.getElementById("listaDiario");
+  if (!c) return;
+  var y = c.getBoundingClientRect().top + window.pageYOffset - 76;
+  window.scrollTo({ top: Math.max(y, 0), behavior: "smooth" });
+}
+
+document.getElementById("miniCal").addEventListener("click", function (e) {
+  var m = e.target.closest("[data-mini]");
+  if (m) {
+    var paso = m.getAttribute("data-mini");
+    miniMes += parseInt(paso, 10);
+    if (miniMes < 0) { miniMes = 11; miniAnio--; }
+    if (miniMes > 11) { miniMes = 0; miniAnio++; }
+    pintarMini();
+    var mismo = document.querySelector('#miniCal [data-mini="' + paso + '"]');
+    if (mismo) mismo.focus();
+    return;
+  }
+  var d = e.target.closest("[data-dia]");
+  if (d) {
+    filtroDia = d.getAttribute("data-dia");
+    pintarDiario();
+    var sel = document.querySelector('#miniCal [data-dia="' + filtroDia + '"]');
+    if (sel) sel.focus();
+    verLista();
+  }
+});
+
+document.getElementById("listaDiario").addEventListener("click", async function (ev) {
+  if (ev.target.closest("[data-quitar-filtro]")) {
+    ev.preventDefault();
+    filtroDia = null;
+    pintarDiario();
+    return;
+  }
+  var b = ev.target.closest("[data-borrar-ent]");
+  if (!b) return;
+  var i = parseInt(b.getAttribute("data-borrar-ent"), 10);
+  if (!confirm("¿Borrar esta entrada del diario?")) return;
+  DIARIO.splice(i, 1);
+  try {
+    var g = await put("/g/diario.json", JSON.stringify({ entradas: DIARIO }),
+                      "application/json; charset=utf-8");
+    if (!g.ok) throw new Error("HTTP " + g.status);
+    pintarDiario();
+  } catch (e) { alert("No se ha podido borrar: " + e.message); }
+});
+
+document.getElementById("fDiario").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var fecha = document.getElementById("dFecha").value || isoHoy();
+  var texto = document.getElementById("dTexto").value.trim();
+  if (!texto) { decir("eDiario", "Escribe algo antes de guardar.", "estado-mal"); return; }
+  var hora = document.getElementById("dHora").value || "";
+  var ets = document.getElementById("dEtiquetas").value.split(/[,;]/)
+              .map(function (s) { return s.trim().replace(/^#/, ""); })
+              .filter(Boolean).slice(0, 6);
+  var reloj = new Date();
+  var ts = fecha + " " + ("0" + reloj.getHours()).slice(-2) + ":" +
+           ("0" + reloj.getMinutes()).slice(-2);
+  DIARIO.unshift({ fecha: fecha, hora: hora, texto: texto, etiquetas: ets, ts: ts });
+  DIARIO.sort(function (a, b) {
+    if (a.fecha !== b.fecha) return a.fecha < b.fecha ? 1 : -1;
+    return (a.ts || "") < (b.ts || "") ? 1 : -1;
+  });
+  decir("eDiario", "Guardando…", "estado-par");
+  try {
+    var g = await put("/g/diario.json", JSON.stringify({ entradas: DIARIO }),
+                      "application/json; charset=utf-8");
+    if (!g.ok) throw new Error("HTTP " + g.status);
+    decir("eDiario", "Entrada guardada ✓", "estado-ok");
+    document.getElementById("dTexto").value = "";
+    document.getElementById("dEtiquetas").value = "";
+    /* se queda viendo el día que acaba de escribirse (y el calendario, su mes) */
+    filtroDia = fecha;
+    var f = new Date(fecha + "T00:00:00");
+    if (!isNaN(f)) { miniAnio = f.getFullYear(); miniMes = f.getMonth(); }
+    pintarDiario();
+  } catch (e) {
+    decir("eDiario", "No se ha podido guardar: " + e.message, "estado-mal");
+  }
+});
+
+/* la hora es el periodo de clase de ese día: sólo se ofrecen las horas en
+   las que hay clase (según el horario individual) y se avisa si es festivo
+   o fin de semana */
+function pintarHora() {
+  var sel = document.getElementById("dHora");
+  if (!sel) return;
+  var fecha = document.getElementById("dFecha").value;
+  var previa = sel.value;
+  var opciones = [];
+  var d = fecha ? new Date(fecha + "T00:00:00") : null;
+  if (!fecha || !d || isNaN(d)) {
+    opciones.push(["", "Elige una fecha"]);
+  } else {
+    var dow = d.getDay();
+    var fest = (MAPA[fecha] || []).filter(function (m) { return m.tipo === "festivo"; });
+    if (fest.length) {
+      opciones.push(["", "Sin clase: " + fest[0].texto]);
+    } else if (dow === 0 || dow === 6) {
+      opciones.push(["", dow === 6 ? "Sábado: sin clase" : "Domingo: sin clase"]);
+    } else {
+      var clases = HORARIO[String(dow - 1)] || [];
+      if (!clases.length) opciones.push(["", "Ese día no tienes clase"]);
+      clases.forEach(function (c) {
+        var et = c[1] + "ª hora (" + c[0] + ") — " + c[2];
+        opciones.push([et, et]);
+      });
+    }
+  }
+  sel.innerHTML = opciones.map(function (o) {
+    return '<option value="' + escapa(o[0]) + '">' + escapa(o[1]) + "</option>";
+  }).join("");
+  if (previa && opciones.some(function (o) { return o[0] === previa; })) sel.value = previa;
+}
+
+document.getElementById("dFecha").addEventListener("change", pintarHora);
+if (!document.getElementById("dFecha").value) {
+  document.getElementById("dFecha").value = isoHoy();
+}
+pintarHora();
+
+/* ---- descarga del diario en formato jrnl ----
+   Es el mismo formato en el que guarda jrnl su journal.txt:
+       [2026-12-11 03:20 PM] Título de la entrada @etiqueta
+       cuerpo de la entrada
+   Se lee igual que un diario de jrnl y se puede importar con
+   `jrnl --import --file diario-clase-XXXX.txt`. */
+function relojJrnl(ts) {
+  var m = /^(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})$/.exec(ts || "");
+  if (!m) return null;
+  var h = parseInt(m[2], 10);
+  var h12 = h % 12;
+  if (h12 === 0) h12 = 12;
+  return m[1] + " " + ("0" + h12).slice(-2) + ":" + m[3] + ":00" +
+         (h < 12 ? " AM" : " PM");
+}
+
+/* sello de la entrada para el fichero jrnl: el de escritura (ts); si no lo
+   trae (entradas antiguas), la hora del reloj; y si no, 9:00 de su fecha */
+function selloJrnl(e) {
+  var s = relojJrnl(e.ts);
+  if (s) return s;
+  var m = /^(\d{1,2}):(\d{2})$/.exec(e.hora || "");
+  if (m) return relojJrnl(e.fecha + " " + ("0" + m[1]).slice(-2) + ":" + m[2]);
+  return e.fecha + " 09:00:00 AM";
+}
+
+function textoJrnl() {
+  var lista = DIARIO.slice().sort(function (a, b) {
+    var x = a.ts || a.fecha, y = b.ts || b.fecha;
+    return x < y ? -1 : x > y ? 1 : 0;
+  });
+  return lista.map(function (e) {
+    var lineas = String(e.texto || "").replace(/\r/g, "").split("\n");
+    while (lineas.length && !lineas[0].trim()) lineas.shift();
+    while (lineas.length && !lineas[lineas.length - 1].trim()) lineas.pop();
+    var cab = "[" + selloJrnl(e) + "] " + (lineas.shift() || "");
+    var tags = (e.etiquetas || []).map(function (t) {
+      return "@" + String(t).trim().replace(/^#+/, "");
+    }).filter(Boolean).join(" ");
+    if (tags) cab += " " + tags;
+    return [cab].concat(lineas).join("\n");
+  }).join("\n\n");
+}
+
+document.getElementById("bDescargarDiario").addEventListener("click", function () {
+  if (!DIARIO.length) {
+    decir("eDescarga", "Todav&iacute;a no hay entradas.", "estado-mal");
+    return;
+  }
+  try {
+    var d = new Date();
+    var nombre = "diario-clase-" + d.getFullYear() +
+                 ("0" + (d.getMonth() + 1)).slice(-2) +
+                 ("0" + d.getDate()).slice(-2) + ".txt";
+    var blob = new Blob([textoJrnl() + "\n"], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    decir("eDescarga", "Descargado ✓", "estado-ok");
+  } catch (e) {
+    decir("eDescarga", "No se ha podido descargar: " + e.message, "estado-mal");
+  }
+});
+
+/* ---------- pestaña: correo recibido ---------- */
+var BUZON = [];
+var BUZON_ERROR = "";
+try {
+  var _bz = JSON.parse(document.getElementById("datosBuzon").textContent);
+  if (_bz && Array.isArray(_bz.mensajes)) {
+    BUZON = _bz.mensajes;
+    BUZON_ERROR = _bz.error || "";
+  }
+} catch (e) {}
+
+function pintarBuzon() {
+  var cont = document.getElementById("listaBuzon");
+  if (!cont) return;
+  var html = "";
+  if (BUZON_ERROR) {
+    html += '<div class="aviso"><b>No se ha podido comprobar el buz&oacute;n:</b> ' +
+            escapa(BUZON_ERROR) + '<br>Se vuelve a intentar solo en unos minutos.</div>';
+  }
+  if (!BUZON.length) {
+    html += '<p class="ayuda">Todav&iacute;a no hay correos guardados (o todav&iacute;a ' +
+            'no se ha podido conectar con el buz&oacute;n).</p>';
+  }
+  BUZON.forEach(function (m, i) {
+    var adj = (m.adjuntos || []).length
+      ? '<p class="ayuda" style="margin:6px 0 0">Adjuntos: ' +
+        m.adjuntos.map(function (a) { return escapa(a); }).join(", ") + "</p>"
+      : "";
+    var nota = m.nota ? '<p class="ayuda" style="margin:6px 0 0">' + escapa(m.nota) + "</p>" : "";
+    html += '<details class="correo' + (m.leido ? "" : " nuevo") + '">' +
+      "<summary>" +
+        '<span class="c-de">' + escapa(m.de || m.correo || "(sin remitente)") + "</span>" +
+        '<span class="c-fh">' + escapa(m.fecha || "") + "</span>" +
+        '<span class="c-as">' + escapa(m.asunto || "(sin asunto)") + "</span>" +
+      "</summary>" +
+      '<div class="c-cab">De: ' + escapa(m.de || "") +
+        (m.correo ? " &lt;" + escapa(m.correo) + "&gt;" : "") +
+        (m.correo ? ' &middot; <a href="mailto:' + encodeURIComponent(m.correo) +
+          "?subject=" + encodeURIComponent("Re: " + (m.asunto || "")) + '">Responder</a>' : "") +
+      "</div>" +
+      '<div class="c-cuerpo">' + escapa(m.cuerpo || "(sin texto: revisa los adjuntos)") + "</div>" +
+      adj + nota +
+      "</details>";
+  });
+  cont.innerHTML = html;
+}
+pintarBuzon();
+var bBuzon = document.getElementById("bActualizarBuzon");
+if (bBuzon) bBuzon.addEventListener("click", function () { location.reload(); });
+
+/* arranque: se refrescan los datos desde el servidor para que no se pierda
+   nada si se guardan dos cosas seguidas sin recargar la página */
+function refrescar(url, aplicar) {
+  fetch(url, { headers: { "X-Aviso-Token": TOK }, cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (d) aplicar(d); })
+    .catch(function () {});
+}
+(function () {
+  var hoy = new Date();
+  miniAnio = hoy.getFullYear();
+  miniMes = hoy.getMonth();
+  if (document.getElementById("fEvento")) {
+    pintarEventos();
+    refrescar("/g/calendario.json", function (d) {
+      if (Array.isArray(d.eventos)) { CALENDARIO = d.eventos; pintarEventos(); }
+    });
+  }
+  if (document.getElementById("fDiario")) {
+    filtroDia = isoHoy();               /* por defecto sólo se ve el día de hoy */
+    pintarDiario();
+    refrescar("/g/diario.json", function (d) {
+      if (Array.isArray(d.entradas)) { DIARIO = conSello(d.entradas); pintarDiario(); }
+    });
+  }
+})();
+
+(function () {
+  var c = document.getElementById("cuenta");
+  var cf = document.getElementById("cuentaFamilias");
+  function actualizar() {
+    if (c) {
+      var n = document.querySelectorAll('input[type=checkbox][data-correo]:checked').length;
+      c.textContent = " · " + n + " marcado" + (n === 1 ? "" : "s");
+    }
+    if (cf) {
+      var todos = document.querySelectorAll('input[type=checkbox][data-f-correo]').length;
+      var m = document.querySelectorAll('input[type=checkbox][data-f-correo]:checked').length;
+      cf.textContent = m + " de " + todos + " familia" + (todos === 1 ? "" : "s") +
+                       " marcada" + (m === 1 ? "" : "s");
+    }
+  }
+  document.addEventListener("change", function (e) {
+    if (!e.target || !e.target.matches) return;
+    if (e.target.matches('input[type=checkbox][data-correo],' +
+                         'input[type=checkbox][data-f-correo]')) actualizar();
+  });
+  actualizar();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas de los alumnos &mdash; Servidor de clase</title>
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="/js/navegacion.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="menu" aria-label="Men&uacute; principal">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Men&uacute; <span aria-hidden="true">&#9662;</span></button>
+  <ul id="menu-principal">
+    <li><a href="/">Inicio</a></li>
+    <li class="desplegable">
+      <a href="/polos-creativos/">Polos creativos</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-polos" aria-label="Mostrar u ocultar submen&uacute; de Polos creativos"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-polos">
+        <li><a href="/polos-creativos/">La actividad</a></li>
+        <li><a href="/poloscreativos/">Trabajos de los alumnos</a></li>
+      </ul>
+    </li>
+    <li class="desplegable">
+      <a href="/comercio-electronico/">Comercio electr&oacute;nico</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-comercio" aria-label="Mostrar u ocultar submen&uacute; de Comercio electr&oacute;nico"><span aria-hidden="true">&#9662;</span></button>
+      <ul class="submenu" id="submenu-comercio">
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/entregas.html">Entregas</a></li>
+      </ul>
+    </li>
+    <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+    <li><a href="/calendario/">Calendario</a></li>
+    <li><a href="/avisos/">Avisos</a></li>
+    <li><a href="/listado/">Listado</a></li>
+    <li><a href="/historial.html">Historial</a></li>
+  </ul>
+</nav>
+
+<header class="cabecera">
+  <h1>Notas de los alumnos</h1>
+  <p>Listas por clase &mdash; Curso 2026&ndash;2027</p>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<p class="migas"><a href="/">Inicio</a> &rsaquo; <a href="/gestion/">Gesti&oacute;n</a>
+&rsaquo; Notas</p>
+
+<div class="pestanas" role="group" aria-label="Secciones">
+  <a class="pestana" href="/gestion/?p=avisos">Avisos</a>
+  <a class="pestana" href="/gestion/?p=correo">Correo a los alumnos</a>
+  <a class="pestana" href="/gestion/?p=familias">Correo a las familias</a>
+  <a class="pestana" href="/gestion/?p=buzon">Correo recibido</a>
+  <a class="pestana" href="/gestion/?p=calendario">Calendario</a>
+  <a class="pestana" href="/gestion/?p=diario">Diario de clase</a>
+  <a class="pestana activa" href="/gestion/notas/" aria-current="page">Notas</a>
+</div>
+
+<div class="aviso">
+  <b>Zona privada.</b> Las notas no se publican en ning&uacute;n sitio: s&oacute;lo se
+  guardan en este servidor y se ven con usuario y contrase&ntilde;a. &Uacute;ltima
+  generaci&oacute;n: <b>27/12/2026 17:29:22</b>.
+</div>
+
+<h2>Clases</h2>
+
+<div class="clases">
+  <a class="clase" href="clase-de-ejemplo.html">
+    <b>Clase de ejemplo</b>
+    <span>0 alumnos &middot; 3 trimestres</span>
+  </a>
+</div>
+
+<h2>Crear una clase</h2>
+
+<form id="fClase" class="campo">
+  <label for="cNombre">Nombre de la clase</label>
+  <input type="text" id="cNombre" maxlength="80" placeholder="Ej.: 2&ordm; GMAC &mdash; Matem&aacute;ticas">
+  <label for="cAlumnos" style="margin-top:10px">Alumnos (uno por l&iacute;nea, si son varios)</label>
+  <textarea id="cAlumnos" style="min-height:110px" placeholder="Nombre Apellido&#10;Otro Nombre&#10;..."></textarea>
+  <p style="margin:12px 0 0">
+    <button type="submit" class="btn">Crear la clase</button>
+    <span id="eClase" role="status" aria-live="polite"></span>
+  </p>
+</form>
+
+<div class="consejo">
+  <b>C&oacute;mo funciona:</b> cada clase es una p&aacute;gina aparte con sus alumnos y sus
+  tres trimestres. Dentro puedes a&ntilde;adir las pruebas que quieras (cada una con su
+  % de peso), poner las notas y bajar el resultado a un <b>CSV</b> para verlo en la
+  hoja de c&aacute;lculo. Las clases de <b>1&ordm;</b> y <b>2&ordm;</b> ya est&aacute;n
+  creadas con los alumnos del listado.
+</div>
+
+</main>
+
+<footer class="pie-nuevo">
+  <div class="pie-cols">
+    <div>
+      <h2>Servidor de clase</h2>
+      <p>Raspberry Pi conectada al aula de inform&aacute;tica: publica el material del
+      curso y recibe los trabajos que sub&eacute;is.</p>
+      <p class="nota">Curso 2026&ndash;2027 &middot; disponible en la red del centro
+      (puerto 80).</p>
+    </div>
+    <div>
+      <h2>Materias</h2>
+      <ul>
+        <li><a href="/polos-creativos/">Polos creativos</a></li>
+        <li><a href="/comercio-electronico/">Comercio electr&oacute;nico</a></li>
+        <li><a href="/aplicaciones-informaticas/">Aplicaciones inform&aacute;ticas</a></li>
+        <li><a href="/comercio-electronico/tema1/">Tema 1 &mdash; Bases de datos</a></li>
+        <li><a href="/comercio-electronico/tema2/">Tema 2 &mdash; LaTeX</a></li>
+        <li><a href="/comercio-electronico/tema3/">Tema 3 &mdash; HTML</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Uso diario</h2>
+      <ul>
+        <li><a href="/entregas.html">Entregas de los alumnos</a></li>
+        <li><a href="/historial.html">Historial de entregas</a></li>
+        <li><a href="/avisos/">Avisos</a></li>
+        <li><a href="/calendario/">Calendario de plazos</a></li>
+        <li><a href="/listado/">Listado de archivos</a></li>
+        <li><a href="/comercio-electronico/tema3/resumen/">Hoja de resumen</a></li>
+        <li><a href="/#novedades">Novedades</a></li>
+        <li><a href="/poloscreativos/">Trabajos publicados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>C&oacute;mo conectarte</h2>
+      <ul>
+        <li>Navegador: <a href="/">raspberrypi.local</a></li>
+        <li>FTP: puerto 21</li>
+        <li>Panel de administraci&oacute;n: puerto 9090</li>
+      </ul>
+      <p class="nota">Las credenciales est&aacute;n en el <code>LEEME</code> de
+      <a href="/polos-creativos/">Polos creativos</a>.</p>
+    </div>
+  </div>
+  <div class="pie-final">
+    Servidor Raspberry Pi del aula de inform&aacute;tica &middot; Curso 2026&ndash;2027<br>
+    Notas de los alumnos &middot; <b>generada el 27/12/2026 17:29:22</b>
+  </div>
+</footer>
+
+<script>
+
+var TOK = "";
+
+function slug(t) {
+  return String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "").slice(0, 60) || "clase";
+}
+function decir(id, txt, clase) {
+  var e = document.getElementById(id);
+  if (!e) return;
+  e.textContent = txt;
+  e.className = clase || "";
+}
+async function put(url, cuerpo, tipo) {
+  var h = { "X-Aviso-Token": TOK };
+  if (tipo) h["Content-Type"] = tipo;
+  return fetch(url, { method: "PUT", headers: h, body: cuerpo });
+}
+function vacio() { return { pruebas: [], notas: {} }; }
+
+document.getElementById("fClase").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var nombre = document.getElementById("cNombre").value.trim();
+  var lineas = document.getElementById("cAlumnos").value.split(/\r?\n/)
+                 .map(function (s) { return s.trim(); }).filter(Boolean);
+  if (!nombre) { decir("eClase", "Falta el nombre de la clase.", "estado-mal"); return; }
+  var s = slug(nombre);
+  var existentes = ["clase-de-ejemplo"];
+  if (existentes.indexOf(s) >= 0) {
+    decir("eClase", "Ya hay una clase con ese nombre.", "estado-mal");
+    return;
+  }
+  decir("eClase", "Creando la clase…", "estado-par");
+  var paquete = { clase: nombre, alumnos: lineas,
+                  trimestres: [vacio(), vacio(), vacio()] };
+  try {
+    var g = await put("/g/notas/" + s + ".json", JSON.stringify(paquete),
+                      "application/json; charset=utf-8");
+    if (!g.ok) throw new Error("HTTP " + g.status);
+  } catch (e) {
+    decir("eClase", "No se ha podido crear: " + e.message, "estado-mal");
+    return;
+  }
+  decir("eClase", "Clase creada ✓ abriendo la página…", "estado-ok");
+  var n = 0;
+  var reloj = setInterval(function () {
+    n++;
+    fetch(s + ".html", { method: "HEAD", cache: "no-store" })
+      .then(function (r) { if (r.ok) { clearInterval(reloj); location.href = s + ".html"; } })
+      .catch(function () {});
+    if (n >= 60) {
+      clearInterval(reloj);
+      decir("eClase", "La página aún no está: recarga dentro de un minuto.", "estado-mal");
+    }
+  }, 1000);
+});
+
+</script>
+
+</body>
+</html>
